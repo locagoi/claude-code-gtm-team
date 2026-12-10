@@ -1,16 +1,16 @@
 ---
 name: review-before-merge
-description: 'Zweiter Blick vor jedem Merge und jedem Livegang. Nie die eigene Arbeit. Migration vor Merge.'
+description: 'Second look before every merge and every go-live. Never your own work. Migration before merge.'
 ---
 
-# Review vor Merge
+# Review before merge
 
-## Schritte
-1. Änderung vollständig lesen, nicht nur die Beschreibung.
-2. Code: Korrektheit, Sicherheit, Fehlerfälle, Tests. Texte: Belege, Stilregeln, Kundendaten, Links in Kaltmails.
-3. Enthält die Änderung eine Datenbank-Migration? Dann: Migration als Datei mit Rückweg, erst anwenden, dann mergen. Nie umgekehrt.
-4. Checks grün? Nie mit roten Checks, nie erzwingen.
-5. Verdikt je Stand ablegen: durchlassen / blockieren mit Befunden (Datei, Zeile, Grund). Befunde über mittlerem Risiko blockieren.
-6. Deploys brechen laufende Arbeit ab? Merge ins ruhige Zeitfenster legen.
+## Steps
+1. Read the change completely, not just the description.
+2. Code: correctness, security, error cases, tests. Texts: evidence, style rules, customer data, links in cold emails.
+3. Does the change contain a database migration? Then: migration as a file with a rollback, apply first, then merge. Never the other way round.
+4. Checks green? Never with red checks, never force.
+5. Record a verdict per state: pass / block with findings (file, line, reason). Block findings above medium risk.
+6. Do deploys interrupt running work? Schedule the merge in a quiet time window.
 
-Reine Doku-Änderungen dürfen mit einem kurzen Blick durch.
+Pure documentation changes may pass with a short look.

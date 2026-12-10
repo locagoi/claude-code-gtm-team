@@ -61,6 +61,11 @@ add('F1 short placeholder "sk-" prefix in prose passes', A('keys start with sk- 
 
 // Finding 2: every match on a line is judged
 add('F2 allowed URL then live URL on one line fails', A('see https://github.com/x, https://www.live-firma.de'), 1);
+add('T1 tool endpoint allowed in any file', A('Endpoint https://app.cegtec.net/api/mcp'), 0);
+add('T2 sign-up link with utm allowed in any file', A('[sign up](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=x)'), 0);
+add('T3 research endpoint allowed in any file', A('url https://research-agent.net/mcp/'), 0);
+add('T4 key in the endpoint URL fails', A('https://app.cegtec.net/api/mcp/abc123def456'), 1);
+add('T5 other page on the tool host fails', A('https://app.cegtec.net/settings'), 1);
 add('F2 product doc URL then live URL in README fails', R('Docs https://www.cegtec.net/gtm-goat/docs/ and https://customer-firma.de'), 1);
 add('F2 allowed email then real email on one line fails', A('a@example.com and anna@firma-xyz.de'), 1);
 add('F2 two allowed URLs on one line pass', A('https://github.com/x and https://example.com/y'), 0);

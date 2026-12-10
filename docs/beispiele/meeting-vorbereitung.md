@@ -1,37 +1,37 @@
-# Beispiel: Meeting-Vorbereitung (Call-Plan)
+# Example: meeting prep (call plan)
 
-> Fiktives Beispiel (Werkplan GmbH). Firma, Personen und Zahlen sind erfunden.
+> Fictional example (Werkplan GmbH). Company, people and numbers are made up.
 
-## Eingabe
+## Input
 
-Kalendertermin morgen 10:00, "Werkplan / Muster Maschinenbau, Erstgespräch". Eine Stunde vorher läuft `sales-meeting-vorbereitung` und liest:
-- Mailverlauf: positive Antwort auf Variante A ("Ja, schicken Sie gern. Wir haben gerade zwei Ausfälle an der Presse gehabt.")
-- LinkedIn: Frau Muster ist seit 2 Jahren Geschäftsführerin, vorher Leitung Produktion.
-- Website: 140 Mitarbeitende, zwei Standorte.
-- CRM: Kontakt plus Notiz, noch kein Deal (richtig so, erst nach dem qualifizierten Termin).
+Calendar entry tomorrow 10:00, "Werkplan / Muster Maschinenbau, first call". One hour before, `sales-meeting-vorbereitung` runs and reads:
+- Email thread: positive reply to variant A ("Yes, please send it. We just had two breakdowns on the press.")
+- LinkedIn: Ms Muster has been managing director for 2 years, before that head of production.
+- Website: 140 employees, two sites.
+- CRM: contact plus note, no deal yet (correct, a deal comes only after the qualified meeting).
 
-## Ergebnis (ein Handy-Bildschirm)
+## Result (one phone screen)
 
 ```
-Ziel: Klären, ob Stillstand an der Presse ein Budgetthema für Q1 ist und wer mitentscheidet.
-Blocker (max. 4):
-- Entscheider unklar (zwei Standorte) · Quelle: Website
-- Dringlichkeit unklar (zwei Ausfälle, Kosten unbekannt) · Quelle: Mail 12.11.
-Fragen:
-- Was ist bei den zwei Ausfällen an der Presse passiert, und was hat das gekostet?
-- Wie planen Sie Wartung heute, und wer pflegt das?
-- Wer entscheidet außer Ihnen mit, wenn Sie etwas ändern wollen?
-- Bis wann müsste sich etwas ändern, damit es Ihnen hilft?
-Fragen/Pitch: Erst wenn sie den Ausfall beschreibt: "Genau dafür zeigt der Plan, welche
-  Maschine als nächste fällig ist." Mehr nicht.
-Agenda: Ausfälle verstehen (10) · heutige Wartung (10) · Checkliste durchgehen (5) · nächster Schritt (5)
-Einwände: "Haben wir in Excel" → "Wer pflegt die Liste, wenn die Person krank ist?"
-Zusage, die wir holen: Zweiter Termin mit Leitung Instandhaltung im Kalender.
-Nächster Schritt: Konzepttermin innerhalb von 10 Tagen.
+Goal: Find out whether press downtime is a budget topic for Q1 and who else decides.
+Blockers (max. 4):
+- Decision maker unclear (two sites) · Source: website
+- Urgency unclear (two breakdowns, cost unknown) · Source: email 12.11.
+Questions:
+- What happened in the two press breakdowns, and what did they cost?
+- How do you plan maintenance today, and who keeps it up to date?
+- Who else decides with you if you want to change something?
+- By when would something have to change for it to help you?
+Questions/pitch: Only once she describes the breakdown: "That is exactly what the plan is for:
+  it shows which machine is due next." Nothing more.
+Agenda: understand breakdowns (10) · current maintenance (10) · walk through checklist (5) · next step (5)
+Objections: "We have that in Excel" → "Who maintains the list when that person is sick?"
+Commitment we ask for: second meeting with the head of maintenance in the calendar.
+Next step: concept meeting within 10 days.
 ```
 
-## Warum es so aussieht
-- Ziel und Blocker oben. Lange Dossiers wurden vor dem Gespräch nicht gelesen.
-- Fragen vor Pitch. Der Pitch ist ein Satz und nur die Antwort auf ihre Aussage.
-- Kein Preis im Plan: Fragt sie danach, gilt `vorlagen/antworten.md` (Frage nach Preis), und der Preis kommt nur aus `firma/angebot.md`.
-- Nichts gefragt, was schon im Mailverlauf steht (die Ausfälle sind bekannt, also wird nach den Kosten gefragt).
+## Why it looks like this
+- Goal and blockers at the top. Long dossiers were not read before the call.
+- Questions before pitch. The pitch is one sentence and only an answer to what she said.
+- No price in the plan: if she asks, `vorlagen/antworten.md` applies (question about price), and the price comes only from `firma/angebot.md`.
+- Nothing is asked that is already in the email thread (the breakdowns are known, so the question is about their cost).

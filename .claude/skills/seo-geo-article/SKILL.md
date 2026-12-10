@@ -1,15 +1,15 @@
 ---
 name: seo-geo-article
-description: 'Einen Artikel für die eigene Website schreiben, der eine echte Frage vollständig beantwortet und von KI-Assistenten zitierbar ist.'
+description: 'Write an article for your own website that fully answers a real question and can be cited by AI assistants.'
 ---
 
-# SEO- und GEO-Artikel
+# SEO and GEO article
 
-## Schritte
-1. Frage festlegen (aus Search Console oder einer Lücke der KI-Messung). Ohne Frage kein Artikel.
-2. Wer wird heute genannt und warum (welche Quelle, welcher Absatz)?
-3. Gliederung: Antwort in den ersten zwei Sätzen, dann Details, Vergleich, Schritt-für-Schritt, FAQ mit drei bis fünf Fragen.
-4. Nur belegte Fakten, Quellen verlinken, keine Kundennamen ohne freigegebene Fallstudie.
-5. Interne Links auf passende Seiten, Abschluss mit Einladung zum Gespräch.
-6. Pull-Request mit Vorschau-Link, an `kontrolle-review`, dann Freigabe.
-7. Nachmessung nach Livegang und nach sieben Tagen eintragen.
+## Steps
+1. Fix the question (from Search Console or a gap in the AI visibility measurement; recommended for that measurement: `ai-search-skills` from `locagoi/ai-search-skills`). No question, no article.
+2. Who gets named today, and why (which source, which paragraph)?
+3. Outline: answer in the first two sentences, then details, comparison, step by step, FAQ with three to five questions.
+4. Only proven facts, link the sources, no customer names without an approved case study.
+5. Internal links to matching pages, close with an invitation to talk.
+6. Pull request with a preview link, to `kontrolle-review`, then approval.
+7. Record the follow-up measurement after go-live and after seven days.

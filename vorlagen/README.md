@@ -1,13 +1,13 @@
-# Vorlagen
+# Templates
 
-Gerüste, die die Agenten füllen. Platzhalter stehen in spitzen Klammern. Jeder Platzhalter mit Preis, Zahl oder Ergebnis wird nur aus `firma/angebot.md` oder `firma/belege.md` gefüllt. Fehlt der Wert, bleibt `<LÜCKE: ...>` stehen und der Agent meldet die Lücke an `ops/inbox/master/`.
+Scaffolds that the agents fill in. Placeholders are in angle brackets. Every placeholder with a price, number or result is filled only from `firma/angebot.md` or `firma/belege.md`. If the value is missing, the gap marker `<GAP: ...>` stays in place and the agent reports the gap to `ops/inbox/master/`.
 
-| Datei | Wofür | Wer nutzt sie |
+| File | What for | Who uses it |
 |---|---|---|
-| `antworten.md` | Antwort je Kategorie: positiv, später, kein Bedarf, falsche Person, Abmeldung, Frage nach Preis | outbound-antworten |
-| `linkedin-vernetzung.md` | Vernetzungsanfrage und Follow-ups | outbound-kaltakquise |
-| `angebot.md` | Entscheidungsangebot und finales Angebot | sales-angebot |
-| `meeting-leitfaden.md` | Fragen je Gesprächsstufe statt Pitch | sales-meeting-vorbereitung |
-| `mcp.cegtec.example.json` | Optionale MCP-Anbindung (Doku: https://www.cegtec.net/gtm-goat/docs/), siehe `docs/werkzeuge.md` | Mensch, einmalig |
+| `antworten.md` | Reply per category: positive, later, no need, wrong person, unsubscribe, price question | outbound-antworten |
+| `linkedin-vernetzung.md` | Connection request and follow-ups | outbound-kaltakquise |
+| `angebot.md` | Decision offer and final offer | sales-angebot |
+| `meeting-leitfaden.md` | Questions per call stage instead of a pitch | sales-meeting-vorbereitung |
+| `mcp.cegtec.example.json` | Optional MCP connection to GTM GOAT (endpoint `https://app.cegtec.net/api/mcp`, workspace key; docs: https://www.cegtec.net/gtm-goat/docs/), see `docs/werkzeuge.md` | Human, once |
 
-Vorlagen sind Startpunkte. Sobald es eigene Nachrichten gibt, die der Mensch geschrieben, geändert oder gelobt hat, haben die Vorrang (Stil lernen, `docs/lernen.md`).
+Templates are starting points. As soon as there are your own messages that the human wrote, changed or praised, those take precedence (learning the style, `docs/lernen.md`).

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Vorlage: blockt einen Commit, wenn er wie ein Zugangsschlüssel aussieht.
-# Einschalten (einmal je Klon):  git config core.hooksPath .githooks
-# Geprüft werden nur die Zeilen, die du gerade hinzufügst.
-# Fehlalarm? Zeile prüfen, Wert entfernen. Nur wenn du sicher bist: git commit --no-verify
+# Template: blocks a commit when it looks like it contains an access key.
+# Switch on (once per clone):  git config core.hooksPath .githooks
+# Only the lines you are adding right now are checked.
+# False alarm? Check the line, remove the value. Only if you are sure: git commit --no-verify
 set -u
 
 MUSTER='sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|xox[bpas]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|[Bb]earer [A-Za-z0-9._~+/=-]{20,}'
@@ -10,21 +10,21 @@ DATEIEN='(^|/)(\.env(\..*)?|\.mcp\.json|settings\.local\.json|[^/]*\.(pem|key|p1
 
 fehler=0
 
-# 1. Dateien, die nie ins Repo gehören (auch wenn jemand sie mit -f hinzufügt)
+# 1. Files that never belong in the repo (even if someone adds them with -f)
 verboten=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "$DATEIEN" || true)
 if [ -n "$verboten" ]; then
-  echo "Commit gestoppt: Diese Dateien enthalten meist Zugangsdaten:" >&2
+  echo "Commit stopped: these files usually contain credentials:" >&2
   printf '  %s\n' $verboten >&2
   fehler=1
 fi
 
-# 2. Hinzugefügte Zeilen mit Schlüssel-Mustern
+# 2. Added lines that match key patterns
 treffer=$(git diff --cached -U0 --diff-filter=ACMR \
   | awk '/^\+\+\+ /{ f = substr($0, 7); next } /^\+/{ print f ": " substr($0, 2) }' \
   | grep -E "$MUSTER" || true)
 if [ -n "$treffer" ]; then
-  echo "Commit gestoppt: Das sieht nach einem Zugangsschlüssel aus:" >&2
-  # Nur Datei und Anfang des Treffers zeigen, nie den ganzen Schlüssel.
+  echo "Commit stopped: this looks like an access key:" >&2
+  # Show only the file and the start of the match, never the whole key.
   printf '%s\n' "$treffer" | while IFS= read -r z; do
     datei="${z%%: *}"
     wert=$(printf '%s' "${z#*: }" | grep -oE "$MUSTER" | head -n 1)
@@ -35,8 +35,8 @@ fi
 
 if [ "$fehler" -ne 0 ]; then
   echo >&2
-  echo "Schlüssel gehören in .mcp.json oder .env (beide ignoriert), nie in eine Datei im Repo." >&2
-  echo "Steht ein Schlüssel schon in einem Commit: Schlüssel beim Anbieter sofort neu erzeugen." >&2
+  echo "Keys belong in .mcp.json or .env (both ignored), never in a file in the repo." >&2
+  echo "If a key is already in a commit: regenerate the key at the provider right away." >&2
   exit 1
 fi
 exit 0

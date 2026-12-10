@@ -1,8 +1,29 @@
-> English: see [README.md](README.md). This is the original German README.
+> English: see [README.md](README.md). Dies ist die deutsche Fassung der README.
 
-# Agenten-Hierarchie: 22 KI-Mitarbeiter für Vertrieb und Marketing
+# GTM Agent Team: 22 KI-Mitarbeiter für Vertrieb und Marketing
 
-Das ist die Agenten-Hierarchie, mit der wir unseren Vertrieb und unser Marketing betreiben. Ein Master-Agent und 21 Fach-Agenten in fünf Teams, für Claude Code, komplett auf Deutsch.
+## Startweg
+
+1. **Bei GTM GOAT registrieren**, Free-Plan mit 2.000 Credits: [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)
+2. **Agent verbinden.** Die Anmeldung läuft beim ersten Aufruf per OAuth im Browser. Clients ohne OAuth nutzen den Workspace-Schlüssel aus **Erweiterungen** in der Web-App ([Doku](https://www.cegtec.net/gtm-goat/docs/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)).
+
+   **Claude Code**
+   ```bash
+   claude mcp add --transport http gtm-goat https://app.cegtec.net/api/mcp
+   ```
+   **Codex** (`~/.codex/config.toml`)
+   ```toml
+   [mcp_servers.gtm-goat]
+   url = "https://app.cegtec.net/api/mcp"
+   ```
+   **Cursor** (`~/.cursor/mcp.json` oder `.cursor/mcp.json`)
+   ```json
+   { "mcpServers": { "gtm-goat": { "url": "https://app.cegtec.net/api/mcp" } } }
+   ```
+3. **Optional: Research Agent** für Firmenlisten, Kontakte und Anreicherung: Registrierung auf [research-agent.net](https://research-agent.net/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team) (400 Credits bei der Registrierung), Anbindung wie in [lead-research-skills](https://github.com/cegtec/lead-research-skills) beschrieben.
+4. **Erster Befehl:** dieses Repo klonen, im Agenten öffnen und `/setup` ausführen (siehe unten).
+
+Das ist die Agenten-Hierarchie, mit der wir unseren Vertrieb und unser Marketing betreiben. Ein Master-Agent und 21 Fach-Agenten in fünf Teams, für Claude Code. Agenten, Skills und Doku sind englisch, diese README ist die deutsche Fassung.
 
 Kein Prompt-Paket: Fast jede Regel darin steht mit ihrem Warum da, weil vorher etwas schiefgegangen ist. Das Warum steht jeweils dabei (`docs/regeln.md`).
 
@@ -11,8 +32,8 @@ Kein Prompt-Paket: Fast jede Regel darin steht mit ihrem Warum da, weil vorher e
 Du brauchst nur Claude Code. Kein CRM, kein Werkzeug, kein Konto.
 
 ```bash
-git clone https://github.com/locagoi/agenten-hierarchie.git
-cd agenten-hierarchie
+git clone https://github.com/locagoi/gtm-agent-team.git
+cd gtm-agent-team
 git config core.hooksPath .githooks   # Commit-Sperre für Schlüssel, siehe unten
 claude
 ```
@@ -130,10 +151,10 @@ Ohne eigene Tools? Optional mit dem CegTec MCP verbinden ([Doku](https://www.ceg
 
 | Team | Werkzeugkasten | Installation | Wofür |
 |---|---|---|---|
-| Outbound | [gtm-agent-plugins](https://github.com/locagoi/gtm-agent-plugins) | `/plugin marketplace add locagoi/gtm-agent-plugins`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Braucht einen GTM-Goat-Workspace-Schlüssel. |
-| Recherche | [research-agent-plugin](https://github.com/cegtec/research-agent-plugin) | `/plugin marketplace add cegtec/research-agent-plugin`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
-| SEO und GEO | [ai-search-loop](https://github.com/locagoi/ai-search-loop) | `git clone https://github.com/locagoi/ai-search-loop.git`<br>`cd ai-search-loop && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-loop` klonen, siehe dessen README. |
-| Website | [agent-friendly-website-starter](https://github.com/locagoi/agent-friendly-website-starter) | `git clone https://github.com/locagoi/agent-friendly-website-starter.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
+| Outbound | [gtm-outbound-skills](https://github.com/locagoi/gtm-outbound-skills) | `/plugin marketplace add locagoi/gtm-outbound-skills`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Braucht einen GTM-GOAT-Workspace-Schlüssel. |
+| Recherche | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
+| SEO und GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-skills` klonen, siehe dessen README. |
+| Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
 | LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in diesem Repo) | nichts zu installieren | Post-Entwürfe aus deinem Rohmaterial. |
 
 Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitung` nutzt zusätzlich `deep-research`, wenn der Recherche-Werkzeugkasten installiert ist.

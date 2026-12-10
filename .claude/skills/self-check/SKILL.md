@@ -1,22 +1,22 @@
 ---
 name: self-check
-description: 'Ein Agent prüft vor der Übergabe die eigene Arbeit gegen seine Regeln und lässt sie dann von einem anderen Agenten prüfen. Erkennt außerdem hängende Aufgaben und stößt sie an.'
+description: 'Before handover, an agent checks its own work against its rules and then has another agent review it. Also detects stalled tasks and pushes them.'
 ---
 
-# Selbst prüfen
+# Self-check
 
-## Vor jeder Übergabe (der ausführende Agent)
-1. Auftrag nochmal lesen. Ist das Ergebnisformat erfüllt?
-2. Eigene Regeln Zeile für Zeile durchgehen. Jede verletzte Regel beheben, nicht begründen.
-3. Jede Zahl: steht sie in `firma/belege.md` oder in einer Datenquelle mit Datum?
-4. Kundennamen, interne Daten, Links in Kaltmails, erfundene Details: raus.
-5. Status `zur-pruefung`, Prüfer aus der Aufgabe benachrichtigen (`ops/inbox/<pruefer>/`).
+## Before every handover (the executing agent)
+1. Read the order again. Is the result format met?
+2. Go through your own rules line by line. Fix every broken rule, do not justify it.
+3. Every number: is it in `firma/belege.md` or in a dated data source?
+4. Customer names, internal data, links in cold emails, invented details: remove them.
+5. Status `zur-pruefung`, notify the reviewer named in the task (`ops/inbox/<pruefer>/`).
 
-## Als Prüfer (ein anderer Agent)
-1. Gleiche Liste, unabhängig. Nicht dem Bericht glauben, das Ergebnis selbst ansehen.
-2. Urteil: durchlassen / zurück mit konkretem Befund.
-3. Zweimal zurück wegen derselben Sache: Eintrag in `docs/lernen/signale.md`, die Regel des Agenten wird geschärft.
+## As reviewer (another agent)
+1. Same list, independently. Do not trust the report, look at the result yourself.
+2. Verdict: pass / back with a concrete finding.
+3. Sent back twice for the same thing: entry in `docs/lernen/signale.md`, and the agent's rule gets sharpened.
 
-## Hänger erkennen (jeder Agent, beim Board-Lesen)
-- Aufgabe `in-arbeit` ohne Änderung seit 48 Stunden, oder Übergabe ohne Rückmeldung seit 24 Stunden: einmal beim Owner nachstoßen (Datei in seine Inbox).
-- Danach keine Bewegung: Meldung an den Master-Agenten. Der verteilt neu oder eskaliert.
+## Detecting stalls (every agent, when reading the board)
+- Task `in-arbeit` with no change for 48 hours, or a handover with no response for 24 hours: nudge the owner once (file in their inbox).
+- Still no movement: report to the master agent. It reassigns or escalates.

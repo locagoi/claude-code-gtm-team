@@ -1,24 +1,24 @@
 ---
 name: set-goal
-description: 'Ein Ziel des Menschen messbar machen: Kennzahl, Ausgangswert, Zielwert, Prüfdatum, Owner. Immer der erste Schritt, bevor gearbeitet wird.'
+description: 'Make a goal of the human measurable: metric, baseline, target, review date, owner. Always the first step before any work.'
 ---
 
-# Ziel setzen
+# Set goal
 
-**Eingabe:** ein Satz des Menschen, oft vom Handy. Beispiel: "Ich will bis Monatsende mehr Erstgespräche mit Geschäftsführern aus dem Maschinenbau."
+**Input:** one sentence from the human, often from a phone. Example: "By the end of the month I want more first calls with managing directors in mechanical engineering."
 
-## Schritte
-1. Kennzahl festlegen, die das Ziel wirklich abbildet (gebuchte Termine, nicht gesendete Mails).
-2. Ausgangswert aus den Daten holen. Ist er nicht messbar: erste Aufgabe heißt "Messung herstellen".
-3. Zielwert und Prüfdatum festlegen. Fehlt beides, einen begründeten Vorschlag machen, nicht fragen.
-4. Owner (ein Agent, nicht "alle") und Umsetzungsfrist eintragen.
-5. Harte Stopps benennen, die das Ziel berühren wird (Budget, Erstversand, Skalieren). Die werden jetzt EINMAL gebündelt gefragt.
-6. In `ops/prioritaeten.md` einsortieren, dann `delegate`.
+## Steps
+1. Define the metric that really reflects the goal (booked meetings, not sent emails).
+2. Get the baseline from the data. If it cannot be measured: the first task is "set up measurement".
+3. Set the target and the review date. If both are missing, make a reasoned proposal, do not ask.
+4. Enter the owner (one agent, not "everyone") and the implementation deadline.
+5. Name the hard stops the goal will touch (budget, first send, scaling). Ask about them ONCE now, bundled.
+6. Rank it in `ops/prioritaeten.md`, then `delegate`.
 
-## Ausgabe
+## Output
 ```
-Ziel: <Satz>
-Kennzahl: <...> · Ausgangswert: <...> · Ziel: <...> · Prüfdatum: <...>
-Owner: <agent> · Umsetzung bis: <...>
-Braucht deine Freigabe: <nichts | eine Zeile>
+Goal: <sentence>
+Metric: <...> · Baseline: <...> · Target: <...> · Review date: <...>
+Owner: <agent> · Implement by: <...>
+Needs your approval: <nothing | one line>
 ```

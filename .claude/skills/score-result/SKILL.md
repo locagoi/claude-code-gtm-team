@@ -1,19 +1,19 @@
 ---
 name: score-result
-description: 'Ein geliefertes Ergebnis prüfen (Qualität vor Freigabe) oder eine Wirkung bewerten (nach Messung): wirkt, wirkt nicht, unklar.'
+description: 'Check a delivered result (quality before approval) or score an effect (after measurement): works, does not work, unclear.'
 ---
 
-# Ergebnis bewerten
+# Score result
 
-## Vor der Freigabe (Qualität)
-- Erfüllt es den Auftrag und das Ergebnisformat?
-- Hält es die Regeln des ausführenden Agenten und `docs/regeln.md` ein?
-- Hat jede Zahl einen Beleg?
-- Wurde es von einem anderen Agenten geprüft?
-Urteil: freigabereif / zurück mit Befund (konkret, was fehlt).
+## Before approval (quality)
+- Does it fulfil the order and the result format?
+- Does it follow the rules of the executing agent and `docs/regeln.md`?
+- Does every number have evidence?
+- Was it reviewed by another agent?
+Verdict: ready for approval / back with finding (concretely, what is missing).
 
-## Nach der Messung (Wirkung)
-- Kennzahl: Ausgangswert → jetzt, mit n.
-- Urteil: **wirkt** / **wirkt nicht** / **unklar**. Zu kleines n heißt unklar und verlängern, nie Erfolg behaupten.
-- Folge: wirkt → skalieren vorschlagen (Freigabe). Wirkt nicht → stoppen. Unklar → neues Prüfdatum.
-- Eintrag in die Aufgaben-Datei und in `docs/lernen/signale.md`.
+## After measurement (effect)
+- Metric: baseline → now, with n.
+- Verdict: **works** / **does not work** / **unclear**. Too small an n means unclear and extend, never claim success.
+- Consequence: works → propose scaling (approval). Does not work → stop. Unclear → new review date.
+- Entry in the task file and in `docs/lernen/signale.md`.

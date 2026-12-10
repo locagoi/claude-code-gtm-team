@@ -1,26 +1,26 @@
 ---
 name: meeting-prep
-description: 'Call-Plan vor einem Kundengespräch: Ziel, Blocker, Fragen, Agenda, Einwände, Zusage, nächster Schritt. Ein Handy-Bildschirm.'
+description: 'Call plan before a customer conversation: goal, blockers, questions, agenda, objections, commitment, next step. One phone screen.'
 ---
 
-# Meeting vorbereiten
+# Meeting prep
 
-## Schritte
-1. Alles lesen: CRM, Mail- und LinkedIn-Verlauf, frühere Transkripte, Signale. Nichts fragen, was dort steht.
-2. Stufe des Deals bestimmen (Erstgespräch, Konzept/Demo, Abschluss, Bestandskunde).
-3. Blocker aus dem letzten Stand übernehmen (Entscheider, Budget, Dringlichkeit, Prozess, Einwand).
-4. Plan schreiben.
+## Steps
+1. Read everything: CRM, email and LinkedIn history, earlier transcripts, signals. Ask nothing that is already there.
+2. Determine the deal stage (first call, concept/demo, closing, existing customer).
+3. Carry over blockers from the last status (decision maker, budget, urgency, process, objection).
+4. Write the plan.
 
 ## Format
 ```
-Ziel: <ein Satz, was am Ende feststehen soll>
-Blocker (max. 4): <Blocker> · Quelle
-Fragen: 1-2 je Blocker
-Fragen/Pitch: Pitch nur als Antwort auf eine Aussage, 1-2 Sätze
-Agenda: 3-4 Punkte mit Minuten
-Einwände: <Einwand> → <eine Zeile Antwort>
-Zusage, die wir holen: <...>
-Nächster Schritt: <was, wann>
+Goal: <one sentence: what should be settled at the end>
+Blockers (max. 4): <blocker> · source
+Questions: 1-2 per blocker
+Questions/pitch: pitch only as an answer to something they said, 1-2 sentences
+Agenda: 3-4 points with minutes
+Objections: <objection> → <one-line answer>
+Commitment we ask for: <...>
+Next step: <what, when>
 ```
 
-Beispiel für ein fertiges Ergebnis: `docs/beispiele/meeting-vorbereitung.md`. Fragen je Gesprächsstufe: `vorlagen/meeting-leitfaden.md`.
+Example of a finished result: `docs/beispiele/meeting-vorbereitung.md`. Questions per conversation stage: `vorlagen/meeting-leitfaden.md`.

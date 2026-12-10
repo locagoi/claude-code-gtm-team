@@ -1,118 +1,120 @@
-# Beispiel: Kaltakquise-Sequenz mit Variante A und B
+# Example: cold outreach sequence with variant A and B
 
-> Fiktives Beispiel (Werkplan GmbH). Firma, Personen und Zahlen sind erfunden.
+> Fictional example (Werkplan GmbH). Company, people and numbers are invented. The original copy is German and uses the formal "Sie"; it is shown here in English.
 
-## Eingabe
+## Input
 
-Auftrag auf dem Board, an `outbound-kaltakquise`:
+Order on the board, to `outbound-kaltakquise`:
 
 ```
-Sequenz für Geschäftsführer Maschinenbau, 50 bis 250 MA, Signal: Stellenanzeige
-"Instandhalter (m/w/d)" in den letzten 4 Wochen. Magnet: Wartungs-Checkliste.
-Ziel: unter 400 Mails je positiver Antwort.
+Sequence for managing directors in mechanical engineering, 50 to 250 employees, signal: job ad
+"maintenance technician (m/f/d)" in the last 4 weeks. Magnet: maintenance checklist.
+Goal: under 400 emails per positive reply.
 ```
 
-Gelesen: `firma/angebot.md`, `firma/zielgruppe.md`, `firma/belege.md`, `firma/stil.md` (Sie-Form in Kaltmails), `docs/lernen/erkenntnisse.md`.
+Read: `firma/angebot.md`, `firma/zielgruppe.md`, `firma/belege.md`, `firma/stil.md` (formal address in cold emails), `docs/lernen/erkenntnisse.md`.
 
-## Ergebnis
+Recommended for sending and measuring the arms: GTM GOAT MCP (endpoint `https://app.cegtec.net/api/mcp`, workspace key). Without it, the sequence stays a draft you send by hand.
 
-### Hypothesen
+## Result
 
-| Arm | Aufhänger | Hypothese | Was wirklich anders ist |
+### Hypotheses
+
+| Arm | Hook | Hypothesis | What is really different |
 |---|---|---|---|
-| A | Stellenanzeige Instandhalter | Wer Instandhalter sucht, spürt gerade, dass Wissen an einzelnen Köpfen hängt. Die Checkliste trifft genau diesen Schmerz. | Thema: Personalengpass |
-| B | Ungeplanter Stillstand | Geschäftsführer reagieren stärker auf Kosten eines Stillstands als auf Personalthemen. | Anderer Aufhänger, kürzere Mails, gleicher Magnet |
+| A | Job ad maintenance technician | Whoever is hiring a maintenance technician feels right now that knowledge depends on single people. The checklist hits exactly this pain. | Topic: staff shortage |
+| B | Unplanned downtime | Managing directors react more strongly to the cost of downtime than to staffing topics. | Different hook, shorter emails, same magnet |
 
-Messung: Mails je echter positiver Antwort je Arm. Entscheidung erst ab 400 Mails je Arm. Davor gilt "unklar".
+Measurement: emails per real positive reply per arm. Decide only from 400 emails per arm. Before that, the verdict is "unclear".
 
-### Tag 0: LinkedIn-Vernetzung (A und B gleich)
-
-```
-Guten Tag Frau Muster, ich beschäftige mich viel mit Wartungsplanung
-im Maschinenbau und würde mich gern vernetzen.
-```
-
-### Variante A
-
-**Tag 2, Mail 1** · Betreff: `Instandhaltung bei Muster Maschinenbau`
+### Day 0: LinkedIn connection (A and B the same)
 
 ```
-Guten Tag Frau Muster,
+Hello Ms Muster, I spend a lot of time on maintenance planning
+in mechanical engineering and would be glad to connect.
+```
 
-Sie suchen gerade einen Instandhalter. In vielen Betrieben in Ihrer Größe
-steckt das halbe Wartungswissen dann in ein oder zwei Köpfen.
+### Variant A
 
-Wir haben dazu eine Checkliste mit den 12 Wartungsfehlern, die am häufigsten
-zu Stillstand führen. Ich würde sie auf Ihren Maschinenpark anpassen.
+**Day 2, email 1** · Subject: `Maintenance at Muster Maschinenbau`
 
-Soll ich sie Ihnen schicken?
+```
+Hello Ms Muster,
 
-Viele Grüße
+you are currently hiring a maintenance technician. In many companies of your
+size, half of the maintenance knowledge then sits in one or two heads.
+
+We have a checklist of the 12 maintenance mistakes that most often lead
+to downtime. I would adapt it to your machinery.
+
+Shall I send it to you?
+
+Best regards
 Tom Beispiel
 Werkplan GmbH
 ```
 
-**Tag 3, Mail 2** · Antwort im selben Verlauf
+**Day 3, email 2** · reply in the same thread
 
 ```
-Frau Muster, noch ein Gedanke dazu: Wenn die neue Stelle besetzt ist, hilft
-ein fester Wartungsplan auch bei der Einarbeitung. Die neue Person sieht ab
-Tag eins, was wann fällig ist.
+Ms Muster, one more thought: once the new position is filled, a fixed
+maintenance plan also helps with onboarding. The new person sees from
+day one what is due when.
 
-Wenn die Checkliste interessant ist, antworten Sie einfach mit "ja".
+If the checklist is interesting, just reply with "yes".
 ```
 
-**Tag 7, Mail 3**
+**Day 7, email 3**
 
 ```
-Frau Muster, ich melde mich hier zum letzten Mal. Wenn Wartungsplanung
-gerade kein Thema ist, ist das völlig in Ordnung. Falls doch, schicke ich
-Ihnen die Checkliste gern.
+Ms Muster, this is my last message on this. If maintenance planning
+is not a topic right now, that is completely fine. If it is, I am
+happy to send you the checklist.
 ```
 
-### Variante B
+### Variant B
 
-**Tag 2, Mail 1** · Betreff: `Stillstand`
+**Day 2, email 1** · Subject: `Downtime`
 
 ```
-Guten Tag Frau Muster,
+Hello Ms Muster,
 
-eine Frage zu ungeplantem Stillstand: Wissen Sie heute, welche drei
-Maschinen bei Ihnen das größte Ausfallrisiko haben?
+a question about unplanned downtime: do you know today which three
+machines in your plant carry the highest risk of failure?
 
-Wir haben eine Checkliste mit 12 typischen Wartungsfehlern dazu. Soll ich
-sie Ihnen schicken?
+We have a checklist with 12 typical maintenance mistakes on this. Shall I
+send it to you?
 
-Viele Grüße
+Best regards
 Tom Beispiel
 ```
 
-**Tag 3, Mail 2**
+**Day 3, email 2**
 
 ```
-Frau Muster, kurz ergänzt: Die Checkliste ist eine Seite und in zehn
-Minuten durchgegangen. Soll ich sie schicken?
+Ms Muster, a short addition: the checklist is one page and takes ten
+minutes to go through. Shall I send it?
 ```
 
-**Tag 7, Mail 3**
+**Day 7, email 3**
 
 ```
-Frau Muster, letzte Nachricht von mir zu dem Thema. Wenn es später
-passt, melden Sie sich gern.
+Ms Muster, my last message on this topic. If the timing suits you
+later, feel free to get in touch.
 ```
 
-### Selbstprüfung (aus `/cold-outreach-draft`)
+### Self-check (from `/cold-outreach-draft`)
 
-- [x] Klartext, keine Links, kein Tracking
-- [x] Magnet als Frage, geliefert wird erst nach der Antwort
-- [x] Keine Preise, keine Rechenbeispiele
-- [x] Signal nur über das Thema (Stelle), nicht "ich habe gesehen, dass Sie ..." mit Klickdaten
-- [x] Jede Mail unter 100 Wörter
-- [x] Keine Aussage ohne Eintrag in `firma/belege.md` (hier: keine Ergebniszahl verwendet, weil `belege.md` für diese Zielgruppe noch leer ist)
+- [x] Plain text, no links, no tracking
+- [x] Magnet as a question, delivered only after the reply
+- [x] No prices, no sample calculations
+- [x] Signal only via the topic (the position), not "I saw that you ..." with click data
+- [x] Every email under 100 words
+- [x] No claim without an entry in `firma/belege.md` (here: no result number used, because `belege.md` is still empty for this audience)
 
-Übergabe: `outbound-zustellung` (Placement-Test mit genau dieser Copy), dann `kontrolle-review`, dann Erstversand nur nach Freigabe des Menschen.
+Handover: `outbound-zustellung` (placement test with exactly this copy), then `kontrolle-review`, then first send only after the human's approval.
 
-## Warum es so aussieht
-- Tag 0, 2, 3, 7: fester Takt macht Arme vergleichbar.
-- B ist ein anderer Aufhänger, nicht nur andere Wörter. Wortänderungen haben nie einen messbaren Unterschied gebracht.
-- Keine Ergebniszahl, obwohl sie überzeugender wäre: Es gibt keinen Beleg. Ein Agent rät keine Zahl.
+## Why it looks like this
+- Day 0, 2, 3, 7: a fixed cadence makes the arms comparable.
+- B is a different hook, not just different words. Word changes have never produced a measurable difference.
+- No result number, although it would be more convincing: there is no evidence. An agent does not guess a number.

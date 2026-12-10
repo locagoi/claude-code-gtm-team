@@ -1,20 +1,20 @@
-# Angebot
+# Offer
 
-## Was wir verkaufen
-<ein Satz>
+## What we sell
+<one sentence>
 
-## Für wen
-<Branche, Größe, Rolle des Käufers>
+## For whom
+<industry, size, buyer's role>
 
-## Welches Problem es löst
-<in den Worten der Kunden>
+## Which problem it solves
+<in the customers' words>
 
-## Leistungen und Preislogik
-| Leistung | Preis | Bedingungen |
+## Services and pricing logic
+| Service | Price | Conditions |
 |---|---|---|
 
-## Zahlung
-<z. B. zu Beginn, per Zahlungslink>
+## Payment
+<e.g. up front, via payment link>
 
-## Was wir nicht machen
-<damit Agenten nichts versprechen, was es nicht gibt>
+## What we do not do
+<so agents never promise something that does not exist>

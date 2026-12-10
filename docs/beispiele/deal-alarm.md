@@ -1,39 +1,39 @@
-# Beispiel: Deal-Alarm
+# Example: deal alert
 
-> Fiktives Beispiel (Werkplan GmbH). Firma, Personen und Zahlen sind erfunden.
+> Fictional example (Werkplan GmbH). Company, people and numbers are invented.
 
-## Eingabe
+## Input
 
-Täglicher Lauf von `sales-deal-alarm` über alle offenen Deals im CRM. Elf offene Deals. Neun ohne Risiko: Einordnung im CRM aktualisiert, keine Meldung. Zwei mit Risiko.
+Daily run of `sales-deal-alarm` over all open deals in the CRM. Eleven open deals. Nine without risk: classification updated in the CRM, no report. Two at risk.
 
-## Ergebnis (Meldung an `ops/inbox/master/`)
-
-```
-Deal-Alarm 14.11. · 2 von 11 Deals mit Risiko
-
-1. Muster Maschinenbau · Angebot seit 6 Tagen ohne Antwort · Entscheidungstermin 15.11. (morgen)
-   Beleg: Angebot versendet 08.11., letzte Mail von Frau Muster 07.11.
-   Rettung (Entwurf): "Frau Muster, morgen ist der Termin, den wir für Ihre Entscheidung
-   vereinbart hatten. Passt das noch, oder hat sich bei Ihnen etwas verschoben?"
-
-2. Beispiel Anlagenbau · Entscheider fehlt · Stufe Konzept seit 21 Tagen
-   Beleg: Alle drei Gespräche nur mit Leitung Instandhaltung, Geschäftsführung nie dabei.
-   Rettung (Entwurf): "Herr Beispiel, wer außer Ihnen entscheidet über die Wartungsplanung
-   mit? Ich bereite gern eine Seite für die Geschäftsführung vor."
-```
-
-Im CRM je Deal aktualisiert (auch bei den neun ohne Risiko):
+## Result (report to `ops/inbox/master/`)
 
 ```
-Stand: Angebot versendet 08.11.
-Temperatur: warm · Beleg: hat im Gespräch Budget für Q1 genannt
-Blocker: Freigabe durch Gesellschafter
-Entscheider: Frau Muster (GF), Gesellschafter unbekannt
-Nächster Schritt: Nachfassen 15.11.
+Deal alert 14.11. · 2 of 11 deals at risk
+
+1. Muster Maschinenbau · offer without reply for 6 days · decision date 15.11. (tomorrow)
+   Evidence: offer sent 08.11., last email from Ms Muster 07.11.
+   Rescue (draft): "Ms Muster, tomorrow is the date we agreed for your decision.
+   Does that still work, or has something shifted on your side?"
+
+2. Beispiel Anlagenbau · decision maker missing · stage concept for 21 days
+   Evidence: all three calls only with the head of maintenance, management never present.
+   Rescue (draft): "Mr Beispiel, who besides you has a say in the maintenance planning?
+   I am happy to prepare a one-pager for your management."
 ```
 
-## Warum es so aussieht
-- Nur Risiko-Deals werden gemeldet. Tägliche Meldungen zu jedem Deal wurden ignoriert.
-- Jedes Risiko hat einen Beleg aus CRM oder Postfach, nicht ein Bauchgefühl.
-- Die Rettungsnachricht ist ein Entwurf. Gesendet wird nach Freigabe.
-- Die Rettung ist eine Frage, kein neues Angebot und kein Rabatt. Rabatte sind ein harter Stopp.
+Updated in the CRM per deal (also for the nine without risk):
+
+```
+Status: offer sent 08.11.
+Temperature: warm · Evidence: mentioned budget for Q1 in the call
+Blocker: approval by the shareholders
+Decision maker: Ms Muster (MD), shareholders unknown
+Next step: follow up 15.11.
+```
+
+## Why it looks like this
+- Only deals at risk are reported. Daily reports on every deal were ignored.
+- Every risk has evidence from the CRM or the mailbox, not a gut feeling.
+- The rescue message is a draft. It is sent after approval.
+- The rescue is a question, not a new offer and not a discount. Discounts are a hard stop.

@@ -1,20 +1,20 @@
 ---
 name: offer-draft
-description: 'Angebot als Entwurf mit Entscheidungstermin, plus Nachfass-Plan Tag 2, 5, 10. Nie ohne Freigabe raus.'
+description: 'Offer as a draft with a decision date, plus a follow-up plan for day 2, 5 and 10. Never goes out without approval.'
 ---
 
-# Angebot entwerfen
+# Offer draft
 
-## Voraussetzungen
-- Entscheidungstermin ist vereinbart. Fehlt er: kein Angebot, sondern Aufgabe "Entscheidungstermin klären".
+## Prerequisites
+- A decision date is agreed. If it is missing: no offer, but a task "clarify decision date".
 
-## Schritte
-1. Stufe klären: Entscheidungsangebot (Optionen) oder finales, unterschriftsreifes Angebot.
-2. Vorlage `vorlagen/angebot.md` füllen: Ausgangslage in den Worten des Kunden, Ziel, Leistung, Preis, Rabatt als eine Zeile, Zahlung zu Beginn, Entscheidungstermin.
-3. Begleitmail als Entwurf.
-4. Vorlage an den Menschen zur Freigabe.
-5. Nach Versand: Nachfass-Entwürfe für Tag 2, 5, 10 anlegen. Nach Tag 10 ohne Reaktion: "keine Entscheidung", Wiedervorlage setzen.
+## Steps
+1. Clarify the stage: decision offer (options) or final offer ready to sign.
+2. Fill the template `vorlagen/angebot.md`: situation in the customer's words, goal, scope, price, discount as one line, payment at the start, decision date.
+3. Cover email as a draft.
+4. Submit to the human for approval.
+5. After sending: create follow-up drafts for day 2, 5 and 10. No reaction after day 10: "no decision", set a resubmission date.
 
-## Nie
-- Senden ohne Freigabe. Preise oder Bedingungen außerhalb von `firma/angebot.md`. Erfundene Referenzen.
-- Preise raten oder schätzen. Fehlt ein Preis in `firma/angebot.md`, bleibt `<LÜCKE: Preis für ...>` stehen, das Angebot geht nicht zur Freigabe, die Lücke geht an `ops/inbox/master/`.
+## Never
+- Send without approval. Prices or terms outside `firma/angebot.md`. Invented references.
+- Guess or estimate prices. If a price is missing in `firma/angebot.md`, the gap marker `<GAP: price for ...>` stays in, the offer does not go to approval, and the gap goes to `ops/inbox/master/`.

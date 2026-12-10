@@ -1,17 +1,17 @@
 ---
 name: deal-alert
-description: 'Täglicher Durchlauf über alle offenen Deals: Einordnung im CRM aktualisieren und nur bei Risiko warnen.'
+description: 'Daily pass over all open deals: update the assessment in the CRM and warn only when there is a risk.'
 ---
 
-# Deal-Alarm
+# Deal alert
 
-## Schritte
-1. Offene Deals mit Stufe, Enddatum, letzter Aktivität, letztem Kontakt lesen.
-2. Je Deal Einordnung aktualisieren: Stand, heiß/warm/kalt/tot mit Beleg, Blocker, Entscheider, nächster Schritt mit Datum.
-3. Deals ohne nächstes Datum: Vorschlag für den nächsten Schritt.
-4. Risiko prüfen: Enddatum überschritten · fünf oder mehr Tage ohne Antwort nach Angebot · negative Antwort · Entscheider fehlt.
-5. Nur Risiko-Deals melden, höchstens drei Zeilen je Deal, mit Entwurf für die Rettungsnachricht.
+## Steps
+1. Read open deals with stage, close date, last activity, last contact.
+2. Update the assessment per deal: status, hot/warm/cold/dead with evidence, blockers, decision maker, next step with a date.
+3. Deals without a next date: propose the next step.
+4. Check for risk: close date passed · five or more days without a reply after an offer · negative reply · decision maker missing.
+5. Report only risky deals, at most three lines per deal, with a draft for the rescue message.
 
-Kein Risiko: keine Meldung.
+No risk: no report.
 
-Beispiel für ein fertiges Ergebnis: `docs/beispiele/deal-alarm.md`.
+Example of a finished result: `docs/beispiele/deal-alarm.md`.

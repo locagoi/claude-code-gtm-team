@@ -48,11 +48,21 @@ function hostAllowed(host) {
 }
 
 // The one documented exception. The maintainers' product documentation link appears in the
-// optional "Connect to GTM Goat" section and the tool notes. It is allowed ONLY as a URL that
+// optional "Connect to GTM GOAT" section and the tool notes. It is allowed ONLY as a URL that
 // starts with this exact prefix and ONLY in these files; any other URL on that domain, or the
 // link anywhere else, still fails.
-const PRODUCT_DOC_URL = 'https://www.cegtec.net/gtm-goat/docs/';
+const PRODUCT_DOC_URLS = ['https://www.cegtec.net/gtm-goat/docs/', 'https://www.cegtec.net/en/gtm-goat/docs/'];
 const PRODUCT_DOC_FILES = new Set(['README.md', 'README.de.md', 'docs/werkzeuge.md', 'docs/waechter.md', 'vorlagen/README.md']);
+
+// The recommended tools: the agents point to them where a step needs data, sending or
+// measurement. Allowed in any file, but ONLY as these exact public URLs (sign-up page and
+// MCP endpoint, with an optional query string such as utm parameters). A key in the URL
+// (https://app.cegtec.net/api/mcp/<key>) or any other page on these hosts still fails.
+const PRODUCT_TOOL_URLS = [
+  /^https:\/\/app\.cegtec\.net\/api\/mcp$/,
+  /^https:\/\/app\.cegtec\.net\/register(\?[^\s]*)?$/,
+  /^https:\/\/research-agent\.net\/(mcp\/)?(\?[^\s]*)?$/,
+];
 
 // Accepted history: ONE specific finding in the very first commit (a one-line maintainer
 // backlink in the old README). History is not rewritten. Only this exact (commit, rule, file,
@@ -110,7 +120,8 @@ const RULES = [
     re: /https?:\/\/([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)(?::\d+)?[^\s)"'<>\]`]*/g,
     allowed: (m, file) => {
       const host = m[1].toLowerCase();
-      if (host === 'www.cegtec.net') return PRODUCT_DOC_FILES.has(file) && m[0].startsWith(PRODUCT_DOC_URL);
+      if (PRODUCT_TOOL_URLS.some((r) => r.test(m[0].replace(/[.,;:]+$/, '')))) return true;
+      if (host === 'www.cegtec.net') return PRODUCT_DOC_FILES.has(file) && PRODUCT_DOC_URLS.some((u) => m[0].startsWith(u));
       return hostAllowed(host);
     },
   },

@@ -1,59 +1,59 @@
-# Meeting-Leitfaden: Fragen statt Pitch
+# Meeting guide: questions instead of a pitch
 
-Für `sales-meeting-vorbereitung` und den Menschen im Gespräch. Pitchen nur als Antwort auf eine Aussage, in ein bis zwei Sätzen. Wer fragt, führt.
+For `sales-meeting-vorbereitung` and the human in the call. Pitch only in response to something the other person said, in one or two sentences. Whoever asks, leads.
 
-Warum: Pitchen, bevor Ziel, Entscheider und Problem bekannt sind, hat Einwände erzeugt und Deals getötet.
+Why: pitching before the goal, the decision makers and the problem are known has created objections and killed deals.
 
-## Grundregeln
-- Zuhören ist der Großteil. Richtwert: Gegenüber spricht mehr als die Hälfte der Zeit.
-- Eine Frage auf einmal. Pause aushalten.
-- Zusammenfassen vor jedem Übergang: "Wenn ich Sie richtig verstehe, ..."
-- Am Ende immer eine Zusage holen (Termin, Unterlage, Person), nicht "ich melde mich".
-- Nichts fragen, was in CRM, Mail oder LinkedIn schon steht.
+## Ground rules
+- Listening is most of it. Rule of thumb: the other person talks more than half the time.
+- One question at a time. Sit through the pause.
+- Summarize before every transition: "If I understand you correctly, ..."
+- Always get a commitment at the end (meeting, document, person), not "I will get back to you".
+- Never ask for anything that is already in the CRM, email or LinkedIn.
 
-## Stufe 1: Erstgespräch
+## Stage 1: First call
 
-**Ziel:** Gibt es ein Problem, das sich zu lösen lohnt, und können wir helfen?
+**Goal:** is there a problem worth solving, and can we help?
 
-| Thema | Fragen |
+| Topic | Questions |
 |---|---|
-| Ausgangslage | Wie machen Sie <Thema> heute? Wer kümmert sich darum? |
-| Problem | Was läuft dabei nicht so, wie Sie es wollen? Wann ist das zuletzt passiert? |
-| Folgen | Was hat das gekostet: Zeit, Geld, Nerven? Wer hat es gemerkt? |
-| Ziel | Woran würden Sie in drei Monaten merken, dass es besser ist? |
-| Dringlichkeit | Warum jetzt? Was passiert, wenn Sie nichts ändern? |
-| Entscheidung | Wer entscheidet außer Ihnen mit? Wie haben Sie so etwas zuletzt entschieden? |
-| Budget | Gibt es für das Thema schon ein Budget, oder muss eins entstehen? |
+| Starting point | How do you handle <topic> today? Who takes care of it? |
+| Problem | What is not working the way you want? When did that last happen? |
+| Consequences | What did it cost: time, money, nerves? Who noticed? |
+| Goal | How would you notice in three months that it is better? |
+| Urgency | Why now? What happens if you change nothing? |
+| Decision | Who else decides besides you? How did you decide on something like this last time? |
+| Budget | Is there already a budget for this, or does one need to be created? |
 
-Zusage: zweiter Termin (Konzept), mit den Mitentscheidern.
+Commitment: second meeting (concept), with the co-decision makers.
 
-## Stufe 2: Konzept oder Demo (optional)
+## Stage 2: Concept or demo (optional)
 
-**Ziel:** Passt unser Weg zu ihrem Problem? Zeigen nur, was zu ihrer Aussage passt.
+**Goal:** does our approach fit their problem? Show only what matches what they said.
 
-- Sie hatten gesagt, <Zitat aus Erstgespräch>. Ist das noch der wichtigste Punkt?
-- Was müsste das, was ich Ihnen gleich zeige, können, damit es sich lohnt?
-- (Nach dem Zeigen) Was davon würde bei Ihnen funktionieren, was nicht?
-- Was bräuchten Sie, um eine Entscheidung zu treffen?
-- Bis wann wollen Sie entscheiden? → **Entscheidungstermin vereinbaren.**
+- You said <quote from the first call>. Is that still the most important point?
+- What would what I am about to show you need to do to be worth it?
+- (After showing) What of this would work for you, what would not?
+- What would you need to make a decision?
+- By when do you want to decide? → **Agree on a decision date.**
 
-Zusage: Entscheidungstermin im Kalender. Ohne ihn kein Angebot.
+Commitment: decision date in the calendar. Without it, no offer.
 
-## Stufe 3: Abschluss
+## Stage 3: Closing
 
-**Ziel:** Offene Punkte klären, Unterschrift.
+**Goal:** clear open points, signature.
 
-- Was steht zwischen uns und einer Entscheidung am <Entscheidungstermin>?
-- Welche Option passt besser, und warum?
-- Wer muss das Angebot noch sehen?
-- Wenn wir am <Datum> starten, was brauchen Sie dafür von uns?
+- What stands between us and a decision on <decision date>?
+- Which option fits better, and why?
+- Who else needs to see the offer?
+- If we start on <date>, what do you need from us for that?
 
-## Einwände: erst fragen, dann antworten
-| Einwand | Rückfrage zuerst |
+## Objections: ask first, then answer
+| Objection | Question first |
 |---|---|
-| "Zu teuer." | Im Vergleich wozu? |
-| "Haben wir schon." | Was funktioniert daran gut, was nicht? |
-| "Keine Zeit gerade." | Was hat gerade Vorrang? Wann wäre ein guter Zeitpunkt? |
-| "Schicken Sie mal Unterlagen." | Gern. Worauf soll ich darin besonders eingehen? |
+| "Too expensive." | Compared to what? |
+| "We already have that." | What works well about it, what does not? |
+| "No time right now." | What has priority right now? When would be a good time? |
+| "Just send me some material." | Gladly. What should I focus on in it? |
 
-Antworten auf Einwände stehen in `firma/einwaende.md`. Preise im Gespräch nur aus `firma/angebot.md`.
+Answers to objections are in `firma/einwaende.md`. Prices in the call only from `firma/angebot.md`.

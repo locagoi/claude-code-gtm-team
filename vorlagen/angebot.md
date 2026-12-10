@@ -1,78 +1,80 @@
-# Angebotsvorlage
+# Offer template
 
-Für `sales-angebot`. Zwei Stufen: erst das Entscheidungsangebot (Optionen), dann fehlende Infos klären, dann das finale, unterschriftsreife Angebot.
+For `sales-angebot`. Two stages: first the decision offer (options), then clarify missing information, then the final offer, ready to sign.
 
-**Harte Regeln**
-- **Entscheidungstermin vorher.** Kein Angebot ohne Datum, das im Gespräch vereinbart wurde. Fehlt es, wird kein Angebot geschrieben, sondern eine Rückfrage-Mail mit Terminvorschlag. Warum: Angebote ohne Datum versanden.
-- **Zahlung zu Beginn.** Warum: Zahlung am Ende verschiebt das Risiko zu dir und verlängert den Start.
-- **Preise und Rabatte nur aus `firma/angebot.md`.** Nie raten, nie runden, nie "ca.". Fehlt ein Wert, bleibt `<LÜCKE: ...>` stehen, und das Angebot geht nicht zur Freigabe, bevor die Lücke geschlossen ist.
-- **Referenzen nur aus `firma/belege.md`** mit "Darf öffentlich: ja" oder ausdrücklicher Freigabe für dieses Angebot.
-- Rechtstexte (AGB, Vertrag) nur aus freigegebenen Vorlagen, nie selbst formulieren.
+**Hard rules**
+- **Decision date first.** No offer without a date agreed in the call. If it is missing, no offer is written; instead a follow-up email with a proposed meeting. Why: offers without a date fizzle out.
+- **Payment up front.** Why: payment at the end shifts the risk to you and delays the start.
+- **Prices and discounts only from `firma/angebot.md`.** Never guess, never round, never "approx.". If a value is missing, the gap marker `<GAP: ...>` stays in place, and the offer does not go to approval until the gap is closed.
+- **References only from `firma/belege.md`** with "May be public: yes" or explicit approval for this offer.
+- Legal texts (terms and conditions, contract) only from approved templates, never phrase them yourself.
 
 ---
 
-## Stufe 1: Entscheidungsangebot
+## Stage 1: Decision offer
 
 ```
-# Angebot für <Firma>
+# Offer for <company>
 
-Entscheidungstermin: <Datum, im Gespräch am <Datum> vereinbart>
+Decision date: <date, agreed in the call on <date>>
 
-## Ausgangslage
-<zwei bis drei Sätze in den Worten des Kunden, aus der Nachbereitung>
+## Starting point
+<two to three sentences in the customer's words, from the call follow-up>
 
-## Ziel
-<Kennzahl, die sich bewegen soll, mit Ausgangswert, falls bekannt>
+## Goal
+<metric that should move, with baseline if known>
 
-## Optionen
-| | Option A: <Name> | Option B: <Name> |
+## Options
+| | Option A: <name> | Option B: <name> |
 |---|---|---|
-| Umfang | <aus firma/angebot.md> | <aus firma/angebot.md> |
-| Start | <Datum> | <Datum> |
-| Preis | <aus firma/angebot.md> | <aus firma/angebot.md> |
+| Scope | <from firma/angebot.md> | <from firma/angebot.md> |
+| Start | <date> | <date> |
+| Price | <from firma/angebot.md> | <from firma/angebot.md> |
 
-Unsere Empfehlung: <Option> · weil <ein Satz, Bezug auf Ausgangslage>
+Our recommendation: <option> · because <one sentence, referring to the starting point>
 
-## Offen bis zum finalen Angebot
-- <z. B. Anzahl Standorte, Ansprechpartner Technik>
+## Open until the final offer
+- <e.g. number of locations, technical contact>
 
-## Zahlung
-Zu Beginn, <Zahlungsweg aus firma/angebot.md>.
+## Payment
+Up front, <payment method from firma/angebot.md>.
 
-## Nächster Schritt
-Sie wählen eine Option bis <Entscheidungstermin>. Danach erhalten Sie das finale Angebot zur Unterschrift.
+## Next step
+You choose an option by <decision date>. After that you receive the final offer for signature.
 ```
 
-## Stufe 2: Finales Angebot
+## Stage 2: Final offer
 
 ```
-# Angebot für <Firma> · <Option>
+# Offer for <company> · <option>
 
-Entscheidungstermin: <Datum>
+Decision date: <date>
 
-## Leistung
-<genau was, ab wann, in welchem Umfang>
+## Service
+<exactly what, from when, in what scope>
 
-## Preis
-<Betrag aus firma/angebot.md> <Laufzeit>
-<Rabatt als eine Zeile, nur wenn vereinbart und freigegeben>
+## Price
+<amount from firma/angebot.md> <term>
+<discount as one line, only if agreed and approved>
 
-## Zahlung
-Zu Beginn, <Zahlungsweg>.
+## Payment
+Up front, <payment method>.
 
-## Bedingungen
-<Verweis auf freigegebene AGB/Vertragsvorlage>
+## Conditions
+<reference to approved terms and conditions / contract template>
 
-## Nächster Schritt
-Unterschrift bis <Entscheidungstermin>, Start am <Datum>.
+## Next step
+Signature by <decision date>, start on <date>.
 ```
 
-## Begleitmail (Entwurf)
+## Cover email (draft)
 
 ```
-<Name>, wie besprochen das Angebot. Kurz zusammengefasst: <ein Satz Ziel>,
-<Option>, Start <Datum>. Wir hatten <Entscheidungstermin> für Ihre Entscheidung
-vereinbart. Wenn vorher Fragen auftauchen, rufen Sie mich gern an.
+<Name>, here is the offer as discussed. In short: <one sentence goal>,
+<option>, start <date>. We agreed on <decision date> for your decision.
+If questions come up before then, feel free to call me.
 ```
 
-Nachfassen nach Versand: Tag 2, 5, 10. Nach Tag 10 ohne Reaktion: "keine Entscheidung", Wiedervorlage setzen.
+Follow-up after sending: day 2, 5, 10. After day 10 with no reaction: "no decision", set a reminder.
+
+Write the final copy in your prospect's language and form of address (`firma/stil.md`).

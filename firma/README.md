@@ -1,16 +1,16 @@
-# firma/: dein Kontext
+# firma/: your context
 
-Diese Dateien füllst du einmal aus, am schnellsten mit `/setup`. Alle Agenten lesen sie. Je besser sie sind, desto weniger fragen die Agenten.
+You fill in these files once, fastest with `/setup`. All agents read them. The better they are, the fewer questions the agents ask.
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `angebot.md` | Was du verkaufst, für wen, Preislogik, Bedingungen |
-| `zielgruppe.md` | Zielkriterien, Personas, Ausschlüsse (pflegt später `outbound-zielgruppe`) |
-| `belege.md` | Jede Zahl und jede Aussage, die nach außen darf, mit Quelle |
-| `stil.md` | Wie du schreibst, Beispiele, was nie vorkommen darf |
-| `einwaende.md` | Häufige Einwände und deine Antworten |
-| `kennzahlen.md` | Ziele, Ausgangswerte, Tagesziele, Prüfdaten |
-| `ki-fragen.md` | Fragen, bei denen KI-Assistenten dich empfehlen sollen |
-| `werkzeuge.md` | Welche Anbindungen da sind. Ohne Anbindung bleibt alles Entwurf |
+| `angebot.md` | What you sell, to whom, pricing logic, conditions |
+| `zielgruppe.md` | Target criteria, personas, exclusions (later maintained by `outbound-zielgruppe`) |
+| `belege.md` | Every number and every claim that may go outside, with its source |
+| `stil.md` | How you write, examples, what must never appear |
+| `einwaende.md` | Common objections and your answers |
+| `kennzahlen.md` | Goals, baselines, daily targets, review dates |
+| `ki-fragen.md` | Questions for which AI assistants should recommend you |
+| `werkzeuge.md` | Which connections exist. Without a connection everything stays a draft |
 
-Nie Werte aus `docs/beispiele/` übernehmen. Die gehören zu einer fiktiven Firma.
+Never copy values from `docs/beispiele/`. They belong to a fictional company.

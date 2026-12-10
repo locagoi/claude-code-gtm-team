@@ -1,15 +1,15 @@
-# Prioritäten
+# Priorities
 
-Jede neue Eingabe wird hier einsortiert, nicht in Eingangsreihenfolge abgearbeitet. Gepflegt vom Master-Agenten.
+Every new input is sorted here, not worked through in order of arrival. Maintained by the master agent.
 
-## P0: Umsatz oder Kunden heute betroffen
-- <Aufgabe> · Owner · Kennzahl · Prüfdatum
+## P0: revenue or customers affected today
+- <task> · owner · metric · review date
 
-## P1: diese Woche
+## P1: this week
 -
 
-## P2: danach
+## P2: after that
 -
 
-## Bewusst nicht gemacht (unnötig)
+## Deliberately not done (unnecessary)
 -

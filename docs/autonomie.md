@@ -1,70 +1,70 @@
-# Autonomie: wie sich das Team selbst führt
+# Autonomy: how the team runs itself
 
-Das Wichtigste an diesem Repository sind nicht die 22 Rollen. Es ist, dass die Agenten sich untereinander selbst managen und sich über Feedback-Loops selbst verbessern. Der Mensch setzt Ziele und trifft die wenigen Entscheidungen, die wirklich seine sind.
+The most important thing in this repository is not the 22 roles. It is that the agents manage each other and improve themselves through feedback loops. The human sets goals and makes the few decisions that are truly theirs.
 
-## 1. Selbst managen
+## 1. Self-management
 
 ```
-Ziel vom Menschen
+Goal from the human
    │
-Master-Agent ── zerlegt, schreibt Aufträge aufs Board, bestimmt Prüfer
+Master agent ── splits it up, writes orders to the board, assigns reviewers
    │
 Board (ops/board.md) ◄──────────────────────────────┐
-   │ Agenten holen sich ihre Aufträge selbst        │
-Fach-Agent ── arbeitet, prüft sich selbst ── meldet Ergebnis zurück
+   │ agents pick up their own orders                │
+Specialist agent ── works, checks itself ── reports the result back
    │                                                │
-anderer Agent prüft (nie der eigene) ── zurück mit Befund ──┘
-   │ durchgelassen
-Livegang (nur nach Freigabe, wenn ein harter Stopp berührt ist)
+another agent reviews (never its own) ── back with finding ──┘
+   │ passed
+Go-live (only after approval, if a hard stop is touched)
    │
-kontrolle-health prüft alle zwei Stunden: läuft alles? hängt etwas?
+kontrolle-health checks every two hours: is everything running? is something stuck?
 ```
 
-**Die Regeln dahinter:**
+**The rules behind it:**
 
-1. **Aufträge werden geholt, nicht zugeteilt und abgewartet.** Jeder Agent liest beim Start das Board und nimmt sich Zeilen mit seinem Namen und Status `neu`. Abhängige Aufgaben startet der nächste Agent selbst, sobald die vorherige `fertig` ist.
-2. **Jeder meldet zurück.** Ergebnis und Belege landen in der Aufgaben-Datei, Status `zur-pruefung`. Kein "ich bin dran" ohne Datei.
-3. **Niemand prüft sich selbst.** Jede Aufgabe hat einen Prüfer, der nicht der Owner ist. Für alles, was live geht, ist das `kontrolle-review`.
-4. **Hänger werden von anderen erkannt.** Jeder Agent, der das Board liest, stößt eine Aufgabe ohne Bewegung seit 48 Stunden einmal beim Owner an. `kontrolle-health` macht das alle zwei Stunden systematisch. Hängt es danach immer noch, verteilt der Master-Agent neu.
-5. **Agenten fragen Agenten.** Wer etwas braucht, legt eine Datei in `ops/inbox/<agent>/`. Rückfragen innerhalb des Mandats beantwortet der Master-Agent. Der Mensch wird dafür nicht geweckt.
-6. **Ein Ziel ist ein Mandat.** Was zum Erreichen eines gesetzten Ziels nötig ist, gilt als freigegeben. Zwischendurch wird nicht gefragt.
+1. **Orders are picked up, not assigned and waited for.** Every agent reads the board at start and takes rows with its name and status `neu` (new). The next agent starts dependent tasks itself as soon as the previous one is `fertig` (done).
+2. **Everyone reports back.** Result and evidence land in the task file, status `zur-pruefung` (in review). No "I'm on it" without a file.
+3. **Nobody reviews themselves.** Every task has a reviewer who is not the owner. For everything that goes live, that is `kontrolle-review`.
+4. **Others detect stalls.** Every agent that reads the board nudges the owner once about a task with no movement for 48 hours. `kontrolle-health` does this systematically every two hours. If it is still stuck after that, the master agent reassigns it.
+5. **Agents ask agents.** Whoever needs something puts a file in `ops/inbox/<agent>/`. The master agent answers questions within the mandate. The human is not woken up for that.
+6. **A goal is a mandate.** Whatever is needed to reach a set goal counts as approved. No asking in between.
 
-## 2. Was zum Menschen kommt
+## 2. What reaches the human
 
-Nur fünf Dinge, gebündelt im Morgen-Briefing (höchstens drei Entscheidungen am Tag):
+Only five things, bundled in the morning briefing (at most three decisions a day):
 
-| Harter Stopp | Beispiel |
+| Hard stop | Example |
 |---|---|
-| Geld | Abo, Postfach, Domain, Daten kaufen, Budget erhöhen |
-| Recht | Vertragstexte, AGB, rechtlich heikle Aussagen |
-| Erstversand | eine neue Sequenz geht zum ersten Mal raus, ein Angebot, ein Post |
-| Löschen | alles, was sich nicht rückgängig machen lässt |
-| Skalieren | einen Gewinner mit mehr Volumen oder mehr Geld fahren |
+| Money | subscription, mailbox, domain, buying data, raising a budget |
+| Law | contract texts, terms and conditions, legally sensitive statements |
+| First send | a new sequence goes out for the first time, an offer, a post |
+| Deleting | anything that cannot be undone |
+| Scaling | running a winner with more volume or more money |
 
-Alles andere entscheiden die Agenten und begründen es in einem Satz. Warum: Als die Agenten zu viel fragten, wurde der Mensch zum Engpass, und nichts lief mehr ohne ihn.
+The agents decide everything else and justify it in one sentence. Why: when the agents asked too much, the human became the bottleneck, and nothing ran without them.
 
-## 3. Selbst lernen
+## 3. Self-learning
 
-Jeder Agent hat in seiner Datei einen Abschnitt **Feedback-Loop**:
+Every agent has a **Feedback loop** section in its file:
 
-- **Kennzahl**: woran er sich messen lässt (z. B. Mails je positiver Antwort, Gespräche je Post).
-- **Ziel**: wohin die Kennzahl soll.
-- **Prüfrhythmus**: wann er misst und bewertet.
-- **Darf selbst anpassen**: was er ohne Freigabe ändern darf (Varianten, Reihenfolge, Formulierungen).
-- **Nur mit Freigabe**: was einen harten Stopp berührt.
+- **Metric**: what it is measured by (e.g. emails per positive reply, calls per post).
+- **Target**: where the metric should go.
+- **Review rhythm**: when it measures and scores.
+- **May adjust itself**: what it may change without approval (variants, order, wording).
+- **Only with approval**: what touches a hard stop.
 
-Der Kreislauf (Skill `feedback-loop`):
+The cycle (skill `feedback-loop`):
 
 ```
-messen → Signale des Menschen einsammeln → Variante testen
-   → bewerten (wirkt / wirkt nicht / unklar)
-   → mit Beleg zur Regel machen → skalieren (Freigabe) oder stoppen
-   → nächster Test
+measure → collect the human's signals → test a variant
+   → score (works / does not work / unclear)
+   → turn into a rule with evidence → scale (approval) or stop
+   → next test
 ```
 
-- **Jede Freigabe und jede Korrektur ist ein Signal.** Sie wird in `docs/lernen/signale.md` festgehalten und fließt als Beispiel in die nächsten Entwürfe.
-- **Stil aus eigenen Nachrichten.** Entwürfe lernen aus dem, was der Mensch selbst geschrieben, geändert oder gelobt hat.
-- **Regel erst mit Beleg.** Eine Erkenntnis ohne Zahlen ist eine Hypothese. Erst mit Evidenz und Konfidenz wandert sie nach `docs/lernen/erkenntnisse.md` und dann in die Regeln des Agenten.
-- **Was wirkt, wird skaliert. Was nicht wirkt, wird gestoppt.**
+- **Every approval and every correction is a signal.** It is recorded in `docs/lernen/signale.md` and feeds into the next drafts as an example.
+- **Style from your own messages.** Drafts learn from what the human wrote, edited or praised.
+- **A rule only with evidence.** A finding without numbers is a hypothesis. Only with evidence and confidence does it move to `docs/lernen/erkenntnisse.md` and then into the agent's rules.
+- **What works gets scaled. What does not work gets stopped.**
 
-Details: `docs/lernen.md`. Zusammenarbeit im Einzelnen: `docs/zusammenarbeit.md`.
+Details: `docs/lernen.md`. Collaboration in detail: `docs/zusammenarbeit.md`.

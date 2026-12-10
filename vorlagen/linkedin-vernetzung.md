@@ -1,43 +1,45 @@
-# LinkedIn: Vernetzung und Follow-up
+# LinkedIn: connection and follow-up
 
-Für `outbound-kaltakquise`. Tag 0 der Sequenz ist die Vernetzung. Die Mails folgen an Tag 2, 3 und 7. LinkedIn-Nachrichten kommen nur nach angenommener Vernetzung und ersetzen keine Mail.
+For `outbound-kaltakquise`. Day 0 of the sequence is the connection request. The emails follow on days 2, 3 and 7. LinkedIn messages only come after an accepted connection and do not replace an email.
 
-## Vernetzungsanfrage (Tag 0)
+Write the final copy in the prospect's language and form of address (`firma/stil.md`).
 
-Variante ohne Nachricht: oft die beste Annahmequote. Testen.
+## Connection request (day 0)
 
-Variante mit einem Satz (unter 200 Zeichen):
+Variant without a message: often the best acceptance rate. Test it.
+
+Variant with one sentence (under 200 characters):
 ```
-Guten Tag <Name>, ich beschäftige mich viel mit <Thema der Zielgruppe> in <Branche>
-und würde mich gern vernetzen.
-```
-
-Nicht: Pitch, Link, "Ich habe gesehen, dass Sie ..." mit beobachteter Handlung.
-
-## Nach Annahme (frühestens am Folgetag)
-
-```
-Danke fürs Vernetzen, <Name>. Kurze Frage: Ist <Thema> bei Ihnen gerade ein Thema,
-oder läuft das rund?
+Hello <name>, I work a lot on <topic of the target audience> in <industry>
+and would be glad to connect.
 ```
 
-Warum eine Frage statt Angebot: Wer antwortet, hat ein Gespräch begonnen. Wer ein Angebot bekommt, hat eine Werbung bekommen.
+Not: a pitch, a link, "I saw that you ..." referring to an observed action.
 
-## Follow-up 1 (keine Antwort, nach 4 bis 5 Tagen)
-
-```
-<Name>, dazu haben wir <Magnet> gemacht. Soll ich es Ihnen hier schicken?
-```
-
-## Follow-up 2 (letzte Nachricht, nach weiteren 7 Tagen)
+## After acceptance (the next day at the earliest)
 
 ```
-Ich will nicht nerven, das ist meine letzte Nachricht dazu. Wenn <Thema> später
-wichtig wird, schreiben Sie mir einfach.
+Thanks for connecting, <name>. Quick question: is <topic> something you are
+dealing with right now, or is it running smoothly?
 ```
 
-## Regeln
-- Antwortet die Person per Mail oder LinkedIn, stoppt der andere Kanal sofort. Warum: Doppelte Nachrichten nach einer Antwort wirken wie Automatik.
-- Vorverlauf prüfen. Gibt es schon einen Chat, keine Vorlage, sondern Hold für den Menschen.
-- Du oder Sie wie in `firma/stil.md` für LinkedIn festgelegt. In Antworten immer spiegeln.
-- Tageslimits des LinkedIn-Werkzeugs nicht ausreizen. Lieber gleichmäßig über die Woche.
+Why a question instead of an offer: someone who replies has started a conversation. Someone who gets an offer has received an ad.
+
+## Follow-up 1 (no reply, after 4 to 5 days)
+
+```
+<Name>, we made <magnet> on this. Shall I send it to you here?
+```
+
+## Follow-up 2 (last message, after another 7 days)
+
+```
+I do not want to be a nuisance, this is my last message on this. If <topic>
+becomes important later, just write to me.
+```
+
+## Rules
+- If the person replies by email or LinkedIn, the other channel stops right away. Why: duplicate messages after a reply look automated.
+- Check the prior conversation. If there is already a chat, no template; hold it for the human.
+- Informal or formal address as set in `firma/stil.md` for LinkedIn. In replies always mirror the other person.
+- Do not max out the daily limits of the LinkedIn tool. Better spread evenly over the week.

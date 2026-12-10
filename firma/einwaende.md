@@ -1,4 +1,4 @@
-# Einwände
+# Objections
 
-| Einwand | Was dahinter steckt | Antwort (eine Zeile) | Rückfrage |
+| Objection | What is behind it | Answer (one line) | Follow-up question |
 |---|---|---|---|

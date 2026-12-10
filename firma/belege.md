@@ -1,9 +1,9 @@
-# Belege
+# Evidence
 
-Nur was hier steht, darf in Posts, Mails, Artikeln und Angeboten vorkommen. Eine Zahl, die hier fehlt, bricht den Entwurf ab.
+Only what is listed here may appear in posts, emails, articles and offers. A number that is missing here stops the draft.
 
-| Aussage oder Zahl | Quelle (Datei, Auswertung, Datum) | Darf öffentlich? |
+| Claim or number | Source (file, analysis, date) | May be public? |
 |---|---|---|
 
-## Gesperrt
-- <Zahlen, die nie nach außen dürfen>
+## Blocked
+- <numbers that must never go outside>
