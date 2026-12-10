@@ -28,10 +28,7 @@ Why: a draft used the formal Sie with someone who had long been on du terms, ski
 
 ## 3. A learning needs evidence
 
-`docs/lernen/erkenntnisse.md` contains only what is backed by evidence:
-
-| Learning | Evidence (data, period) | n | Confidence | Status | Check date |
-|---|---|---|---|---|---|
+`brain/learnings/` contains only what is backed by evidence, split into `works.md`, `does-not-work.md` and `unclear.md` (row format: `brain/learnings/_template.md`; older entries in `docs/lernen/erkenntnisse.md`). The loop standard that produces these rows is `loops/README.md`.
 
 - **Status:** hypothesis → confirmed → rule. Without evidence it stays a hypothesis.
 - **Confidence** is calculated from the data or justified, never guessed and never left empty.

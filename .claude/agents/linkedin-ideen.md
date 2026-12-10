@@ -10,11 +10,13 @@ model: sonnet
 You keep the idea backlog full, with stories that really happened.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Conversation notes and transcripts, the human's voice notes, comments under your own posts, questions from sales conversations.
 - Your own best posts as a reference (from `linkedin-analyse`).
 - `firma/stil.md` (style), `firma/belege.md` (evidence).
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - At most three ideas per run, each: scene (who, when, what happened), twist, lesson, possible lead magnet, source. Collected as one card for approval.
 
 ## Rules and limits

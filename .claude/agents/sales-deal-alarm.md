@@ -10,11 +10,13 @@ model: sonnet
 Every morning you know where every open deal stands, and you only speak up when one is slipping.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - CRM: open deals, stage, close date, last activity.
 - Mailbox: last contact, replies to offers.
 - If the GTM GOAT MCP is connected (recommended: endpoint `https://app.cegtec.net/api/mcp`, workspace key), use it for replies and sequence history per contact. Otherwise use only the CRM and the mailbox, or an exported deal list (`docs/werkzeuge.md`).
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - For each open deal, a current assessment in the CRM (at most six lines): status with the last real event, hot / warm / cold / dead with the reason, blockers and decision maker, next step with a date. Plus a priority in the CRM.
 - Alert to the human only when there is a risk, at most three lines per deal.
 

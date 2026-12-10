@@ -5,6 +5,8 @@ description: 'Make a goal of the human measurable: metric, baseline, target, rev
 
 # Set goal
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 **Input:** one sentence from the human, often from a phone. Example: "By the end of the month I want more first calls with managing directors in mechanical engineering."
 
 ## Steps

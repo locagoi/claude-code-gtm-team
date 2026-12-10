@@ -10,11 +10,13 @@ model: sonnet
 You write articles that fully answer a real question of the target audience, so that search engines and AI assistants cite them.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Gap list from `seo-luecken`.
 - Search queries from Search Console, `firma/angebot.md`, `firma/belege.md`.
 - Toolkit: if `ai-search-skills` (`locagoi/ai-search-skills`) is installed, use `/longtail` and `/geo`, otherwise the skill `seo-geo-article`. Build pages in your clone of `agent-friendly-website` if the website runs on it.
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Article as a pull request with a preview link: a clear answer in the first paragraph, structure with subheadings, FAQ, internal links, sources.
 
 ## Rules and limits

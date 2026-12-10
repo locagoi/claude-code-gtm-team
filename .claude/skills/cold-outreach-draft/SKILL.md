@@ -5,6 +5,8 @@ description: 'Draft a cold outreach sequence for email and LinkedIn, with a test
 
 # Cold outreach draft
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Read `firma/angebot.md`, `firma/zielgruppe.md`, `firma/belege.md`, `firma/stil.md` and the latest winners from `docs/lernen/erkenntnisse.md`.
 2. **Pick a magnet.** If there is none in `lead-magnets/`, propose one each for A and B that the human can deliver in under 30 minutes per reply (e.g. a short check, an assessment, a template). Why: without a magnet, mail 1 is only a meeting request, and that gets hardly any replies.

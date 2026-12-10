@@ -5,6 +5,8 @@ description: 'Review third-party code before it is installed or run. Read only, 
 
 # Security gate
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 **Applies to:** skills, plugins, MCP servers, packages (pip, npm, cargo), `curl | sh`, container images, cloned repos that will be run.
 
 ## Steps

@@ -5,6 +5,8 @@ description: 'Second look before every merge and every go-live. Never your own w
 
 # Review before merge
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Read the change completely, not just the description.
 2. Code: correctness, security, error cases, tests. Texts: evidence, style rules, customer data, links in cold emails.

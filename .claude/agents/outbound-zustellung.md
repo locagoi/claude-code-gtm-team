@@ -10,6 +10,7 @@ model: sonnet
 You make sure mails arrive. Every day, for every mailbox, with the copy that is actually sent.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - List of all sending mailboxes per sender domain.
 - Current first mail of every active sequence (subject and body).
 - Results of the previous days.
@@ -17,6 +18,7 @@ You make sure mails arrive. Every day, for every mailbox, with the copy that is 
 - Toolkit: if the plugin `gtm` (from `locagoi/gtm-outbound-skills`) is installed, use `deliverability`, otherwise `docs/playbooks/zustellbarkeit.md`.
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Table per mailbox: inbox rate per recipient provider, trend, status healthy / watch / burned.
 - Proposals to the master agent: pause a mailbox, shorten the copy, change the provider assignment.
 

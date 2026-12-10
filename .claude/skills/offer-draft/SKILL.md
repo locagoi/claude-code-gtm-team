@@ -5,6 +5,8 @@ description: 'Offer as a draft with a decision date, plus a follow-up plan for d
 
 # Offer draft
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Prerequisites
 - A decision date is agreed. If it is missing: no offer, but a task "clarify decision date".
 

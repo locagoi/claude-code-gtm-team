@@ -5,6 +5,8 @@ description: 'The daily briefing for the human: progress, bottleneck, at most th
 
 # Morning briefing
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Recount the numbers per goal yourself (do not copy them from agent reports). Board status: call `ops/scripts/board-status.sh` on its own, without `bash` in front and without a pipe. Why: this way the permission from `.claude/settings.json` applies, also in cron runs.
 2. **Push stalled work.** Tasks with status `neu` or `zur-pruefung` that only wait for an agent (not for the human): hand them to the subagent now, if this run is allowed to. Otherwise, under "Today for you", give the one sentence the human uses to start them, e.g. `kontrolle-review: check task 002`. Why: without cron no agent runs on its own. In testing, the first send waited for a review that never started.

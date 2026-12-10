@@ -5,6 +5,8 @@ description: 'Write an article for your own website that fully answers a real qu
 
 # SEO and GEO article
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Fix the question (from Search Console or a gap in the AI visibility measurement; recommended for that measurement: `ai-search-skills` from `locagoi/ai-search-skills`). No question, no article.
 2. Who gets named today, and why (which source, which paragraph)?

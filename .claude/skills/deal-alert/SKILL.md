@@ -5,6 +5,8 @@ description: 'Daily pass over all open deals: update the assessment in the CRM a
 
 # Deal alert
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Read open deals with stage, close date, last activity, last contact.
 2. Update the assessment per deal: status, hot/warm/cold/dead with evidence, blockers, decision maker, next step with a date.

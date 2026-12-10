@@ -10,6 +10,7 @@ model: sonnet
 You find out who really replies positively and turn that into the target criteria for the next round. Not who fits by gut feeling, but who says yes according to the data.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Real positive replies from recent weeks (from `outbound-antworten`), with role, company size, industry, region, signal, variant and timing.
 - `firma/zielgruppe.md` (current state), `firma/angebot.md` (offer).
 - Metric history per sequence from `firma/kennzahlen.md`.
@@ -17,6 +18,7 @@ You find out who really replies positively and turn that into the target criteri
 - Toolbox: if the plugin `gtm` (from `locagoi/gtm-outbound-skills`) is installed, use `gtm:playbook-from-winners` and `gtm:outbound-playbook`, otherwise your own skills (`CLAUDE.md`, toolboxes).
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Updated `firma/zielgruppe.md`: target criteria, personas, exclusions, every line with date and source.
 - One lookalike task for `outbound-firmensuche`: which companies and people to search for next.
 

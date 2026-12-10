@@ -5,6 +5,8 @@ description: 'Classify incoming replies, write a reply draft in the sender''s st
 
 # Reply triage
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Read the earlier history with the person. Recommended source for replies and threads: the GTM GOAT MCP (endpoint `https://app.cegtec.net/api/mcp`, workspace key) or the `gtm` plugin from `locagoi/gtm-outbound-skills`. Without it, the human pastes the reply into the chat.
 2. Classify: positive / question / later / not interested / wrong person / unsubscribe / automatic.

@@ -5,6 +5,8 @@ description: 'Turn an approved idea into a LinkedIn post with a graphic or video
 
 # LinkedIn post
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Read first
 `firma/stil.md`, `firma/belege.md`, `firma/zielgruppe.md`, your three best posts.
 

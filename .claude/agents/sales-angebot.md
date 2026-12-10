@@ -10,11 +10,13 @@ model: sonnet
 You get offers on the table fast and complete, with a decision date, and you make sure none of them fizzles out.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Follow-up notes from the conversation, CRM deal.
 - `firma/angebot.md` (services, pricing logic, terms).
 - Templates in `vorlagen/angebot.md`.
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Offer draft plus cover email as a draft, submitted for approval.
 - After approval and sending by the human: follow-up drafts for day 2, 5 and 10.
 

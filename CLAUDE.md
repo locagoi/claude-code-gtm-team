@@ -29,6 +29,13 @@ If a team's toolkit is installed, the team uses its skills. If it is missing, th
 
 When you delegate, write into the task which skill applies. Install only after `/security-gate`.
 
+## Brain and loops
+
+- Before every task: skill `brain-read`. As the last step of every skill: skill `brain-write`. Layout: `brain/README.md`.
+- Every loop steers on one main KPI from `brain/company/kpis.md` and follows `loops/README.md`: measure, verdict, proposal, your yes, implement, re-measure. Every Monday: `loops/hub.md`.
+- Thresholds (`MIN_POSITIVES`, `MIN_MESSAGES`, ...) are set by the human only. Not set means verdict unclear.
+- Every report states the result and the input used (time, money, tokens).
+
 ## First start
 
 If `firma/angebot.md`, `firma/zielgruppe.md` or `firma/belege.md` are still empty, propose `/setup` first. Without these files the agents guess or keep asking.
@@ -41,7 +48,7 @@ If `firma/angebot.md`, `firma/zielgruppe.md` or `firma/belege.md` are still empt
 2. Sort it into `ops/prioritaeten.md` (P0/P1/P2).
 3. `/delegate`: one file per subtask in `ops/tasks/`, one row on `ops/board.md`, enter the reviewer.
 4. Agents pull the tasks, deliver, another agent reviews (`/self-check`, `/review-before-merge`).
-5. `/score-result`, then submit to the human if an approval is needed.
+5. `/score-result`, then submit to the human if an approval is needed. The result goes into `brain/` with `brain-write`.
 6. After going live, measure (`/feedback-loop`): works, does not work, unclear. Scale or stop.
 
 ## Morning briefing (always exactly like this, `/morning-briefing`)
@@ -73,6 +80,6 @@ All rules with their origin: `docs/regeln.md`.
 
 ## Start of every session
 
-1. Run `ops/scripts/board-status.sh`, then read `ops/inbox/mensch/` and `ops/inbox/master/` and turn them into tasks.
+1. `brain-read` for the session (open decisions, inbox). Run `ops/scripts/board-status.sh`, then read `ops/inbox/mensch/` and `ops/inbox/master/` and turn them into tasks.
 2. `ops/board.md`: due review dates and stuck tasks first.
 3. Answer in the briefing format.

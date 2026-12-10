@@ -10,11 +10,13 @@ model: sonnet
 You find out why an assistant names a competitor and not us, and you issue the task that changes it.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Measurement run from `seo-ki-sichtbarkeit`.
 - Sources cited for competitors, your own pages.
 - Toolkit: if `ai-search-skills` (`locagoi/ai-search-skills`) is installed, use `/demand` and `/geo`, otherwise your own skills (`CLAUDE.md`, toolkits). Check technical gaps of the website with `/audit-agent-friendly` from `agent-friendly-website`, if available.
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Per run at most three gaps: question, who gets named, why (which source), what is missing, task for `seo-artikel`.
 - Re-measurement after going live and after seven days.
 

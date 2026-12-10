@@ -5,6 +5,8 @@ description: 'Before handover, an agent checks its own work against its rules an
 
 # Self-check
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Before every handover (the executing agent)
 1. Read the order again. Is the result format met?
 2. Go through your own rules line by line. Fix every broken rule, do not justify it.

@@ -14,3 +14,5 @@ You fill in these files once, fastest with `/setup`. All agents read them. The b
 | `werkzeuge.md` | Which connections exist. Without a connection everything stays a draft |
 
 Never copy values from `docs/beispiele/`. They belong to a fictional company.
+
+**Brain:** the shared layout for all toolkits is `brain/` (see `brain/README.md`). `firma/` stays because `/setup` and the agents read these paths; it maps to `brain/company/`. `brain-read` reads both.
