@@ -9,7 +9,7 @@ Order on the board, to `outbound-kaltakquise`:
 ```
 Sequence for managing directors in mechanical engineering, 50 to 250 employees, signal: job ad
 "maintenance technician (m/f/d)" in the last 4 weeks. Magnet: maintenance checklist.
-Goal: under 400 emails per positive reply.
+Goal: under `MAX_EMAILS_PER_POSITIVE` emails per positive reply.
 ```
 
 Read: `firma/angebot.md`, `firma/zielgruppe.md`, `firma/belege.md`, `firma/stil.md` (formal address in cold emails), `docs/lernen/erkenntnisse.md`.
@@ -25,7 +25,7 @@ Recommended for sending and measuring the arms: GTM GOAT MCP (endpoint `https://
 | A | Job ad maintenance technician | Whoever is hiring a maintenance technician feels right now that knowledge depends on single people. The checklist hits exactly this pain. | Topic: staff shortage |
 | B | Unplanned downtime | Managing directors react more strongly to the cost of downtime than to staffing topics. | Different hook, shorter emails, same magnet |
 
-Measurement: emails per real positive reply per arm. Decide only from 400 emails per arm. Before that, the verdict is "unclear".
+Measurement: emails per real positive reply per arm. Decide only from `MAX_EMAILS_PER_POSITIVE` emails per arm. Before that, the verdict is "unclear".
 
 ### Day 0: LinkedIn connection (A and B the same)
 

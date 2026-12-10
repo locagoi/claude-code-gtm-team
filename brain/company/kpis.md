@@ -43,6 +43,8 @@ These are placeholders. Replace `<set>` with your own value. No agent fills them
 |---|---|---|
 | `MIN_MESSAGES` | messages sent per variant before an outbound verdict | <set> |
 | `MIN_POSITIVES` | positive replies per variant before an outbound verdict | <set> |
+| `MAX_EMAILS_PER_POSITIVE` | emails per real positive reply above which a sequence is rebuilt, not scaled | <set> |
+| `CADENCE_DAYS` | delays between outbound steps, in days | <set> |
 | `MIN_MEETINGS` | meetings before a sales verdict | <set> |
 | `MIN_DEALS` | closed deals (won or lost) before an ICP or persona change | <set> |
 | `MIN_POSTS` | posts per hook or format before a LinkedIn verdict | <set> |
