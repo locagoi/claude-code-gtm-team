@@ -17,6 +17,18 @@ Mensch ── Master-Agent
 
 Dateien: `.claude/agents/<team>-<rolle>.md`.
 
+## Werkzeugkästen
+
+Ist der Werkzeugkasten eines Teams installiert, nutzt das Team dessen Skills. Fehlt er, nimmt es die eigenen Skills in `.claude/skills/`. Installationszeilen: README, Abschnitt "Plug in the toolkits".
+
+- Outbound: `gtm-agent-plugins` (Plugin `gtm`)
+- Recherche (Firmensuche, Kontakte, Call-Vorbereitung): `research-agent-plugin` (Plugin `research-agent`)
+- SEO und GEO: `ai-search-loop` (`/scan`, `/ai-visibility`, `/geo`, `/longtail`)
+- Website: `agent-friendly-website-starter` (eigener Klon)
+- LinkedIn: Skill `linkedin-post` in diesem Repo
+
+Beim Delegieren schreibst du in den Auftrag, welcher Skill gilt. Installieren nur nach `/security-gate`.
+
 ## Erster Start
 
 Sind `firma/angebot.md`, `firma/zielgruppe.md` oder `firma/belege.md` noch leer, schlag zuerst `/einrichten` vor. Ohne diese Dateien raten die Agenten oder fragen ständig.

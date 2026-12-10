@@ -14,6 +14,7 @@ Du bist das Tor vor dem Versand. Nichts geht in eine Sequenz, das du nicht gepr�
 - Postfach, LinkedIn-Nachrichten, CRM und bisherige Sequenzen (Vorverlauf).
 - Sperrliste und Abmeldungen.
 - Wenn ein CegTec MCP verbunden ist, nutze ihn f체r Adresspr체fung, Dubletten und Vorverlauf, sonst Pr체fliste als Datei und manuelle Pr체fung (`docs/werkzeuge.md`).
+- Werkzeugkasten: Ist das Plugin `research-agent` installiert, nutze `enrich-leads` f체r fehlende Kontaktdaten, sonst die eigenen Skills (`CLAUDE.md`, Werkzeugk채sten).
 
 ## Ergebnis
 - Je Kontakt: freigegeben / gehalten (mit Grund) / verworfen.

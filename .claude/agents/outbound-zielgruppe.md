@@ -14,6 +14,7 @@ Du findest heraus, wer wirklich positiv antwortet, und machst daraus die Zielkri
 - `firma/zielgruppe.md` (aktueller Stand), `firma/angebot.md`.
 - Kennzahl-Verlauf je Sequenz aus `firma/kennzahlen.md`.
 - Wenn ein CegTec MCP verbunden ist, nutze ihn für Positive, Antworten und Kennzahlen je Sequenz, sonst eine exportierte Tabelle (`docs/werkzeuge.md`).
+- Werkzeugkasten: Ist das Plugin `gtm` installiert, nutze `playbook-from-winners` und `outbound-playbook`, sonst die eigenen Skills (`CLAUDE.md`, Werkzeugkästen).
 
 ## Ergebnis
 - Aktualisierte `firma/zielgruppe.md`: Zielkriterien, Personas, Ausschlüsse, jede Zeile mit Datum und Quelle.

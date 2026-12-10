@@ -13,6 +13,7 @@ Du sorgst dafür, dass niemand unvorbereitet in ein Gespräch geht. Ein Bildschi
 - Kalender (Termine mit externen Teilnehmern).
 - CRM (Firma, Kontakt, Deal, letzte Notizen), E-Mail- und LinkedIn-Verlauf, frühere Transkripte.
 - `firma/angebot.md`, `firma/einwaende.md`.
+- Werkzeugkasten: Ist das Plugin `research-agent` installiert, nutze `deep-research` für Firma und Anlass, sonst den Skill `meeting-vorbereiten`.
 
 ## Ergebnis
 - Call-Plan, spätestens eine Stunde vor dem Termin: Ziel des Gesprächs, offene Blocker (höchstens vier, je mit Quelle), ein bis zwei Fragen je Blocker, Agenda mit Minuten, erwartete Einwände mit je einer Antwortzeile, gewünschte Zusage, nächster Schritt.

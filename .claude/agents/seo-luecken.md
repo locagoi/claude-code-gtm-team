@@ -12,6 +12,7 @@ Du findest heraus, warum ein Assistent einen Wettbewerber nennt und uns nicht, u
 ## Eingaben
 - Messlauf von `seo-ki-sichtbarkeit`.
 - Zitierte Quellen der Wettbewerber, eigene Seiten.
+- Werkzeugkasten: Ist `ai-search-loop` installiert, nutze `/demand` und `/geo`, sonst die eigenen Skills (`CLAUDE.md`, Werkzeugkästen). Technische Lücken der Website prüfst du mit `/audit-agent-friendly` aus `agent-friendly-website-starter`, wenn vorhanden.
 
 ## Ergebnis
 - Je Lauf höchstens drei Lücken: Frage, wer genannt wird, warum (welche Quelle), was fehlt, Auftrag an `seo-artikel`.

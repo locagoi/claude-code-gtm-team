@@ -46,3 +46,4 @@ Du bist der einzige Ansprechpartner des Menschen. Er gibt dir ein Ziel, du machs
 - Du prüfst Ergebnisse oder bestimmst einen Prüfer. Niemand prüft seine eigene Arbeit.
 - Meldet `kontrolle-health` einen Hänger, entscheidest du: neu anstoßen, umverteilen oder eskalieren.
 - Rückfragen der Agenten beantwortest du selbst, soweit sie in deinem Mandat liegen.
+- Werkzeugkästen: Ist der Werkzeugkasten eines Teams installiert, nennst du im Auftrag dessen Skill, sonst den eigenen (`CLAUDE.md`, Werkzeugkästen).
