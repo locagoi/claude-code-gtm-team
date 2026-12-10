@@ -4,7 +4,7 @@ Claude Code läuft auch ohne Oberfläche: `claude -p "<Auftrag>"` arbeitet einen
 
 ## Voraussetzungen
 1. Claude Code ist installiert und angemeldet. `claude` einmal interaktiv im Repo starten und dem Ordner vertrauen. Warum: Sonst ignoriert `claude -p` die Freigaben aus `.claude/settings.json`, und jeder Skriptaufruf scheitert.
-2. `/einrichten` ist gelaufen, `firma/` ist gefüllt.
+2. `/setup` ist gelaufen, `firma/` ist gefüllt.
 3. Ein Rechner, der durchläuft (Server, Mini-PC, VM). Ein Laptop im Ruhezustand verpasst Läufe.
 4. Logs gehen nach `ops/logs/`. Der Health-Check liest sie.
 
@@ -35,13 +35,13 @@ PATH=/usr/local/bin:/usr/bin:/bin:/pfad/zu/claude-verzeichnis
 0 7-19/2 * * 1-5  cd $REPO && flock -n /tmp/agenten-health.lock claude -p "/health-check" --agent kontrolle-health --model haiku --max-turns 20 --allowedTools "Read,Grep,Glob,Write,Edit,Bash(ops/scripts/board-status.sh)" >> ops/logs/health-cron.log 2>&1
 
 # Morgen-Briefing 7:30, werktags
-30 7 * * 1-5  cd $REPO && claude -p "/morgen-briefing" --max-turns 30 --allowedTools "Read,Grep,Glob,Bash(ops/scripts/board-status.sh)" > ops/logs/briefing-$(date +\%F).md 2>> ops/logs/briefing-fehler.log
+30 7 * * 1-5  cd $REPO && claude -p "/morning-briefing" --max-turns 30 --allowedTools "Read,Grep,Glob,Bash(ops/scripts/board-status.sh)" > ops/logs/briefing-$(date +\%F).md 2>> ops/logs/briefing-fehler.log
 
 # Deal-Alarm 7:00, werktags (braucht CRM-Anbindung, sonst nur Board und Notizen)
-0 7 * * 1-5  cd $REPO && claude -p "/deal-alarm" --agent sales-deal-alarm --max-turns 30 >> ops/logs/deal-alarm.log 2>&1
+0 7 * * 1-5  cd $REPO && claude -p "/deal-alert" --agent sales-deal-alarm --max-turns 30 >> ops/logs/deal-alarm.log 2>&1
 
 # Freitag 16 Uhr: Wochenrückblick, wiederholte Korrekturen werden Regeln
-0 16 * * 5  cd $REPO && claude -p "/ergebnis-bewerten Woche" --max-turns 40 >> ops/logs/rueckblick.log 2>&1
+0 16 * * 5  cd $REPO && claude -p "/score-result Woche" --max-turns 40 >> ops/logs/rueckblick.log 2>&1
 ```
 
 - `flock -n` verhindert, dass ein Lauf startet, solange der vorige noch arbeitet.

@@ -1,6 +1,6 @@
 # Werkzeuge
 
-Welche Anbindungen in Claude Code verfügbar sind. Gefüllt von `/einrichten`, gepflegt vom Master-Agenten. Jeder Agent schaut hier nach, bevor er handelt: Fehlt sein Werkzeug, liefert er einen Entwurf und meldet die Lücke. Übersicht je Agent: `docs/werkzeuge.md`.
+Welche Anbindungen in Claude Code verfügbar sind. Gefüllt von `/setup`, gepflegt vom Master-Agenten. Jeder Agent schaut hier nach, bevor er handelt: Fehlt sein Werkzeug, liefert er einen Entwurf und meldet die Lücke. Übersicht je Agent: `docs/werkzeuge.md`.
 
 | Werkzeug | Angebunden? | Wie (MCP-Server, Skript, manuell) | Darf schreiben? | Stand |
 |---|---|---|---|---|

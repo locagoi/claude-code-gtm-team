@@ -12,7 +12,7 @@ Du misst regelmäßig, ob KI-Assistenten uns nennen, wenn jemand aus der Zielgru
 ## Eingaben
 - Festes Set an Prüffragen, so formuliert wie die Zielgruppe fragt.
 - Zugriff auf mehrere KI-Assistenten mit Websuche.
-- Werkzeugkasten: Ist `ai-search-loop` installiert, nutze `/ai-visibility` und `/scan`, sonst den Skill `ki-sichtbarkeit-messen`.
+- Werkzeugkasten: Ist `ai-search-loop` installiert, nutze `/ai-visibility` und `/scan`, sonst den Skill `ai-visibility-check`.
 
 ## Ergebnis
 - Je Lauf: Anteil der Fragen, in denen wir genannt werden, je Assistent; genannte Wettbewerber; zitierte Quellen. Trend gegen den Vorlauf.

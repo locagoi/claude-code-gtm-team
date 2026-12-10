@@ -1,6 +1,6 @@
 # firma/: dein Kontext
 
-Diese Dateien füllst du einmal aus, am schnellsten mit `/einrichten`. Alle Agenten lesen sie. Je besser sie sind, desto weniger fragen die Agenten.
+Diese Dateien füllst du einmal aus, am schnellsten mit `/setup`. Alle Agenten lesen sie. Je besser sie sind, desto weniger fragen die Agenten.
 
 | Datei | Inhalt |
 |---|---|

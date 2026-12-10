@@ -1,6 +1,6 @@
 # Der Wächter: Prüfung vor der Veröffentlichung
 
-Nach `/einrichten` steht dein echtes Angebot, deine Zielgruppe und deine Kontaktdaten im Klon. Das ist gewollt. Es darf aber nicht aus Versehen öffentlich werden: bei einem Fork, einem Push in ein öffentliches Repo oder einer Kopie des Arbeitsstands.
+Nach `/setup` steht dein echtes Angebot, deine Zielgruppe und deine Kontaktdaten im Klon. Das ist gewollt. Es darf aber nicht aus Versehen öffentlich werden: bei einem Fork, einem Push in ein öffentliches Repo oder einer Kopie des Arbeitsstands.
 
 `scripts/check-generic.mjs` prüft das, bevor es passiert.
 

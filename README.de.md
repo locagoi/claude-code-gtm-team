@@ -20,7 +20,7 @@ claude
 Dann tipp:
 
 ```
-/einrichten
+/setup
 ```
 
 Du beantwortest **sechs Fragen in einer Nachricht**: was du verkaufst, an wen, welches Problem, woran du Bedarf erkennst, was du belegen kannst, dein Ziel. Stichworte reichen. Website-Text einfügen geht auch.
@@ -33,7 +33,7 @@ Du beantwortest **sechs Fragen in einer Nachricht**: was du verkaufst, an wen, w
 | Sequenz mit Variante A und B | Mails und LinkedIn-Nachrichten zum Kopieren, ohne Links, ohne erfundene Zahlen |
 | Wochenplan | Was du je Tag tust, wie viele Kontakte, woran du Freitag siehst, ob es wirkt |
 
-Ab dem nächsten Morgen: `/morgen-briefing`. Jeden Montag: `/wochenplan`.
+Ab dem nächsten Morgen: `/morning-briefing`. Jeden Montag: `/weekly-plan`.
 
 Ohne angebundene Werkzeuge verschickst du von Hand. Die Agenten schreiben, prüfen und rechnen. Wie ein fertiges Ergebnis aussieht: [`docs/beispiele/`](docs/beispiele/).
 
@@ -114,7 +114,7 @@ Du bekommst Zeit für das, was kein Agent kann: Gespräche mit Menschen.
 
 Nach dem Start gibst du dem Master weitere Ziele, auch vom Handy:
 ```
-/ziel-setzen 20 Erstgespräche mit Geschäftsführern aus dem Maschinenbau im nächsten Monat
+/set-goal 20 Erstgespräche mit Geschäftsführern aus dem Maschinenbau im nächsten Monat
 ```
 Der Master-Agent macht daraus Kennzahl, Ausgangswert, Ziel und Prüfdatum, verteilt die Aufträge aufs Board und fragt dich einmal gebündelt, was Geld oder Erstversand berührt.
 
@@ -142,7 +142,7 @@ Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitun
 
 | Tag | Was passiert | Was bei dir landet |
 |---|---|---|
-| 1 | `/einrichten`, sechs Fragen | Zielgruppe mit Suchrezept, Sequenz A/B, Wochenplan in `ergebnisse/` |
+| 1 | `/setup`, sechs Fragen | Zielgruppe mit Suchrezept, Sequenz A/B, Wochenplan in `ergebnisse/` |
 | 1 bis 2 | Zielgruppe abgeleitet, erste Firmenliste, Kontakte geprüft | Liste mit Quelle je Kontakt, Ausschlüsse, Dubletten markiert |
 | 2 | Sequenz mit Variante A und B, Hypothese je Arm | Entwurf zur Freigabe des Erstversands ([Beispiel](docs/beispiele/kaltakquise-sequenz.md)) |
 | 2 bis 3 | Zustellung geprüft: SPF, DKIM, DMARC, Placement mit echter Copy | Prüfliste, was fehlt ([Playbook](docs/playbooks/zustellbarkeit.md)) |
@@ -158,12 +158,12 @@ Dazu Vorlagen, die du sonst einkaufen würdest: Antworten je Kategorie, LinkedIn
 
 ## Dein erster Tag im Detail
 
-1. **`/einrichten`** füllt `firma/` und liefert Zielgruppe, Sequenz A/B und Wochenplan.
-2. **`/ziel-setzen`** für jedes weitere Ziel.
-3. **Delegieren.** Mit `/delegieren` entstehen Aufgaben in `ops/tasks/` und Zeilen auf `ops/board.md`: Zielgruppe ableiten, Firmen finden, Kontakte prüfen, Sequenz schreiben, Placement testen, ein Post zum Thema. Von Hand geht das auch: `ops/scripts/neue-aufgabe.sh`.
+1. **`/setup`** füllt `firma/` und liefert Zielgruppe, Sequenz A/B und Wochenplan.
+2. **`/set-goal`** für jedes weitere Ziel.
+3. **Delegieren.** Mit `/delegate` entstehen Aufgaben in `ops/tasks/` und Zeilen auf `ops/board.md`: Zielgruppe ableiten, Firmen finden, Kontakte prüfen, Sequenz schreiben, Placement testen, ein Post zum Thema. Von Hand geht das auch: `ops/scripts/neue-aufgabe.sh`.
 4. **Zuschauen, wie sie sich abstimmen.** Die Agenten holen sich ihre Aufgaben, liefern, prüfen sich gegenseitig. Stand: `ops/scripts/board-status.sh`.
 5. **Freigeben.** Die erste Sequenz und der erste Post kommen als Entwurf zu dir. Ja, Nein oder Korrektur. Jede Antwort landet in `docs/lernen/signale.md`.
-6. **Am nächsten Morgen:** `/morgen-briefing`.
+6. **Am nächsten Morgen:** `/morning-briefing`.
 7. **Rhythmus einrichten.** [`docs/automatisierung.md`](docs/automatisierung.md) zeigt die Cron-Zeilen für `claude -p`: Health-Check alle zwei Stunden, Briefing um 7:30. Mit Hinweisen zu Kosten und Limits.
 
 ## Leitplanken
@@ -179,7 +179,7 @@ Dazu Vorlagen, die du sonst einkaufen würdest: Antworten je Kategorie, LinkedIn
 
 ## Deine Daten und Schlüssel schützen
 
-Nach `/einrichten` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name, Ziele. Das ist gewollt, die Agenten brauchen sie. Es darf nur nicht versehentlich öffentlich werden.
+Nach `/setup` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name, Ziele. Das ist gewollt, die Agenten brauchen sie. Es darf nur nicht versehentlich öffentlich werden.
 
 - **Vor einem öffentlichen Fork oder Push: `firma/` und `ergebnisse/` prüfen.** Auch `ops/board.md`, `ops/prioritaeten.md`, `ops/tasks/`, `lead-magnets/` und `docs/lernen/` füllen sich mit deinen Daten. Am sichersten: Dein Arbeitsstand liegt in einem **privaten** Repo.
 - **Nie Zugangsdaten in Dateien im Repo.** Schlüssel gehören in `.mcp.json` oder `.env`. Beide stehen in `.gitignore`.
@@ -196,7 +196,7 @@ Nach `/einrichten` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe,
 ```
 CLAUDE.md                     Master-Agent: Ablauf, Briefing, harte Regeln
 .claude/agents/               22 Rollen (master + 21 Fach-Agenten)
-.claude/skills/               20 Skills, darunter einrichten (Schnellstart) und wochenplan
+.claude/skills/               20 Skills, darunter setup (Schnellstart) und weekly-plan
 .claude/hooks/                Rückfrage vor fremdem Code
 docs/
 ├── autonomie.md              wie sich das Team selbst führt
@@ -235,7 +235,7 @@ lead-magnets/                 gemeinsamer Ordner für Outbound und LinkedIn
 
 ## Skills
 
-`einrichten` · `wochenplan` · `ziel-setzen` · `delegieren` · `morgen-briefing` · `ergebnis-bewerten` · `feedback-loop` · `selbst-pruefen` · `meeting-vorbereiten` · `meeting-nachbereiten` · `angebot-entwurf` · `deal-alarm` · `kaltakquise-entwurf` · `antworten-sortieren` · `linkedin-post` · `seo-geo-artikel` · `ki-sichtbarkeit-messen` · `security-gate` · `health-check` · `review-vor-merge`
+`setup` · `weekly-plan` · `set-goal` · `delegate` · `morning-briefing` · `score-result` · `feedback-loop` · `self-check` · `meeting-prep` · `meeting-follow-up` · `offer-draft` · `deal-alert` · `cold-outreach-draft` · `reply-triage` · `linkedin-post` · `seo-geo-article` · `ai-visibility-check` · `security-gate` · `health-check` · `review-before-merge`
 
 ## Lizenz
 

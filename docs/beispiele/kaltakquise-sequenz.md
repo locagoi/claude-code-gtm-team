@@ -101,7 +101,7 @@ Frau Muster, letzte Nachricht von mir zu dem Thema. Wenn es später
 passt, melden Sie sich gern.
 ```
 
-### Selbstprüfung (aus `/kaltakquise-entwurf`)
+### Selbstprüfung (aus `/cold-outreach-draft`)
 
 - [x] Klartext, keine Links, kein Tracking
 - [x] Magnet als Frage, geliefert wird erst nach der Antwort

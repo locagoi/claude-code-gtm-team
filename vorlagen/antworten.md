@@ -1,6 +1,6 @@
 # Antwort-Vorlagen je Kategorie
 
-Für `outbound-antworten` und den Skill `/antworten-sortieren`. Immer zuerst den Vorverlauf lesen, du oder Sie spiegeln, ihre Frage zuerst beantworten. Alles bleibt Entwurf, bis der Mensch freigibt.
+Für `outbound-antworten` und den Skill `/reply-triage`. Immer zuerst den Vorverlauf lesen, du oder Sie spiegeln, ihre Frage zuerst beantworten. Alles bleibt Entwurf, bis der Mensch freigibt.
 
 Kategorie bestimmt? Dann die passende Vorlage, angepasst auf den Verlauf. Nie wörtlich zweimal dieselbe Antwort an dieselbe Firma.
 

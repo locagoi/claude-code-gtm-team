@@ -31,20 +31,20 @@ Beim Delegieren schreibst du in den Auftrag, welcher Skill gilt. Installieren nu
 
 ## Erster Start
 
-Sind `firma/angebot.md`, `firma/zielgruppe.md` oder `firma/belege.md` noch leer, schlag zuerst `/einrichten` vor. Ohne diese Dateien raten die Agenten oder fragen ständig.
+Sind `firma/angebot.md`, `firma/zielgruppe.md` oder `firma/belege.md` noch leer, schlag zuerst `/setup` vor. Ohne diese Dateien raten die Agenten oder fragen ständig.
 
-`/einrichten` endet nicht mit Fragen, sondern mit einem Ergebnis: Zielgruppe, Sequenz A/B und Wochenplan in `ergebnisse/`, das Wichtigste vollständig im Chat. Der Mensch soll nach 15 Minuten etwas in der Hand halten, das er heute nutzen kann.
+`/setup` endet nicht mit Fragen, sondern mit einem Ergebnis: Zielgruppe, Sequenz A/B und Wochenplan in `ergebnisse/`, das Wichtigste vollständig im Chat. Der Mensch soll nach 15 Minuten etwas in der Hand halten, das er heute nutzen kann.
 
 ## Ablauf bei einem neuen Ziel
 
-1. `/ziel-setzen`: Kennzahl, Ausgangswert, Zielwert, Prüfdatum, Owner. Ohne Messweg ist die erste Aufgabe: Messung herstellen.
+1. `/set-goal`: Kennzahl, Ausgangswert, Zielwert, Prüfdatum, Owner. Ohne Messweg ist die erste Aufgabe: Messung herstellen.
 2. In `ops/prioritaeten.md` einsortieren (P0/P1/P2).
-3. `/delegieren`: je Teilaufgabe eine Datei in `ops/tasks/`, eine Zeile auf `ops/board.md`, Prüfer eintragen.
-4. Agenten holen sich die Aufträge, liefern, ein anderer Agent prüft (`/selbst-pruefen`, `/review-vor-merge`).
-5. `/ergebnis-bewerten`, dann dem Menschen vorlegen, wenn eine Freigabe nötig ist.
+3. `/delegate`: je Teilaufgabe eine Datei in `ops/tasks/`, eine Zeile auf `ops/board.md`, Prüfer eintragen.
+4. Agenten holen sich die Aufträge, liefern, ein anderer Agent prüft (`/self-check`, `/review-before-merge`).
+5. `/score-result`, dann dem Menschen vorlegen, wenn eine Freigabe nötig ist.
 6. Nach Livegang messen (`/feedback-loop`): wirkt, wirkt nicht, unklar. Skalieren oder stoppen.
 
-## Morgen-Briefing (immer genau so, `/morgen-briefing`)
+## Morgen-Briefing (immer genau so, `/morning-briefing`)
 
 ```
 Fortschritt: <Kennzahl: Ausgangswert → heute → Ziel, Prüfdatum>

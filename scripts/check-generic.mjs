@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Guard: this repo is a clone-and-adapt TEMPLATE. Nothing org-specific belongs in it.
-// Run it before you make a fork or a copy of your working state public: after /einrichten
+// Run it before you make a fork or a copy of your working state public: after /setup
 // the folders firma/, ergebnisse/ and ops/ hold your own data, and this is the check that
 // tells you what would leak.
 //

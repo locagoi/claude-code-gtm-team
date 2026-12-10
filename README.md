@@ -13,7 +13,7 @@ It runs in Claude Code. You need nothing else: no CRM, no accounts, no other too
 - **22 roles in 5 teams** as Claude Code agents in `.claude/agents/`: Outbound (6), Sales (5), LinkedIn (4), SEO and GEO (3), Control (3), plus the master agent.
 - **A board the agents manage themselves.** The master agent writes orders to a shared board, each agent picks up its own, and a different agent reviews the work before anything goes live. Nobody reviews their own output.
 - **A feedback loop per role.** Every agent has one metric, one target and one review rhythm. It measures, tests variants and keeps what works.
-- **20 skills**, among them `/einrichten` (setup), `/ziel-setzen` (set a goal), `/delegieren`, `/morgen-briefing` and `/wochenplan`.
+- **20 skills**, among them `/setup` (setup), `/set-goal` (set a goal), `/delegate`, `/morning-briefing` and `/weekly-plan`.
 - **After setup, three things in your hands** (folder `ergebnisse/`): a target audience with a search recipe, a sequence with variants A and B, and a weekly plan.
 
 ## The loop
@@ -43,9 +43,9 @@ git config core.hooksPath .githooks   # commit guard against keys, see "Protect 
 claude
 ```
 
-1. Run **`/einrichten`**. Answer six questions in one message: what you sell, to whom, which problem, how you spot demand, what you can prove, your goal. Keywords are enough, pasting website text works too.
+1. Run **`/setup`**. Answer six questions in one message: what you sell, to whom, which problem, how you spot demand, what you can prove, your goal. Keywords are enough, pasting website text works too.
 2. Read what lands in `ergebnisse/`: target audience, sequence A/B, weekly plan.
-3. Next morning run **`/morgen-briefing`**, every Monday **`/wochenplan`**. For further goals: `/ziel-setzen`, then `/delegieren`.
+3. Next morning run **`/morning-briefing`**, every Monday **`/weekly-plan`**. For further goals: `/set-goal`, then `/delegate`.
 
 Without connected tools everything stays a draft: the agents write files, you carry them over by hand. Examples of finished results: [`docs/beispiele/`](docs/beispiele/) (fictional company).
 
@@ -75,7 +75,7 @@ Each role is one file in `.claude/agents/` with task, inputs, result, rules (wit
 
 ## Protect your data
 
-After `/einrichten` your clone holds real company data (offer, target audience, goals). That is intended, and it must not become public by accident.
+After `/setup` your clone holds real company data (offer, target audience, goals). That is intended, and it must not become public by accident.
 
 - Keep your working copy in a **private** repository. Check `firma/`, `ergebnisse/`, `ops/` and `docs/lernen/` before any public fork or push.
 - Never put credentials into files in the repo. Keys belong in `.mcp.json` or `.env`, both already in `.gitignore`.

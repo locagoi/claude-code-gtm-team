@@ -4,7 +4,7 @@
 
 ## Eingabe
 
-Cron um 7:30 startet `claude -p "/morgen-briefing"`. Der Master-Agent liest Board, Inboxen und `firma/kennzahlen.md` und zählt selbst nach.
+Cron um 7:30 startet `claude -p "/morning-briefing"`. Der Master-Agent liest Board, Inboxen und `firma/kennzahlen.md` und zählt selbst nach.
 
 Was er dabei findet (nicht Teil des Briefings):
 - Ziel: 20 Erstgespräche im November. Stand 14.11.: 6 gebucht.

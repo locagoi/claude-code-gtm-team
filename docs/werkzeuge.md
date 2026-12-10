@@ -2,7 +2,7 @@
 
 **Ohne Anbindung bleibt alles Entwurf.** Die Agenten schreiben dann Dateien, die du von Hand weiterträgst. Mit Anbindung lesen sie selbst nach, buchen Termine, pflegen das CRM und messen. Senden, kaufen und löschen bleibt in jedem Fall an deine Freigabe gebunden.
 
-Werkzeuge bindest du in Claude Code über MCP-Server an (`claude mcp add ...` oder eine `.mcp.json` im Repo). Welche angebunden sind, steht in `firma/werkzeuge.md`. `/einrichten` füllt die Datei.
+Werkzeuge bindest du in Claude Code über MCP-Server an (`claude mcp add ...` oder eine `.mcp.json` im Repo). Welche angebunden sind, steht in `firma/werkzeuge.md`. `/setup` füllt die Datei.
 
 ## Die Anbindungen
 

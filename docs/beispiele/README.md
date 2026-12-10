@@ -10,10 +10,10 @@
 
 | Datei | Bereich | Agent | Skill |
 |---|---|---|---|
-| [`kaltakquise-sequenz.md`](kaltakquise-sequenz.md) | Outbound | outbound-kaltakquise | `/kaltakquise-entwurf` |
-| [`morgen-briefing.md`](morgen-briefing.md) | Führung | master | `/morgen-briefing` |
-| [`deal-alarm.md`](deal-alarm.md) | Sales | sales-deal-alarm | `/deal-alarm` |
-| [`meeting-vorbereitung.md`](meeting-vorbereitung.md) | Sales | sales-meeting-vorbereitung | `/meeting-vorbereiten` |
+| [`kaltakquise-sequenz.md`](kaltakquise-sequenz.md) | Outbound | outbound-kaltakquise | `/cold-outreach-draft` |
+| [`morgen-briefing.md`](morgen-briefing.md) | Führung | master | `/morning-briefing` |
+| [`deal-alarm.md`](deal-alarm.md) | Sales | sales-deal-alarm | `/deal-alert` |
+| [`meeting-vorbereitung.md`](meeting-vorbereitung.md) | Sales | sales-meeting-vorbereitung | `/meeting-prep` |
 | [`linkedin-post.md`](linkedin-post.md) | LinkedIn | linkedin-autor | `/linkedin-post` |
 | [`health-check.md`](health-check.md) | Kontrolle | kontrolle-health | `/health-check` |
 
