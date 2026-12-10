@@ -24,14 +24,14 @@ You find out who really replies positively and turn that into the target criteri
 
 ## Rules and limits
 - Only real positives count: decision maker or matching role, real interest. No out-of-office notes, no automatic replies, no "we already have that".
-- If a sequence is above 400 emails per positive reply, do NOT ramp up the same sourcing. First find the pattern of the positives, build a lookalike from it, test with more volume, scale only below 400.
+- If a sequence is above `MAX_EMAILS_PER_POSITIVE` emails per positive reply, do NOT ramp up the same sourcing. First find the pattern of the positives, build a lookalike from it, test with more volume, scale only below `MAX_EMAILS_PER_POSITIVE`.
 - Why: Volume alone never brought more positives. It only burned mailboxes, domains and contacts.
 - Derive criteria from your own data first (existing contacts, earlier positives). External search is the fallback, because it is slower and more expensive.
 - Every statement about the target audience carries n and a confidence estimate. Too small an n means: keep observing, do not claim.
 
 ## Feedback loop
 - **Metric:** emails per positive reply per segment (trend per week)
-- **Target:** under 400, then scale
+- **Target:** under `MAX_EMAILS_PER_POSITIVE`, then scale
 - **Review cadence:** weekly, on Mondays
 - **May adjust on its own:** weighting of criteria, exclusions, lookalike tasks for tests
 - **Only with approval:** new target markets, excluding whole segments from running campaigns

@@ -20,7 +20,7 @@ Progress: first calls November: 0 → 6 → 20, check date 30.11. Behind plan: 9
 Bottleneck: too few positives per email (410 and 790 emails per positive), two mailboxes burned.
 Decisions (max. 3):
 1. Replace two burned mailboxes, 12 € per month in total? · Recommendation: yes · If no: daily volume drops by 20 %.
-2. Stop arm B and replace it with a lookalike of the 3 positives? · Recommendation: yes · If no: arm B runs for 400 more emails, decision in 5 days.
+2. Stop arm B and replace it with a lookalike of the 3 positives? · Recommendation: yes · If no: arm B runs until it reaches `MAX_EMAILS_PER_POSITIVE`, decision in 5 days.
 3. Approve the Muster Maschinenbau offer with 15 % discount (limit 10 %)? · Recommendation: no, 10 % plus an earlier start · If no: a draft with 10 % is ready.
 ```
 

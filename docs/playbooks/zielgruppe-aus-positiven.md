@@ -6,7 +6,7 @@ Why: the target group you think up at your desk is rarely the one that replies. 
 
 ## When
 - As soon as a sequence has 10 real positives, then monthly.
-- Immediately when a sequence is above 400 emails per positive (see `kennzahlen.md`).
+- Immediately when a sequence is above `MAX_EMAILS_PER_POSITIVE` emails per positive (see `kennzahlen.md`).
 
 ## Steps
 

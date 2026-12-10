@@ -48,4 +48,4 @@ Why: a learning page showed dozens of "confirmed" learnings with zero evidence. 
 - Losers are stopped, not defended.
 - Then start the next test right away. There is always a real alternative running.
 
-Outbound example: a sequence is scaled only once it is below 400 emails per positive reply. Above that, you do not ramp up the same sourcing. Instead you analyze the positives, build lookalikes and test them with more volume.
+Outbound example: a sequence is scaled only once it is below `MAX_EMAILS_PER_POSITIVE` emails per positive reply. Above that, you do not ramp up the same sourcing. Instead you analyze the positives, build lookalikes and test them with more volume.

@@ -40,8 +40,8 @@ Almost every line here exists because something went wrong before. The "why" is 
 | Email 1 offers a concrete lead magnet as a question, without a link. | Concrete value got replies, the generic meeting request hardly any. |
 | Always a truly different test variant, not just different words. | Word changes never made a measurable difference. |
 | Pick up a signal through its topic, never quote the observed action. | "You commented" reads like surveillance. |
-| Metric: emails per real positive reply. Scale only below 400. | Volume burned infrastructure without bringing more positives. |
-| Above 400 never ramp up the same sourcing. Find the pattern of the positives, build a lookalike, test with more volume. | More of the wrong thing stays wrong. |
+| Metric: emails per real positive reply. Scale only below `MAX_EMAILS_PER_POSITIVE`. | Volume burned infrastructure without bringing more positives. |
+| Above `MAX_EMAILS_PER_POSITIVE` never ramp up the same sourcing. Find the pattern of the positives, build a lookalike, test with more volume. | More of the wrong thing stays wrong. |
 | Count only real positives. | Automatic replies and out-of-office notices faked successes. |
 | Placement tests daily, per mailbox, with the real copy. | Tests with dummy text looked good, the real email landed in spam. |
 | "Burned" only after two bad tests with a large enough sample. | Single tests vary a lot. |
