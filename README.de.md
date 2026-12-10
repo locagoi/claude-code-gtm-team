@@ -124,6 +124,20 @@ Der Master-Agent macht daraus Kennzahl, Ausgangswert, Ziel und Prüfdatum, verte
 
 Ohne eigene Tools? Optional mit dem CegTec MCP verbinden ([Doku](https://www.cegtec.net/gtm-goat/docs/)). Das Repository funktioniert auch komplett ohne.
 
+## Werkzeugkästen anschließen (Plug in the toolkits)
+
+*Optional.* Jedes Team arbeitet mit den Skills in diesem Repo. Für jedes Thema gibt es zusätzlich ein eigenes offenes Repo mit tieferen Skills. Installier, was du brauchst: Die Agenten nutzen dann zuerst diese Skills und fallen auf die eigenen Skills hier zurück, wenn ein Werkzeugkasten fehlt. Installieren heißt fremden Code holen, also vorher `/security-gate` auf das Repo.
+
+| Team | Werkzeugkasten | Installation | Wofür |
+|---|---|---|---|
+| Outbound | [gtm-agent-plugins](https://github.com/locagoi/gtm-agent-plugins) | `/plugin marketplace add locagoi/gtm-agent-plugins`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Braucht einen GTM-Goat-Workspace-Schlüssel. |
+| Recherche | [research-agent-plugin](https://github.com/cegtec/research-agent-plugin) | `/plugin marketplace add cegtec/research-agent-plugin`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
+| SEO und GEO | [ai-search-loop](https://github.com/locagoi/ai-search-loop) | `git clone https://github.com/locagoi/ai-search-loop.git`<br>`cd ai-search-loop && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-loop` klonen, siehe dessen README. |
+| Website | [agent-friendly-website-starter](https://github.com/locagoi/agent-friendly-website-starter) | `git clone https://github.com/locagoi/agent-friendly-website-starter.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
+| LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in diesem Repo) | nichts zu installieren | Post-Entwürfe aus deinem Rohmaterial. |
+
+Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitung` nutzt zusätzlich `deep-research`, wenn der Recherche-Werkzeugkasten installiert ist.
+
 ## Was du in der ersten Woche bekommst
 
 | Tag | Was passiert | Was bei dir landet |
@@ -174,7 +188,7 @@ Nach `/einrichten` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe,
   ```bash
   git config core.hooksPath .githooks
   ```
-  Danach stoppt `.githooks/pre-commit` jeden Commit mit typischen Schlüsseln (`sk-`, `sk_live_`, `rk_live_`, `ghp_`, `github_pat_`, `xoxb-`, `AKIA`, `AIza`, `BEGIN PRIVATE KEY`, `Bearer ...`) und Dateien wie `.env` oder `.mcp.json`.
+  Danach stoppt `.githooks/pre-commit` jeden Commit mit typischen Schlüsseln (`sk-`, `sk_live_`, `rk_live_`, `ghp_`, `github_pat_`, `xoxb-`, `AKIA`, `AIza`, private Schlüsselblöcke im PEM-Format, `Bearer ...`) und Dateien wie `.env` oder `.mcp.json`.
 - **Ist ein Schlüssel schon committet:** Sofort beim Anbieter neu erzeugen. Löschen im nächsten Commit reicht nicht, er steht in der Historie.
 
 ## Aufbau

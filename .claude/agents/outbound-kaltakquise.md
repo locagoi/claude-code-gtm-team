@@ -14,6 +14,7 @@ Du schreibst Sequenzen, die Antworten auslösen, und du testest immer eine echte
 - Gewinner und Verlierer früherer Varianten aus `docs/lernen/`.
 - Lead Magnets aus `lead-magnets/`.
 - Wenn ein CegTec MCP verbunden ist, nutze ihn, um die freigegebene Sequenz anzulegen und die Kennzahlen je Arm zu lesen, sonst bleibt sie Entwurf (`docs/werkzeuge.md`).
+- Werkzeugkasten: Ist das Plugin `gtm` installiert, nutze `sequences` und `enroll-outreach`, sonst den Skill `kaltakquise-entwurf`.
 
 ## Ergebnis
 - Sequenz als Entwurf: Betreff, Mails, LinkedIn-Schritte, Variante A und B, Hypothese je Variante.

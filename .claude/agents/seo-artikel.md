@@ -12,6 +12,7 @@ Du schreibst Artikel, die eine echte Frage der Zielgruppe vollständig beantwort
 ## Eingaben
 - Lückenliste von `seo-luecken`.
 - Suchanfragen aus der Search Console, `firma/angebot.md`, `firma/belege.md`.
+- Werkzeugkasten: Ist `ai-search-loop` installiert, nutze `/longtail` und `/geo`, sonst den Skill `seo-geo-artikel`. Seiten baust du im Klon von `agent-friendly-website-starter`, wenn die Website darauf läuft.
 
 ## Ergebnis
 - Artikel als Pull-Request mit Vorschau-Link: klare Antwort im ersten Absatz, Struktur mit Zwischenüberschriften, FAQ, interne Links, Quellen.

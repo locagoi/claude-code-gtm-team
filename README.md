@@ -83,6 +83,20 @@ After `/einrichten` your clone holds real company data (offer, target audience, 
 - Switch on the commit guard once per clone: `git config core.hooksPath .githooks`. It stops commits that contain typical key formats or files like `.env`.
 - If a key was committed: rotate it at the provider right away. Deleting it in the next commit is not enough, it stays in the history.
 
+## Plug in the toolkits
+
+*Optional.* Every team works with the skills in this repo. Each topic also has its own open repo with deeper skills; install the ones you need and the agents use them first, falling back to the skills here when a toolkit is missing. Installing is third-party code: run `/security-gate` on the repo first.
+
+| Team | Toolkit | Install | Used for |
+|---|---|---|---|
+| Outbound | [gtm-agent-plugins](https://github.com/locagoi/gtm-agent-plugins) | `/plugin marketplace add locagoi/gtm-agent-plugins`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Needs a GTM Goat workspace key. |
+| Research | [research-agent-plugin](https://github.com/cegtec/research-agent-plugin) | `/plugin marketplace add cegtec/research-agent-plugin`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
+| SEO and GEO | [ai-search-loop](https://github.com/locagoi/ai-search-loop) | `git clone https://github.com/locagoi/ai-search-loop.git`<br>`cd ai-search-loop && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-loop`, see its README. |
+| Website | [agent-friendly-website-starter](https://github.com/locagoi/agent-friendly-website-starter) | `git clone https://github.com/locagoi/agent-friendly-website-starter.git` | Astro starter for your site, with `/migrate-page`, `/audit-agent-friendly` and the `frontend-design` skill. Work in that clone. |
+| LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in this repo) | nothing to install | Post drafts from your raw material. |
+
+Sales and Control use the skills in this repo; `sales-meeting-vorbereitung` also uses `deep-research` when the research toolkit is installed.
+
 ## Connect to GTM Goat (optional)
 
 *Everything above works without this section.* If you want the agents to read replies, find companies and enroll leads in a live sequence instead of writing drafts, you can connect them to GTM Goat, the GTM platform by cegtec, over MCP. Setup: [GTM Goat documentation](https://www.cegtec.net/gtm-goat/docs/) and the example file [`vorlagen/mcp.cegtec.example.json`](vorlagen/mcp.cegtec.example.json).

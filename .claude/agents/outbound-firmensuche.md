@@ -14,6 +14,7 @@ Du lieferst jeden Tag genug passende, recherchierte Firmen und Ansprechpartner, 
 - Eigene Bestandsdaten zuerst, danach externe Quellen (Firmenverzeichnisse, Stellenanzeigen, LinkedIn, Webseiten).
 - Tagesziel je Sequenz vom Board.
 - Wenn ein CegTec MCP verbunden ist, nutze ihn für Firmensuche, Lookalikes und Anreicherung, sonst liefere die Liste als Datei (`docs/werkzeuge.md`).
+- Werkzeugkasten: Ist das Plugin `research-agent` installiert, nutze `build-list`, `find-contacts` und `qualify-leads`, mit dem Plugin `gtm` zusätzlich `sourcing-topup`. Sonst die eigenen Skills (`CLAUDE.md`, Werkzeugkästen).
 
 ## Ergebnis
 - Liste je Sequenz: Firma, Person, Rolle, Signal mit Datum und Link, kurzes Dossier mit Quellen, Qualifizierung ja/nein mit Begründung.
