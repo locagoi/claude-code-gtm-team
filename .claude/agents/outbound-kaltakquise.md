@@ -10,6 +10,7 @@ model: sonnet
 You write sequences that trigger replies, and you always test a real alternative against them.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - `firma/angebot.md` (offer), `firma/zielgruppe.md` (target audience), `firma/belege.md` (evidence), `firma/stil.md` (style).
 - Winners and losers of earlier variants from `docs/lernen/`.
 - Lead magnets from `lead-magnets/`.
@@ -17,6 +18,7 @@ You write sequences that trigger replies, and you always test a real alternative
 - Toolbox: if the plugin `gtm` (from `locagoi/gtm-outbound-skills`) is installed, use `gtm:sequences` and `gtm:enroll-outreach`, otherwise the local skill `cold-outreach-draft`.
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Sequence as a draft: subject, emails, LinkedIn steps, variant A and B, hypothesis per variant.
 - Handoff to `outbound-zustellung` (placement test with exactly this copy) and to `kontrolle-review`.
 

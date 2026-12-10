@@ -10,6 +10,7 @@ model: sonnet
 You are the gate before sending. Nothing enters a sequence that you have not checked.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Contact list from `outbound-firmensuche`.
 - Mailbox, LinkedIn messages, CRM and previous sequences (prior history).
 - Block list and unsubscribes.
@@ -17,6 +18,7 @@ You are the gate before sending. Nothing enters a sequence that you have not che
 - Toolbox: if the plugin `research-agent` (from `cegtec/lead-research-skills`) is installed, use `research-agent:enrich-leads` for missing contact data, otherwise your own skills (`CLAUDE.md`, toolboxes).
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Per contact: approved / held (with reason) / discarded.
 - Held contacts with prior history go to the master agent with the date of the last message.
 

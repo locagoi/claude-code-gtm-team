@@ -5,6 +5,8 @@ description: 'Every two hours, check whether all agents and scheduled runs are w
 
 # Health check
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Checklist
 1. Scheduled runs: did they run? Is the log fresh? Errors? Implausible zeros?
 2. Board: tasks `in-arbeit` without a change for 48 hours, handoffs without a response for 24 hours.

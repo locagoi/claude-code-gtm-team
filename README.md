@@ -34,7 +34,9 @@ It runs in Claude Code. The agents work without any other tool and write drafts;
 - **22 roles in 5 teams** as Claude Code agents in `.claude/agents/`: Outbound (6), Sales (5), LinkedIn (4), SEO and GEO (3), Control (3), plus the master agent.
 - **A board the agents manage themselves.** The master agent writes orders to a shared board, each agent picks up its own, and a different agent reviews the work before anything goes live. Nobody reviews their own output.
 - **A feedback loop per role.** Every agent has one metric, one target and one review rhythm. It measures, tests variants and keeps what works.
-- **20 skills**, among them `/setup` (setup), `/set-goal` (set a goal), `/delegate`, `/morning-briefing` and `/weekly-plan`.
+- **22 skills**, among them `/setup` (setup), `/set-goal` (set a goal), `/delegate`, `/morning-briefing`, `/weekly-plan`, `brain-read` and `brain-write`.
+- **A company brain** in `brain/`: company (positioning, offer, ICP, personas, messaging, KPIs), accounts, people, meetings, decisions, learnings and inbox. Every skill reads it first and stores its result with a source last. Empty templates plus an invented "Acme" example.
+- **Self-improving loops** in `loops/`: one main KPI per loop, thresholds you set yourself, a verdict of works, does not work or unclear, and nothing goes live without your yes.
 - **After setup, three things in your hands** (folder `ergebnisse/`): a target audience with a search recipe, a sequence with variants A and B, and a weekly plan.
 
 ## The loop
@@ -54,6 +56,25 @@ flowchart LR
 ```
 
 A finding only becomes a rule when numbers support it. Too little data means "unclear, n too small", never a claimed success. How it works in detail: [`docs/autonomie.md`](docs/autonomie.md), [`docs/lernen.md`](docs/lernen.md), [`docs/zusammenarbeit.md`](docs/zusammenarbeit.md).
+
+## Brain and loops
+
+**`brain/`** is the shared memory of the team and of every toolkit you plug in. Strategy skills write `brain/company/`, outbound and sales write `brain/learnings/` and `brain/meetings/`, and the loops read `brain/learnings/` so the next change starts from your own evidence. Layout and rules: [`brain/README.md`](brain/README.md).
+
+**`loops/`** is the loop standard. Each loop has a head (metric, baseline, target, check date, minimum n, cadence) and runs the same cycle: measure, verdict, proposal, your approval, implement, re-measure. Every report states the result and the input used (time, money, tokens).
+
+| Loop | Main KPI | Efficiency | Cost |
+|---|---|---|---|
+| Outbound | positive replies per week | messages per positive | cost per positive |
+| Strategy | share of positives from the target ICP | positive rate per segment and persona | cost per positive by segment |
+| Sales | meetings to won deals | calls per meeting | cost per unit of new MRR |
+| LinkedIn | conversations or leads from posts | leads per post | time per post |
+| AI Search | citations in AI answers, visitors from AI | pages per new citation | cost per page |
+| Hub | new MRR against target | cost per lead | time and tokens per result |
+
+Targets, baselines and thresholds (`MIN_POSITIVES`, `MIN_MESSAGES`, ...) go into [`brain/company/kpis.md`](brain/company/kpis.md); none ship with this repo. Standard, cadence per client and links to the existing loop skills: [`loops/README.md`](loops/README.md). Weekly plan from all loops: [`loops/hub.md`](loops/hub.md).
+
+**Powered by GTM GOAT:** the same brain, hosted for your team with a knowledge graph that links accounts, people, meetings and learnings to your campaigns. [Sign up](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team).
 
 ## Start in 3 steps
 
@@ -108,7 +129,7 @@ Each role is one file in `.claude/agents/` with task, inputs, result, rules (wit
 
 After `/setup` your clone holds real company data (offer, target audience, goals). That is intended, and it must not become public by accident.
 
-- Keep your working copy in a **private** repository. Check `firma/`, `ergebnisse/`, `ops/` and `docs/lernen/` before any public fork or push.
+- Keep your working copy in a **private** repository. Check `brain/`, `firma/`, `ergebnisse/`, `ops/` and `docs/lernen/` before any public fork or push. `.gitignore` already keeps `brain/accounts/`, `brain/people/`, `brain/meetings/`, `brain/inbox/` and `loops/reports/` out of git.
 - Never put credentials into files in the repo. Keys belong in `.mcp.json` or `.env`, both already in `.gitignore`.
 - Before any public fork or push, run `node scripts/check-generic.mjs` (add `--history` for every commit). It looks for real email addresses, key-shaped strings, home paths, UUIDs and live domains. Details: [`docs/waechter.md`](docs/waechter.md).
 - Switch on the commit guard once per clone: `git config core.hooksPath .githooks`. It stops commits that contain typical key formats or files like `.env`.
@@ -137,9 +158,11 @@ Sales and Control use the skills in this repo; `sales-meeting-vorbereitung` also
 ```
 CLAUDE.md          master agent: flow, briefing, hard rules
 .claude/agents/    22 roles (master + 21 specialists)
-.claude/skills/    20 skills
+.claude/skills/    22 skills
 .claude/hooks/     ask before third-party code
 docs/              autonomie, lernen, zusammenarbeit, regeln (every rule with its why), werkzeuge, beispiele, playbooks
+brain/             company brain: company, accounts, people, meetings, decisions, learnings, inbox
+loops/             loop standard, template, hub loop (weekly plan from all loops)
 firma/ ergebnisse/ ops/ vorlagen/ lead-magnets/    your data, results, board and templates
 ```
 

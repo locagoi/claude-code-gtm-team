@@ -5,6 +5,8 @@ description: 'Measure whether AI assistants name us for the questions of the tar
 
 # AI visibility check
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 Recommended tool: `ai-search-skills` (`locagoi/ai-search-skills`, `/ai-visibility`). The steps below are the manual fallback.
 
 ## Steps

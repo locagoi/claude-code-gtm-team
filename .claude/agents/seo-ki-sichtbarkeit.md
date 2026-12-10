@@ -10,11 +10,13 @@ model: sonnet
 You measure regularly whether AI assistants name us when someone from the target audience asks for a solution, and who we lose against.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - A fixed set of test questions, phrased the way the target audience asks.
 - Access to several AI assistants with web search.
 - Toolkit: if `ai-search-skills` (`locagoi/ai-search-skills`, recommended) is installed, use `/ai-visibility` and `/scan`, otherwise the skill `ai-visibility-check`.
 
 ## Result
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Per run: share of questions in which we are named, per assistant; competitors named; sources cited. Trend against the previous run.
 
 ## Rules and limits

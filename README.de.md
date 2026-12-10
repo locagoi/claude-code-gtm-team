@@ -78,6 +78,14 @@ Einzelne Prompts und Skills sind nicht mehr der Hebel. Der Hebel ist, dass Agent
 
 Wie das genau funktioniert: [`docs/autonomie.md`](docs/autonomie.md), [`docs/lernen.md`](docs/lernen.md), [`docs/zusammenarbeit.md`](docs/zusammenarbeit.md).
 
+## Brain und Loops
+
+**`brain/`** ist das gemeinsame Gedächtnis des Teams und aller angeschlossenen Werkzeugkästen: `company/` (Positionierung, Angebot, ICP, Personas, Messaging, KPIs), `accounts/`, `people/`, `meetings/`, `decisions/`, `learnings/` (wirkt, wirkt nicht, unklar, jeweils mit Beleg und Datum) und `inbox/`. Jeder Skill liest vorher mit `brain-read` und legt sein Ergebnis zuletzt mit `brain-write` samt Quelle ab. Leere Vorlagen mit einem erfundenen Beispiel „Acme". Details: [`brain/README.md`](brain/README.md) (Englisch).
+
+**`loops/`** ist der Loop-Standard: je Loop eine Haupt-KPI, Ausgangswert, Ziel, Prüfdatum, Mindest-n und Takt; Ablauf messen, Urteil, Vorschlag, deine Freigabe, umsetzen, nachmessen. Schwellen wie `MIN_POSITIVES` und `MIN_MESSAGES` setzt nur du, in [`brain/company/kpis.md`](brain/company/kpis.md). Jeder Bericht nennt Ergebnis und Verbrauch (Zeit, Geld, Tokens). Wochenplan aus allen Loops: [`loops/hub.md`](loops/hub.md).
+
+**Powered by GTM GOAT:** dasselbe Brain gehostet für dein Team, mit Knowledge Graph über Accounts, Personen, Meetings und Learnings. [Registrieren](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team).
+
 ## Die Hierarchie
 
 ```
@@ -202,7 +210,7 @@ Dazu Vorlagen, die du sonst einkaufen würdest: Antworten je Kategorie, LinkedIn
 
 Nach `/setup` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name, Ziele. Das ist gewollt, die Agenten brauchen sie. Es darf nur nicht versehentlich öffentlich werden.
 
-- **Vor einem öffentlichen Fork oder Push: `firma/` und `ergebnisse/` prüfen.** Auch `ops/board.md`, `ops/prioritaeten.md`, `ops/tasks/`, `lead-magnets/` und `docs/lernen/` füllen sich mit deinen Daten. Am sichersten: Dein Arbeitsstand liegt in einem **privaten** Repo.
+- **Vor einem öffentlichen Fork oder Push: `brain/`, `firma/` und `ergebnisse/` prüfen.** Auch `ops/board.md`, `ops/prioritaeten.md`, `ops/tasks/`, `lead-magnets/` und `docs/lernen/` füllen sich mit deinen Daten. Am sichersten: Dein Arbeitsstand liegt in einem **privaten** Repo.
 - **Nie Zugangsdaten in Dateien im Repo.** Schlüssel gehören in `.mcp.json` oder `.env`. Beide stehen in `.gitignore`.
 - **`.gitignore` hält schon raus:** `.mcp.json`, `.env*`, `*.key`, `*.pem`, `.claude/settings.local.json`, `ops/logs/`, `ops/inbox/`, `ergebnisse/`, `*.log`, `*.jsonl`. Damit auch die Ausgaben der Cron-Läufe mit `claude -p`.
 - **Commit-Sperre für Schlüssel einschalten** (einmal je Klon):
@@ -217,7 +225,7 @@ Nach `/setup` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name
 ```
 CLAUDE.md                     Master-Agent: Ablauf, Briefing, harte Regeln
 .claude/agents/               22 Rollen (master + 21 Fach-Agenten)
-.claude/skills/               20 Skills, darunter setup (Schnellstart) und weekly-plan
+.claude/skills/               22 Skills, darunter setup (Schnellstart), weekly-plan, brain-read und brain-write
 .claude/hooks/                Rückfrage vor fremdem Code
 docs/
 ├── autonomie.md              wie sich das Team selbst führt
@@ -239,6 +247,8 @@ docs/
 │   ├── kennzahlen.md             Mails je Positiv, Schwelle 400, umbauen statt hochfahren
 │   └── zielgruppe-aus-positiven.md
 └── lernen/                   Signale und belegte Erkenntnisse
+brain/                        Firmen-Brain: company, accounts, people, meetings, decisions, learnings, inbox
+loops/                        Loop-Standard, Vorlage, Hub-Loop (Wochenplan aus allen Loops)
 ergebnisse/                   was du in der Hand hältst: Zielgruppe, Sequenz, Wochenplan
 firma/                        dein Kontext: Angebot, Zielgruppe, Belege, Stil, Kennzahlen, Werkzeuge
 vorlagen/
@@ -256,7 +266,7 @@ lead-magnets/                 gemeinsamer Ordner für Outbound und LinkedIn
 
 ## Skills
 
-`setup` · `weekly-plan` · `set-goal` · `delegate` · `morning-briefing` · `score-result` · `feedback-loop` · `self-check` · `meeting-prep` · `meeting-follow-up` · `offer-draft` · `deal-alert` · `cold-outreach-draft` · `reply-triage` · `linkedin-post` · `seo-geo-article` · `ai-visibility-check` · `security-gate` · `health-check` · `review-before-merge`
+`setup` · `weekly-plan` · `set-goal` · `delegate` · `morning-briefing` · `score-result` · `feedback-loop` · `self-check` · `meeting-prep` · `meeting-follow-up` · `offer-draft` · `deal-alert` · `cold-outreach-draft` · `reply-triage` · `linkedin-post` · `seo-geo-article` · `ai-visibility-check` · `security-gate` · `health-check` · `review-before-merge` · `brain-read` · `brain-write`
 
 ## Lizenz
 

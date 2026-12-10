@@ -5,6 +5,8 @@ description: 'Break a goal into tasks and write them to the board: per task an o
 
 # Delegate
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Break the goal into subtasks that one agent can each complete alone.
 2. For each subtask, one file `ops/tasks/<datum>-<kurzname>.md` based on `ops/tasks/VORLAGE.md`.

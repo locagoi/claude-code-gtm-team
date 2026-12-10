@@ -10,11 +10,13 @@ model: haiku
 Every two hours you check whether each agent and each scheduled run did what it should. If something is stuck, you restart it or report it with evidence.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Scheduled runs and their logs.
 - Board and task files (progress, deadlines).
 - Daily targets from `firma/kennzahlen.md` (metrics).
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Healthy: one line in the log, nothing else.
 - Finding: one file in `ops/inbox/master/` with at most eight lines, sorted by impact, each: what / evidence (run, log line) / proposal.
 - Critical (sending stopped, duplicate sending, customer affected): also tell the human immediately.

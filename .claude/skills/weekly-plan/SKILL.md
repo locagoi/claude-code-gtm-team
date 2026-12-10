@@ -5,13 +5,16 @@ description: 'Build a concrete plan for the next week: per day what you do, what
 
 # Weekly plan
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 A plan that a human with little time and no connected tools can work through. No org chart, no theory.
 
 ## Inputs
 - `firma/kennzahlen.md`: goal, baseline, hours per week.
 - `firma/zielgruppe.md`, `firma/werkzeuge.md`.
 - The current sequence in `ergebnisse/` (or `ops/tasks/`).
-- `docs/lernen/erkenntnisse.md` and last week's numbers, if they exist.
+- `docs/lernen/erkenntnisse.md`, `brain/learnings/` and last week's numbers, if they exist.
+- The hub loop (`loops/hub.md`): bottleneck, approved decisions, extended tests from all loops.
 
 ## Steps
 1. **Calculate backwards.** From the goal (e.g. 10 first calls per month) to contacts per week. Without your own numbers, use the threshold from `docs/playbooks/kennzahlen.md` (400 emails per real positive reply) as a cautious planning figure and write it visibly as `Annahme` (assumption), with the sentence "will be replaced by your numbers from week 2". Note: 400 **emails**, not contacts. At three emails per contact, that is about 130 contacts per positive reply. Write the calculation out. Do not invent any other rate. Why: in testing, 400 emails turned into 400 contacts, and the plan looked three times as hopeless as it is. The assumption is a planning figure, not evidence. It never goes into an outbound message.

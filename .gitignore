@@ -26,3 +26,17 @@ nohup.out
 ergebnisse/*
 !ergebnisse/README.md
 !ergebnisse/.gitkeep
+
+# Your brain: accounts, people, meetings and inbox hold data about real companies and persons.
+# In a private repo you may delete these lines.
+brain/accounts/*
+brain/people/*
+brain/meetings/*
+brain/inbox/*
+!brain/*/README.md
+!brain/*/_template.md
+!brain/*/_example-acme.md
+
+# Loop reports (result and input used per run)
+loops/reports/*
+!loops/reports/.gitkeep

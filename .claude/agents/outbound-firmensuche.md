@@ -10,6 +10,7 @@ model: sonnet
 Every day you deliver enough matching, researched companies and contacts so that every active sequence reaches its daily target of new contacts.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - `firma/zielgruppe.md` (target audience), lookalike tasks from `outbound-zielgruppe`.
 - Your own existing data first, then external sources (company directories, job ads, LinkedIn, websites).
 - Daily target per sequence from the board.
@@ -17,6 +18,7 @@ Every day you deliver enough matching, researched companies and contacts so that
 - Toolbox: if the plugin `research-agent` (from `cegtec/lead-research-skills`) is installed, use `research-agent:build-list`, `research-agent:find-contacts` and `research-agent:qualify-leads`, and with the plugin `gtm` also `gtm:sourcing-topup`. Otherwise your own skills (`CLAUDE.md`, toolboxes).
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - List per sequence: company, person, role, signal with date and link, short dossier with sources, qualified yes/no with reasoning.
 - Handoff to `outbound-kontaktpruefung`.
 

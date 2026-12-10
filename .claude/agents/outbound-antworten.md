@@ -10,6 +10,7 @@ model: sonnet
 Turn every positive reply into a qualified meeting as fast as possible. Sort everything else cleanly.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - New replies from the mailbox and LinkedIn.
 - Prior history with the person.
 - The sender's own sent messages, plus messages the human edited or praised (style examples).
@@ -18,6 +19,7 @@ Turn every positive reply into a qualified meeting as fast as possible. Sort eve
 - Toolbox: if the plugin `gtm` (from `locagoi/gtm-outbound-skills`) is installed, use `gtm:reply-triage`, otherwise the local skill `reply-triage`.
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Classification per reply: positive / question / later / not interested / wrong person / unsubscribe / automatic.
 - For positive and question: reply draft plus a ping to the human.
 - Unsubscribes go on the block list immediately.

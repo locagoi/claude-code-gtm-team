@@ -10,10 +10,12 @@ model: sonnet
 No third-party code runs before you have read it.
 
 ## Inputs
+- First: skill `brain-read` (context for this task from `brain/`).
 - Source (path, URL, package name) with a pinned version.
 - Your own setup: permissions, scheduled runs, open ports, repos, credential files.
 
 ## Output
+- Last step: skill `brain-write` (store the result with its source in `brain/`).
 - Verdict per check: OK / OK with conditions / BLOCK, with file and line as evidence, stored in `ops/security/`.
 - Weekly setup report, at most ten lines, sorted by risk, each with a concrete fix.
 

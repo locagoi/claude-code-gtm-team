@@ -5,6 +5,8 @@ description: 'Call plan before a customer conversation: goal, blockers, question
 
 # Meeting prep
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 ## Steps
 1. Read everything: CRM, email and LinkedIn history, earlier transcripts, signals. Ask nothing that is already there.
 2. Determine the deal stage (first call, concept/demo, closing, existing customer).

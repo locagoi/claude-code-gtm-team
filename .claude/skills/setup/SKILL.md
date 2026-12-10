@@ -5,6 +5,8 @@ description: 'Quick start on first launch: six required questions in one message
 
 # Setup
 
+> First `brain-read` (context). Last `brain-write` (result with source).
+
 Goal: **After 15 minutes at most, the human holds three things** they can use right away:
 1. a target audience definition on one screen,
 2. a sequence with variant A and B, ready to copy,
