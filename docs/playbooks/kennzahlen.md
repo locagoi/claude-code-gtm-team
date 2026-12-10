@@ -1,57 +1,57 @@
-# Playbook: Kennzahlen für Outbound
+# Playbook: metrics for outbound
 
-Eine Kennzahl entscheidet, ob eine Kampagne skaliert, umgebaut oder gestoppt wird: **Mails je echter positiver Antwort.**
+One metric decides whether a campaign is scaled, rebuilt or stopped: **emails per real positive reply.**
 
-## Die Kennzahl
+## The metric
 
 ```
-Mails je Positiv = gesendete Mails im Arm ÷ echte positive Antworten im Arm
+Emails per positive = emails sent in the arm ÷ real positive replies in the arm
 ```
 
-- **Echt positiv** heißt: passende Rolle, echtes Interesse an Gespräch oder Magnet. Nicht: Abwesenheitsnotiz, automatische Antwort, "haben wir schon", "kein Interesse, danke". Warum: Automatische Antworten haben Erfolge vorgetäuscht.
-- Gemessen je Arm (Variante), nicht je Kampagne. Warum: Ein guter Arm versteckt sonst einen schlechten.
-- Öffnungsraten zählen nicht. Es gibt kein Tracking, und Öffnungen sagen nichts über Termine.
+- **Real positive** means: the right role, real interest in a conversation or the magnet. Not: out-of-office notice, automatic reply, "we already have that", "not interested, thanks". Why: automatic replies faked successes.
+- Measured per arm (variant), not per campaign. Why: otherwise a good arm hides a bad one.
+- Open rates do not count. There is no tracking, and opens say nothing about meetings.
 
-## Die Schwelle: 400
+## The threshold: 400
 
-| Mails je Positiv | Bedeutung | Was passiert |
+| Emails per positive | Meaning | What happens |
 |---|---|---|
-| unter 400 | Die Kombination aus Zielgruppe, Signal und Copy trägt | Skalieren: mehr Volumen aus derselben Quelle (Freigabe des Menschen) |
-| über 400 | Sie trägt nicht | NICHT dieselbe Quelle hochfahren. Umbauen (siehe unten) |
-| kein Positiv nach 400 Mails | Sie trägt gar nicht | Arm stoppen, Hypothese als widerlegt notieren |
+| below 400 | The combination of target group, signal and copy works | Scale: more volume from the same source (human approval) |
+| above 400 | It does not work | Do NOT ramp up the same source. Rebuild (see below) |
+| no positive after 400 emails | It does not work at all | Stop the arm, record the hypothesis as disproved |
 
-Die 400 ist ein Startwert. Passe sie an deine Marge an: Je höher der Auftragswert, desto mehr Mails je Positiv darfst du dir leisten. Trag deinen Wert in `firma/kennzahlen.md` ein.
+400 is a starting value. Adjust it to your margin: the higher the deal value, the more emails per positive you can afford. Enter your value in `firma/kennzahlen.md`.
 
-## Über 400: umbauen statt hochfahren
+## Above 400: rebuild instead of ramping up
 
-Warum: Volumen hat nie mehr Positive gebracht. Es hat nur Postfächer, Domains und Kontakte verbrannt. Mehr vom Falschen bleibt falsch.
+Why: volume never brought more positives. It only burned mailboxes, domains and contacts. More of the wrong thing stays wrong.
 
-1. **Muster der Positiven finden.** Was haben die echten Positiven gemeinsam (Branche, Größe, Rolle, Signal, Region, Variante)? Siehe `zielgruppe-aus-positiven.md`.
-2. **Lookalike bauen.** Neue Liste nur aus Firmen und Personen, die diesem Muster entsprechen.
-3. **Neue Copy testen.** Ein neuer Arm mit anderem Aufhänger, der zum Muster passt.
-4. **Mit mehr Volumen testen**, bis jeder Arm genug n hat.
-5. **Erst unter 400 skalieren.**
+1. **Find the pattern of the positives.** What do the real positives have in common (industry, size, role, signal, region, variant)? See `zielgruppe-aus-positiven.md`.
+2. **Build a lookalike.** A new list only of companies and people that match this pattern.
+3. **Test new copy.** A new arm with a different hook that fits the pattern.
+4. **Test with more volume** until each arm has enough n.
+5. **Scale only below 400.**
 
-## Genug n
+## Enough n
 
-- Unter 400 Mails je Arm gibt es kein Urteil, nur "unklar, verlängern". Warum: Zufallstreffer wurden als Durchbruch gefeiert und dann skaliert.
-- Ein Arm gilt erst als Gewinner, wenn er bei vergleichbarem Volumen deutlich besser ist. Bei 1 gegen 2 Positiven gibt es keinen Gewinner.
-- Laufende Arme nicht mitten im Test ändern, ohne es als Variable zu notieren.
+- Below 400 emails per arm there is no verdict, only "unclear, extend". Why: lucky hits were celebrated as breakthroughs and then scaled.
+- An arm counts as a winner only if it is clearly better at comparable volume. At 1 versus 2 positives there is no winner.
+- Do not change running arms mid-test without recording it as a variable.
 
-## Die Kette dahinter
+## The chain behind it
 
-Wenn die Kennzahl schlecht ist, liegt es an einer dieser Stellen. Von oben nach unten prüfen:
+If the metric is bad, the cause is at one of these stages. Check from top to bottom:
 
-| Stufe | Kennzahl | Schlecht, wenn |
+| Stage | Metric | Bad if |
 |---|---|---|
-| Zustellung | Posteingang-Quote im Placement-Test | unter 80 % |
-| Kontakte | Anteil gültiger Adressen nach Prüfung | Bounces über 3 % |
-| Zielgruppe | Anteil Antworten "falsche Person" oder "kein Bedarf" | hoch im Vergleich zu "später" |
-| Copy | Antworten insgesamt, aber wenige positive | viele Antworten, wenige Positive |
-| Antworten | Zeit bis zur Antwort auf ein Positiv | über 24 Stunden |
-| Termin | Positive zu gebuchtem Termin | unter 50 % |
+| Delivery | Inbox rate in the placement test | below 80 % |
+| Contacts | Share of valid addresses after verification | bounces above 3 % |
+| Target group | Share of "wrong person" or "no need" replies | high compared with "later" |
+| Copy | Replies overall, but few positive | many replies, few positives |
+| Replies | Time to respond to a positive | over 24 hours |
+| Meeting | Positives to booked meeting | below 50 % |
 
-## Wo die Zahlen stehen
-- Gesendete Mails und Antworten: im Sequenz-Werkzeug. Ohne Anbindung: manuell wöchentlich in `firma/kennzahlen.md`.
-- Einordnung der Antworten: `outbound-antworten`.
-- Der Master-Agent zählt vor jedem Briefing selbst nach.
+## Where the numbers live
+- Emails sent and replies: in the sequence tool (recommended: GTM GOAT MCP or the `gtm` plugin from `locagoi/gtm-outbound-skills`). Without a connection: enter them by hand every week in `firma/kennzahlen.md`.
+- Reply classification: `outbound-antworten`.
+- The master agent recounts the numbers itself before every briefing.

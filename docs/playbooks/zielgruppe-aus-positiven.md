@@ -1,38 +1,38 @@
-# Playbook: Zielgruppe aus den Positiven ableiten
+# Playbook: derive the target group from the positives
 
-Die Zielgruppe in `firma/zielgruppe.md` ist am Anfang eine Vermutung. Nach den ersten echten Positiven wird sie zu einer Aussage mit Beleg. Owner: `outbound-zielgruppe`.
+The target group in `firma/zielgruppe.md` starts as a guess. After the first real positives it becomes a statement with evidence. Owner: `outbound-zielgruppe`.
 
-Warum: Die Zielgruppe, die man sich am Schreibtisch ausdenkt, ist selten die, die antwortet. Die Daten der Positiven wissen es besser.
+Why: the target group you think up at your desk is rarely the one that replies. The data of the positives knows better.
 
-## Wann
-- Sobald eine Sequenz 10 echte Positive hat, danach monatlich.
-- Sofort, wenn eine Sequenz über 400 Mails je Positiv liegt (siehe `kennzahlen.md`).
+## When
+- As soon as a sequence has 10 real positives, then monthly.
+- Immediately when a sequence is above 400 emails per positive (see `kennzahlen.md`).
 
-## Schritte
+## Steps
 
-1. **Positive sammeln.** Alle echten Positiven der letzten 90 Tage, aus dem Sequenz-Werkzeug oder `outbound-antworten`. Nur echte Positive (siehe `kennzahlen.md`).
-2. **Vergleichsgruppe bilden.** Kontaktierte ohne positive Antwort aus denselben Sequenzen.
-3. **Merkmale je Kontakt erfassen.** Branche, Größe, Region, Rolle, Senioritätsstufe, Signal (welches, wie alt), Variante, Kanal, Absenderpostfach.
-4. **Vergleichen.** Je Merkmal: Anteil bei den Positiven gegen Anteil bei allen Kontaktierten.
+1. **Collect the positives.** All real positives of the last 90 days, from the sequence tool (recommended: GTM GOAT MCP) or from `outbound-antworten`. Only real positives (see `kennzahlen.md`).
+2. **Build a comparison group.** Contacts without a positive reply from the same sequences.
+3. **Record attributes per contact.** Industry, size, region, role, seniority level, signal (which one, how old), variant, channel, sender mailbox.
+4. **Compare.** Per attribute: share among the positives versus share among all contacted.
 
 ```
-| Merkmal | Wert | Positive (n) | Anteil Positive | Anteil Kontaktierte | Faktor |
+| Attribute | Value | Positives (n) | Share of positives | Share of contacted | Factor |
 |---|---|---|---|---|---|
-| Rolle | Geschäftsführung | 9 | 75 % | 40 % | 1,9 |
-| Signal | Stellenanzeige < 4 Wochen | 8 | 67 % | 30 % | 2,2 |
+| Role | Managing director | 9 | 75 % | 40 % | 1.9 |
+| Signal | Job posting < 4 weeks | 8 | 67 % | 30 % | 2.2 |
 ```
 
-Faktor = Anteil Positive ÷ Anteil Kontaktierte. Über 1,5 ist ein Kandidat für das Muster.
+Factor = share of positives ÷ share of contacted. Above 1.5 is a candidate for the pattern.
 
-5. **Rechnen, nicht schätzen lassen.** Zählen und Vergleiche im Skript oder in der Tabelle, nie in einer KI-Spalte. Warum: Ein KI-Prüfschritt hat Zahlen falsch verglichen und ein Viertel passender, bezahlter Datensätze verworfen.
-6. **Mit n und Sicherheit notieren.** Jede Aussage trägt n und eine Einschätzung: belegt (n ≥ 10 und Faktor deutlich), Hinweis (n 5 bis 9), Zufall möglich (n < 5).
-7. **`firma/zielgruppe.md` aktualisieren** mit Datum und Quelle je Zeile. Alte Kriterien nicht löschen, sondern als "abgelöst am" markieren.
-8. **Lookalike-Auftrag** an `outbound-firmensuche`: neue Firmen und Personen nach dem Muster. Eigene Daten zuerst (Bestandskontakte, frühere Gespräche), externe Suche als Rückfall.
-9. **Neue Copy** an `outbound-kaltakquise`: ein Arm, dessen Aufhänger zum Muster passt.
+5. **Calculate, do not let it be estimated.** Do counts and comparisons in a script or the spreadsheet, never in an AI column. Why: an AI check step compared numbers wrongly and discarded a quarter of matching, paid records.
+6. **Record with n and certainty.** Every statement carries n and an assessment: proven (n ≥ 10 and a clear factor), hint (n 5 to 9), could be chance (n < 5).
+7. **Update `firma/zielgruppe.md`** with date and source per line. Do not delete old criteria, mark them as "replaced on".
+8. **Lookalike order** to `outbound-firmensuche`: new companies and people that match the pattern. Own data first (existing contacts, earlier conversations), external search as a fallback (recommended: Research Agent MCP or the plugin `cegtec/lead-research-skills`).
+9. **New copy** to `outbound-kaltakquise`: one arm whose hook fits the pattern.
 
-## Was daraus nicht wird
-- Kein neues Kriterium aus zwei Positiven. Zu kleines n heißt beobachten, nicht behaupten.
-- Keine Ausschlüsse nur, weil eine Gruppe noch nicht geantwortet hat, solange ihr n klein ist.
+## What does not follow from it
+- No new criterion from two positives. n too small means observe, not claim.
+- No exclusions just because a group has not replied yet, as long as its n is small.
 
-## Auch aus Nein lernen
-Antworten "kein Bedarf, weil ..." und "falsche Person, zuständig ist ..." sind Daten. Sie zeigen Ausschlüsse und die richtige Rolle. `vorlagen/antworten.md` fragt darum bei "kein Bedarf" eine Lernfrage.
+## Learn from no as well
+Replies like "no need, because ..." and "wrong person, the right one is ..." are data. They show exclusions and the right role. That is why `vorlagen/antworten.md` asks a learning question on "no need".

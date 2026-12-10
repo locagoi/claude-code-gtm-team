@@ -1,11 +1,11 @@
-# ergebnisse/: was du in der Hand hältst
+# ergebnisse/: what you hold in your hands
 
-Hier landen die fertigen Ergebnisse, die du sofort nutzen kannst. `/einrichten` legt die ersten drei an:
+The finished results you can use right away land here. `/setup` creates the first three:
 
-| Datei | Inhalt | Skill |
+| File | Content | Skill |
 |---|---|---|
-| `zielgruppe.md` | Wer, welches Signal, Ausschlüsse, Suchrezept für die ersten 20 Firmen | `/einrichten` |
-| `sequenz-<datum>.md` | Variante A und B, Mails und LinkedIn-Fassung, zum Kopieren | `/kaltakquise-entwurf` |
-| `wochenplan-<datum>.md` | Was du und die Agenten je Tag tun, mit Zahlen | `/wochenplan` |
+| `zielgruppe.md` | Who, which signal, exclusions, search recipe for the first 20 companies | `/setup` |
+| `sequenz-<datum>.md` | Variant A and B, emails and LinkedIn version, ready to copy | `/cold-outreach-draft` |
+| `wochenplan-<datum>.md` | What you and the agents do each day, with numbers | `/weekly-plan` |
 
-Aufgaben und Prüfungen der Agenten stehen in `ops/`. Hier steht nur, was fertig ist.
+The agents' tasks and reviews live in `ops/`. This folder holds only what is finished.

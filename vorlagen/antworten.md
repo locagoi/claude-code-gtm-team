@@ -1,106 +1,108 @@
-# Antwort-Vorlagen je Kategorie
+# Reply templates per category
 
-Für `outbound-antworten` und den Skill `/antworten-sortieren`. Immer zuerst den Vorverlauf lesen, du oder Sie spiegeln, ihre Frage zuerst beantworten. Alles bleibt Entwurf, bis der Mensch freigibt.
+For `outbound-antworten` and the skill `/reply-triage` (with the `gtm` plugin from `locagoi/gtm-outbound-skills`: `gtm:reply-triage` on GTM GOAT MCP; otherwise the local skill `reply-triage`). Always read the prior conversation first, mirror the form of address (informal or formal), answer their question first. Everything stays a draft until the human approves.
 
-Kategorie bestimmt? Dann die passende Vorlage, angepasst auf den Verlauf. Nie wörtlich zweimal dieselbe Antwort an dieselbe Firma.
+Category determined? Then use the matching template, adapted to the conversation. Never send the exact same reply twice to the same company.
 
----
-
-## 1. Positiv ("Ja, schicken Sie gern", "Klingt interessant")
-
-**Ziel:** Termin plus Qualifizierung. Kein Deal im CRM vor dem Termin.
-
-```
-Danke, <Vorname/Nachname>. <Magnet> schicke ich Ihnen <heute/bis morgen>.
-
-Damit ich es auf Sie zuschneide, zwei kurze Fragen:
-1. <Qualifizierungsfrage 1, z. B. "Wie planen Sie das heute?">
-2. <Qualifizierungsfrage 2, z. B. "Wer kümmert sich darum?">
-
-Wenn Sie mögen, gehen wir es in 20 Minuten gemeinsam durch.
-Passt Ihnen <Tag, Uhrzeit> oder <Tag, Uhrzeit>?
-```
-
-Warum: Der Magnet ist der Aufhänger, das Ziel ist das Gespräch. Zwei Fragen zeigen, ob es ein echtes Positiv ist.
-
-## 2. Später ("Melden Sie sich im Frühjahr", "Gerade keine Zeit")
-
-**Ziel:** Datum festhalten, Tür offen lassen. Wiedervorlage im CRM, Sequenz stoppt.
-
-```
-Verstanden, danke für die offene Antwort. Ich melde mich <konkreter Monat> wieder.
-
-Darf ich Ihnen <Magnet> trotzdem schon schicken? Dann haben Sie es, wenn es passt.
-```
-
-Warum: "Später" ohne Datum heißt nie. Mit Datum wird es eine Wiedervorlage.
-
-## 3. Kein Bedarf ("Kein Interesse", "Haben wir schon")
-
-**Ziel:** sauber schließen, eine Lernfrage. Nicht überzeugen.
-
-```
-Danke für die klare Antwort, dann melde ich mich nicht mehr dazu.
-
-Eine Frage, nur damit ich lerne: Ist das Thema bei Ihnen schon gelöst, oder
-einfach gerade nicht wichtig?
-```
-
-Warum: Diskutieren kostet Ruf. Die Antwort auf die Lernfrage schärft die Zielgruppe (`outbound-zielgruppe`).
-
-## 4. Falsche Person ("Bin nicht zuständig", "Wenden Sie sich an ...")
-
-**Ziel:** richtige Person finden, mit Bezug auf die Empfehlung.
-
-Antwort an die falsche Person:
-```
-Danke für den Hinweis. Wer kümmert sich bei Ihnen um <Thema>? Dann schreibe
-ich direkt dort hin und nenne Sie gern, oder lasse Sie heraus, wie Sie möchten.
-```
-
-Erste Nachricht an die genannte Person (erst nach Vorverlauf-Prüfung):
-```
-Guten Tag <Name>, <Vorname Nachname der empfehlenden Person> hat mich an Sie
-verwiesen. Es geht um <Thema in einem Satz>. Soll ich Ihnen <Magnet> schicken?
-```
-
-Warum: Eine Empfehlung von innen wirkt stärker als jede Kaltmail. Die neue Person kommt nicht in die Kaltsequenz.
-
-## 5. Abmeldung ("Bitte keine Mails mehr", "Abmelden", "Löschen Sie meine Daten")
-
-**Ziel:** sofort Sperrliste, kurze Bestätigung, kein Verkaufssatz.
-
-```
-Ist erledigt, Sie erhalten keine weiteren Nachrichten von uns.
-```
-
-Sofort, ohne Freigabe: Adresse und Domain-Kontakt auf die Sperrliste, Sequenz stoppen. Bei "Löschen Sie meine Daten" zusätzlich Meldung an den Menschen (Recht, harter Stopp).
-
-Warum: Eine weitere Mail nach einer Abmeldung ist ein Rechtsrisiko und schadet der Zustellung.
-
-## 6. Frage nach Preis ("Was kostet das?")
-
-**Ziel:** Frage ehrlich beantworten, dann ins Gespräch.
-
-Wenn in `firma/angebot.md` ein Preis oder eine Preisspanne steht:
-```
-<Preis oder Spanne genau wie in firma/angebot.md>, je nachdem <wovon es abhängt,
-aus firma/angebot.md>. Damit ich Ihnen eine genaue Zahl nennen kann: <eine Frage
-zum Umfang>?
-
-Am schnellsten geht es in 15 Minuten, passt <Tag, Uhrzeit>?
-```
-
-Wenn dort kein Preis steht oder "auf Anfrage":
-```
-Das hängt vor allem von <Faktor aus firma/angebot.md> ab. Ich nenne Ihnen gern
-eine konkrete Zahl, sobald ich <was fehlt> kenne. Passt Ihnen ein kurzer Termin
-am <Tag, Uhrzeit>?
-```
-
-**Harte Regel:** Nie einen Preis raten, schätzen oder "ab ca." erfinden. Steht keiner in `firma/angebot.md`, Lücke an `ops/inbox/master/` melden. Warum: Im Test hat ein Agent einen Preis geraten. Ein genannter Preis ist beim Interessenten gesetzt und lässt sich nicht zurückholen.
+Write the final copy in the prospect's language and form of address (`firma/stil.md`).
 
 ---
 
-## Automatische Antworten
-Abwesenheitsnotiz: Sequenz läuft weiter, ggf. Rückkehrdatum abwarten. Zählt nie als Antwort oder Positiv.
+## 1. Positive ("Yes, please send it", "Sounds interesting")
+
+**Goal:** meeting plus qualification. No deal in the CRM before the meeting.
+
+```
+Thank you, <first name/last name>. I will send you <magnet> <today/by tomorrow>.
+
+So I can tailor it to you, two short questions:
+1. <qualifying question 1, e.g. "How do you plan this today?">
+2. <qualifying question 2, e.g. "Who takes care of it?">
+
+If you like, we can go through it together in 20 minutes.
+Does <day, time> or <day, time> work for you?
+```
+
+Why: the magnet is the hook, the goal is the conversation. Two questions show whether it is a real positive.
+
+## 2. Later ("Get back to me in spring", "No time right now")
+
+**Goal:** pin down a date, keep the door open. Reminder in the CRM, the sequence stops.
+
+```
+Understood, thank you for the honest reply. I will get back to you in <specific month>.
+
+May I send you <magnet> already? Then you have it when the time is right.
+```
+
+Why: "later" without a date means never. With a date it becomes a reminder.
+
+## 3. No need ("Not interested", "We already have that")
+
+**Goal:** close cleanly, one learning question. Do not try to convince.
+
+```
+Thank you for the clear answer, I will not contact you about this again.
+
+One question, just so I learn: is the topic already solved on your side, or
+simply not important right now?
+```
+
+Why: arguing costs reputation. The answer to the learning question sharpens the target audience (`outbound-zielgruppe`).
+
+## 4. Wrong person ("Not my area", "Please contact ...")
+
+**Goal:** find the right person, with reference to the referral.
+
+Reply to the wrong person:
+```
+Thank you for the pointer. Who takes care of <topic> at your company? Then I will
+write to them directly and happily mention you, or leave you out, as you prefer.
+```
+
+First message to the named person (only after checking the prior conversation):
+```
+Hello <name>, <first and last name of the referring person> referred me to you.
+It is about <topic in one sentence>. Shall I send you <magnet>?
+```
+
+Why: a referral from inside works better than any cold email. The new person does not enter the cold sequence.
+
+## 5. Unsubscribe ("Please no more emails", "Unsubscribe", "Delete my data")
+
+**Goal:** suppression list right away, short confirmation, no sales sentence.
+
+```
+Done, you will not receive any further messages from us.
+```
+
+Right away, without approval: put the address and the domain contact on the suppression list, stop the sequence. For "delete my data" also report to the human (law, hard stop).
+
+Why: another email after an unsubscribe is a legal risk and hurts deliverability.
+
+## 6. Price question ("What does it cost?")
+
+**Goal:** answer the question honestly, then move into a conversation.
+
+If `firma/angebot.md` lists a price or a price range:
+```
+<price or range exactly as in firma/angebot.md>, depending on <what it depends on,
+from firma/angebot.md>. So I can give you an exact number: <one question
+about scope>?
+
+The fastest way is 15 minutes, does <day, time> work for you?
+```
+
+If no price is listed there, or it says "on request":
+```
+That depends mainly on <factor from firma/angebot.md>. I am happy to give you
+a specific number as soon as I know <what is missing>. Does a short meeting
+on <day, time> work for you?
+```
+
+**Hard rule:** never guess, estimate or invent a price "from approx.". If none is listed in `firma/angebot.md`, report the gap to `ops/inbox/master/`. Why: in a test an agent guessed a price. A price once named is fixed in the prospect's mind and cannot be taken back.
+
+---
+
+## Automatic replies
+Out-of-office notice: the sequence continues, wait for the return date if there is one. Never counts as a reply or a positive.

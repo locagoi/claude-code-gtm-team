@@ -1,4 +1,4 @@
-# Signale (Freigaben und Korrekturen)
+# Signals (approvals and corrections)
 
-| Datum | Agent | Ergebnis | Reaktion | Was geändert wurde | Warum (Zitat) |
+| Date | Agent | Result | Reaction | What was changed | Why (quote) |
 |---|---|---|---|---|---|

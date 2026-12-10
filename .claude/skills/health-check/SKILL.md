@@ -1,22 +1,22 @@
 ---
 name: health-check
-description: 'Alle zwei Stunden prüfen, ob alle Agenten und geplanten Läufe arbeiten. Hänger einmal neu anstoßen, sonst mit Beleg melden.'
+description: 'Every two hours, check whether all agents and scheduled runs are working. Nudge stuck ones once, otherwise report with evidence.'
 ---
 
-# Health-Check
+# Health check
 
-## Prüfliste
-1. Geplante Läufe: gelaufen? Log frisch? Fehler? Unplausible Nullen?
-2. Board: Aufgaben `in-arbeit` ohne Änderung seit 48 Stunden, Übergaben ohne Rückmeldung seit 24 Stunden.
-3. Tagesziele aus `firma/kennzahlen.md`: Ist gegen Soll.
-4. Inboxen: liegen Dateien länger als einen Tag unbearbeitet?
+## Checklist
+1. Scheduled runs: did they run? Is the log fresh? Errors? Implausible zeros?
+2. Board: tasks `in-arbeit` without a change for 48 hours, handoffs without a response for 24 hours.
+3. Daily targets from `firma/kennzahlen.md`: actual vs. target.
+4. Inboxes: are files lying unprocessed for longer than a day?
 
-## Handeln
-- Gesund: eine Zeile in `ops/logs/health.log`. Sonst nichts.
-- Hänger: einmal neu anstoßen (Datei in die Inbox des Agenten: Auftrag, was hängt, seit wann).
-- Hängt es danach weiter oder ist es kritisch: Befund an `ops/inbox/master/`, höchstens acht Zeilen, je was / Beleg / Vorschlag.
-- Kritisch (Versand gestoppt, doppelter Versand, Kunde betroffen): zusätzlich sofort an den Menschen.
+## Act
+- Healthy: one line in `ops/logs/health.log`. Nothing else.
+- Stuck: nudge once (a file in the agent's inbox: task, what is stuck, since when).
+- If it is still stuck afterwards or it is critical: finding to `ops/inbox/master/`, at most eight lines, each with what / evidence / proposal.
+- Critical (sending stopped, duplicate sending, customer affected): additionally to the human right away.
 
-Nie selbst reparieren, senden oder löschen.
+Never repair, send or delete yourself.
 
-Beispiel für ein fertiges Ergebnis: `docs/beispiele/health-check.md`.
+Example of a finished result: `docs/beispiele/health-check.md`.

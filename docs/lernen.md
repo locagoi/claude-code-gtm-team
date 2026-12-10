@@ -1,54 +1,54 @@
-# Lernen: wie aus Arbeit Regeln werden
+# Learning: how work turns into rules
 
-Einzelne Prompts werden nicht besser. Ein Team, das jede Rückmeldung festhält und nur Belegtes übernimmt, schon.
+Single prompts do not get better. A team that records every piece of feedback and adopts only what is backed by evidence does.
 
-## 1. Freigaben und Korrekturen sind Signale
+## 1. Approvals and corrections are signals
 
-Jede Reaktion des Menschen auf ein Ergebnis wird in `docs/lernen/signale.md` notiert:
+Every reaction of the human to a result is recorded in `docs/lernen/signale.md`:
 
-| Datum | Agent | Ergebnis | Reaktion | Was geändert wurde | Warum (Zitat) |
+| Date | Agent | Result | Reaction | What was changed | Why (quote) |
 |---|---|---|---|---|---|
 
-- Freigabe ohne Änderung: positives Beispiel.
-- Freigabe mit Änderung: die geänderte Fassung ist das Beispiel, die Differenz ist die Lektion.
-- Ablehnung: Gegenbeispiel.
-- Dieselbe Korrektur zweimal: Sie wird zur Regel in der Datei des Agenten. Das prüft der Master-Agent jede Woche.
+- Approval without changes: positive example.
+- Approval with changes: the changed version is the example, the difference is the lesson.
+- Rejection: counterexample.
+- The same correction twice: it becomes a rule in the agent's file. The master agent checks this every week.
 
-## 2. Stil aus eigenen Nachrichten (Few-Shot)
+## 2. Style from your own messages (few-shot)
 
-Entwürfe sollen klingen wie der Absender, nicht wie ein Modell.
+Drafts should sound like the sender, not like a model.
 
-- Quellen je Absender: selbst geschriebene Nachrichten, vom Menschen geänderte und dann gesendete Entwürfe, ausdrücklich gelobte Entwürfe.
-- Abgelehnte Entwürfe gehen als Gegenbeispiele mit.
-- Du oder Sie wird gespiegelt, wie die andere Seite schreibt.
-- Die Frage der anderen Seite wird zuerst beantwortet.
-- Lernen aus Antwortquoten erst, wenn je Absender genug Stichprobe vorliegt.
+- Sources per sender: messages they wrote themselves, drafts the human changed and then sent, drafts that were explicitly praised.
+- Rejected drafts go along as counterexamples.
+- Informal or formal address (German du or Sie) mirrors how the other side writes.
+- The other side's question is answered first.
+- Learn from reply rates only once each sender has a large enough sample.
 
-Warum: Ein Entwurf siezte jemanden, mit dem längst geduzt wurde, überging seine Frage und pitchte sofort.
+Why: a draft used the formal Sie with someone who had long been on du terms, skipped their question and pitched right away.
 
-## 3. Eine Erkenntnis braucht Beleg
+## 3. A learning needs evidence
 
-In `docs/lernen/erkenntnisse.md` steht nur, was belegt ist:
+`docs/lernen/erkenntnisse.md` contains only what is backed by evidence:
 
-| Erkenntnis | Evidenz (Daten, Zeitraum) | n | Konfidenz | Status | Prüfdatum |
+| Learning | Evidence (data, period) | n | Confidence | Status | Check date |
 |---|---|---|---|---|---|
 
-- **Status:** Hypothese → bestätigt → Regel. Ohne Evidenz bleibt es Hypothese.
-- **Konfidenz** wird aus den Daten berechnet oder begründet, nie geschätzt und nie leer gelassen.
-- Widerlegte Einträge werden zurückgestuft, nicht gelöscht.
+- **Status:** hypothesis → confirmed → rule. Without evidence it stays a hypothesis.
+- **Confidence** is calculated from the data or justified, never guessed and never left empty.
+- Disproved entries are downgraded, not deleted.
 
-Warum: Eine Lernseite zeigte Dutzende "bestätigte" Erkenntnisse mit Evidenz null. Darauf wurden Texte und Zielgruppen gebaut.
+Why: a learning page showed dozens of "confirmed" learnings with zero evidence. Copy and target groups were built on them.
 
-## 4. Bewerten: wirkt, wirkt nicht, unklar
+## 4. Assess: works, does not work, unclear
 
-- **wirkt**: Kennzahl hat sich in der vorher festgelegten Richtung bewegt, mit genug n.
-- **wirkt nicht**: hat sich nicht bewegt oder verschlechtert.
-- **unklar**: zu kleines n. Verlängern. Nie Erfolg behaupten.
+- **works**: the metric moved in the direction set beforehand, with enough n.
+- **does not work**: it did not move or got worse.
+- **unclear**: n too small. Extend. Never claim success.
 
-## 5. Skalieren oder stoppen
+## 5. Scale or stop
 
-- Gewinner werden neue Referenz. Mehr Volumen oder mehr Geld schlägt der Agent vor, der Mensch entscheidet.
-- Verlierer werden gestoppt, nicht verteidigt.
-- Danach sofort der nächste Test. Es läuft immer eine echte Alternative.
+- Winners become the new reference. The agent proposes more volume or more money, the human decides.
+- Losers are stopped, not defended.
+- Then start the next test right away. There is always a real alternative running.
 
-Beispiel Outbound: Skaliert wird eine Sequenz erst, wenn sie unter 400 Mails je positiver Antwort liegt. Darüber wird nicht dasselbe Sourcing hochgefahren, sondern es werden die Positiven analysiert, Lookalikes gebaut und mit mehr Volumen getestet.
+Outbound example: a sequence is scaled only once it is below 400 emails per positive reply. Above that, you do not ramp up the same sourcing. Instead you analyze the positives, build lookalikes and test them with more volume.

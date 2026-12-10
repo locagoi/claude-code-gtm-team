@@ -1,73 +1,75 @@
-# Zusammenarbeit
+# Collaboration
 
-## Die Dateien
+## The files
 
-| Datei | Wer schreibt | Zweck |
+| File | Who writes | Purpose |
 |---|---|---|
-| `ops/board.md` | Master-Agent legt an, alle Agenten pflegen ihren Status | Eine Zeile je Aufgabe: Owner, Prüfer, Status, Frist, Prüfdatum |
-| `ops/prioritaeten.md` | Master-Agent | Jede neue Eingabe als P0, P1 oder P2, statt in Eingangsreihenfolge |
-| `ops/tasks/<datum>-<name>.md` | Owner und Prüfer | Auftrag, Ergebnis, Belege, Prüfung, Bewertung, Lernen. Vorlage: `ops/tasks/VORLAGE.md` |
-| `ops/inbox/mensch/` | der Mensch | Ziele, Notizen, Sprachnotiz-Abschriften |
-| `ops/inbox/master/` | alle Agenten | Rückfragen, Befunde, Health-Meldungen |
-| `ops/inbox/<agent>/` | jeder Agent | Übergaben und Bitten an einen bestimmten Agenten |
-| `ops/security/` | `kontrolle-security` | Verdikte zu fremdem Code |
-| `docs/lernen/` | alle | Signale und belegte Erkenntnisse |
+| `ops/board.md` | Master agent creates rows, every agent maintains its own status | One row per task: owner, reviewer, status, deadline, review date |
+| `ops/prioritaeten.md` | Master agent | Every new input sorted as P0, P1 or P2, instead of in order of arrival |
+| `ops/tasks/<date>-<name>.md` | Owner and reviewer | Order, result, evidence, review, assessment, learning. Template: `ops/tasks/VORLAGE.md` |
+| `ops/inbox/mensch/` | the human | Goals, notes, voice note transcripts |
+| `ops/inbox/master/` | all agents | Questions, findings, health reports |
+| `ops/inbox/<agent>/` | each agent | Handoffs and requests to one specific agent |
+| `ops/security/` | `kontrolle-security` | Verdicts on third-party code |
+| `docs/lernen/` | all | Signals and proven findings |
 
-## Status einer Aufgabe
+## Status of a task
+
+The status values stay in German because the board and the scripts use them as identifiers: `neu` (new), `in-arbeit` (in progress), `zur-pruefung` (in review), `zurueck` (sent back), `wartet-auf-mensch` (waiting for the human), `fertig` (done), `gemessen` (measured).
 
 ```
 neu → in-arbeit → zur-pruefung → fertig → gemessen
                        │
-                       └→ zurück (mit Befund) → in-arbeit
-in-arbeit → wartet-auf-mensch (nur bei hartem Stopp)
+                       └→ zurueck (with finding) → in-arbeit
+in-arbeit → wartet-auf-mensch (only on a hard stop)
 ```
 
-## Wer wen prüft
+## Who reviews whom
 
-| Ergebnis | Prüfer |
+| Result | Reviewer |
 |---|---|
-| Alles, was live geht (Code, Website, Sequenz, Regeländerung) | `kontrolle-review` |
-| Fremder Code vor Installation | `kontrolle-security` |
-| Kontakte vor der Sequenz | `outbound-kontaktpruefung` |
-| Neue Kaltakquise-Copy | `outbound-zustellung` (Placement mit genau dieser Copy), dann `kontrolle-review` |
-| Agenten-Meldungen mit Zahlen | Master-Agent zählt selbst nach |
-| Posts, Kommentare, Angebote, Antwortentwürfe | der Mensch per Freigabe |
-| Läuft alles? | `kontrolle-health`, alle zwei Stunden |
-| Prüft die Prüfer? | Master-Agent stichprobenartig |
+| Everything that goes live (code, website, sequence, rule change) | `kontrolle-review` |
+| Third-party code before installation | `kontrolle-security` |
+| Contacts before the sequence | `outbound-kontaktpruefung` |
+| New cold outreach copy | `outbound-zustellung` (placement test with exactly this copy), then `kontrolle-review` |
+| Agent reports with numbers | Master agent recounts them itself |
+| Posts, comments, offers, reply drafts | the human, by approval |
+| Is everything running? | `kontrolle-health`, every two hours |
+| Who reviews the reviewers? | Master agent, by spot check |
 
-## Übergaben zwischen den Teams
+## Handoffs between the teams
 
 ```
 outbound-zielgruppe → outbound-firmensuche → outbound-kontaktpruefung
       ▲                                              │
       │                                    outbound-kaltakquise ⇄ outbound-zustellung
       │                                              │
-      └──────── echte Positive ◄── outbound-antworten ── Termin
+      └──────── real positives ◄── outbound-antworten ── meeting
                                                      │
-                     sales-meeting-vorbereitung → Gespräch → sales-meeting-nachbereitung
+                     sales-meeting-vorbereitung → call → sales-meeting-nachbereitung
                                                      │
                                   sales-angebot → sales-deal-alarm → sales-tagesaufgaben
 
 linkedin-ideen → linkedin-autor → linkedin-kommentare → linkedin-analyse ─┐
       ▲                                                                   │
-      └─────────────────── was Gespräche bringt ◄─────────────────────────┘
+      └─────────────────── what leads to conversations ◄──────────────────┘
 
-seo-ki-sichtbarkeit → seo-luecken → seo-artikel → kontrolle-review → live → Nachmessung
+seo-ki-sichtbarkeit → seo-luecken → seo-artikel → kontrolle-review → live → re-measure
 ```
 
-Fragen aus Sales-Gesprächen fließen als Ideen zu LinkedIn und als Fragen zu SEO und GEO. Positive aus Outbound schärfen die Zielgruppe.
+Questions from sales calls flow to LinkedIn as ideas and to SEO and GEO as questions. Positive replies from outbound sharpen the target audience.
 
-## Eskalation zum Menschen
+## Escalation to the human
 
-Nur bei **Geld, Recht, Erstversand, Löschen, Skalieren**. Dann:
-1. Agent setzt Status `wartet-auf-mensch` und schreibt EINE Zeile in `ops/inbox/master/`: Frage, Empfehlung, Folge bei Nein.
-2. Master-Agent bündelt alles ins nächste Morgen-Briefing (höchstens drei). Dringendes sofort.
-3. Antwort des Menschen geht in die Aufgaben-Datei und als Signal nach `docs/lernen/signale.md`.
+Only for **money, law, first send, deleting, scaling**. Then:
+1. The agent sets status `wartet-auf-mensch` and writes ONE line in `ops/inbox/master/`: question, recommendation, consequence of a no.
+2. The master agent bundles everything into the next morning briefing (three items at most). Urgent items go out right away.
+3. The human's answer goes into the task file and, as a signal, into `docs/lernen/signale.md`.
 
-Alles andere entscheiden die Agenten selbst und begründen es in einem Satz.
+The agents decide everything else themselves and give the reason in one sentence.
 
-## Kommunikation
+## Communication
 
-- Antworten immer im selben Thread.
-- Kurz. Was der Mensch liest, passt auf einen Handy-Bildschirm.
-- Ein Fakt hat einen Ort: CRM für Kontakt und Deal, Aufgaben-Datei für Arbeitsstand, `docs/lernen/` für Gelerntes. Sonst verlinken.
+- Always reply in the same thread.
+- Keep it short. What the human reads fits on a phone screen.
+- A fact has one place: the CRM for contact and deal, the task file for work status, `docs/lernen/` for what was learned. Link everywhere else.

@@ -1,10 +1,10 @@
-# Kennzahlen
+# Metrics
 
-| Ziel | Kennzahl | Ausgangswert | Ziel | Prüfdatum | Owner | Messweg |
+| Goal | Metric | Baseline | Target | Review date | Owner | How it is measured |
 |---|---|---|---|---|---|---|
 
-## Tagesziele
-| Was | Soll je Tag | Owner |
+## Daily targets
+| What | Target per day | Owner |
 |---|---|---|
-| neue geprüfte Kontakte je Sequenz | | outbound-firmensuche |
-| LinkedIn-Post | 1 | linkedin-autor |
+| new verified contacts per sequence | | outbound-firmensuche |
+| LinkedIn post | 1 | linkedin-autor |

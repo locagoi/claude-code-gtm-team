@@ -1,37 +1,37 @@
-# Aufgabe: <Kurzname>
+# Task: <short-name>
 
-Status: neu · Owner: <agent> · Prüfer: <anderer agent> · Frist: <Datum> · Prüfdatum: <Datum>
-Startet nach: <ID oder leer>
+Status: neu · Owner: <agent> · Reviewer: <other agent> · Deadline: <date> · Review date: <date>
+Starts after: <ID or empty>
 
-## Ziel
-- Kennzahl:
-- Ausgangswert: (unbekannt = zuerst Messung herstellen)
-- Zielwert:
-- Messweg:
+## Goal
+- Metric:
+- Baseline: (unknown = establish the measurement first)
+- Target:
+- How it is measured:
 
-## Auftrag
-<was genau, Ergebnisformat>
+## Order
+<what exactly, result format>
 
-## Grenzen
-Nichts senden, kaufen oder löschen, was nicht ausdrücklich freigegeben ist.
+## Limits
+Do not send, buy or delete anything that has not been explicitly approved.
 
-## Ergebnis
-<Owner trägt ein: was, wo, Belege>
+## Result
+<owner fills in: what, where, evidence>
 
-## Selbstprüfung
-- [ ] Auftrag erfüllt
-- [ ] eigene Regeln eingehalten
-- [ ] jede Zahl belegt
-- [ ] keine Kundendaten, keine Links in Kaltmails
+## Self-check
+- [ ] order fulfilled
+- [ ] own rules followed
+- [ ] every number backed by evidence
+- [ ] no customer data, no links in cold emails
 
-## Prüfung
-Prüfer: <durchlassen / zurück mit Befund>
+## Review
+Reviewer: <pass / sent back with finding>
 
-## Freigabe (nur bei hartem Stopp)
-Mensch: <offen / ja / nein>
+## Approval (only on a hard stop)
+Human: <open / yes / no>
 
-## Bewertung nach Messung
-wirkt / wirkt nicht / unklar · n = · Folge: skalieren / stoppen / verlängern
+## Assessment after measurement
+works / does not work / unclear · n = · consequence: scale / stop / extend
 
-## Lernen
-<ein Satz, nur mit Beleg, Eintrag in docs/lernen/>
+## Learning
+<one sentence, only with evidence, entry in docs/lernen/>

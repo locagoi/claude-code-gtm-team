@@ -1,18 +1,18 @@
-# Zielgruppe
+# Target audience
 
-Jede Zeile mit Datum und Quelle. Gepflegt von `outbound-zielgruppe`.
+Every row with date and source. Maintained by `outbound-zielgruppe`.
 
-## Zielkriterien
-| Kriterium | Wert | Quelle | Datum |
+## Target criteria
+| Criterion | Value | Source | Date |
 |---|---|---|---|
 
 ## Personas
-| Rolle | Warum sie kauft | Typische Frage | Quelle |
+| Role | Why they buy | Typical question | Source |
 |---|---|---|---|
 
-## Ausschlüsse
-- <z. B. Konzernmütter, die zentral einkaufen>
+## Exclusions
+- <e.g. parent groups that buy centrally>
 
-## Signale (Kaufanlässe)
-| Signal | Wo sichtbar | Frisch bis |
+## Signals (buying triggers)
+| Signal | Where visible | Fresh until |
 |---|---|---|

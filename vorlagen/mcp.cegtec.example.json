@@ -2,9 +2,9 @@
   "mcpServers": {
     "cegtec": {
       "type": "http",
-      "url": "<MCP-URL-AUS-DEINEM-WORKSPACE>",
+      "url": "<MCP-URL-FROM-YOUR-WORKSPACE>",
       "headers": {
-        "Authorization": "Bearer <DEIN-WORKSPACE-KEY>"
+        "Authorization": "Bearer <YOUR-WORKSPACE-KEY>"
       }
     }
   }

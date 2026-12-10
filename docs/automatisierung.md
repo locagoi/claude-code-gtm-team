@@ -1,16 +1,16 @@
-# Automatisierung: Agenten laufen ohne dich
+# Automation: agents run without you
 
-Claude Code läuft auch ohne Oberfläche: `claude -p "<Auftrag>"` arbeitet einen Auftrag ab und beendet sich. Mit cron wird daraus ein Rhythmus. Welcher Agent wann läuft, steht in `docs/rhythmus.md`.
+Claude Code also runs without a UI: `claude -p "<order>"` works through one order and exits. With cron, that becomes a rhythm. Which agent runs when is in `docs/rhythmus.md`.
 
-## Voraussetzungen
-1. Claude Code ist installiert und angemeldet. `claude` einmal interaktiv im Repo starten und dem Ordner vertrauen. Warum: Sonst ignoriert `claude -p` die Freigaben aus `.claude/settings.json`, und jeder Skriptaufruf scheitert.
-2. `/einrichten` ist gelaufen, `firma/` ist gefüllt.
-3. Ein Rechner, der durchläuft (Server, Mini-PC, VM). Ein Laptop im Ruhezustand verpasst Läufe.
-4. Logs gehen nach `ops/logs/`. Der Health-Check liest sie.
+## Prerequisites
+1. Claude Code is installed and signed in. Start `claude` interactively in the repo once and trust the folder. Why: otherwise `claude -p` ignores the permissions from `.claude/settings.json`, and every script call fails.
+2. `/setup` has run, `firma/` is filled.
+3. A machine that stays on (server, mini PC, VM). A laptop in sleep mode misses runs.
+4. Logs go to `ops/logs/`. The health check reads them.
 
-## Berechtigungen ohne Rückfrage
+## Permissions without prompts
 
-Ohne Oberfläche kann niemand "Erlauben" klicken. Darum jedem Lauf genau die Werkzeuge geben, die er braucht, nicht mehr:
+Without a UI, nobody can click "Allow". So give each run exactly the tools it needs, no more:
 
 ```bash
 claude -p "/health-check" --agent kontrolle-health \
@@ -18,61 +18,61 @@ claude -p "/health-check" --agent kontrolle-health \
   --max-turns 20
 ```
 
-- `--allowedTools` begrenzt, was der Lauf darf. Kein `Bash` ohne Einschränkung für geplante Läufe. Warum: Ein geplanter Lauf mit freier Shell kann alles, was du kannst, und niemand schaut zu.
-- `--max-turns` begrenzt die Schritte. Warum: Ein Lauf, der sich festfährt, verbraucht sonst bis zum Limit.
-- Senden, Kaufen und Löschen gibt es in geplanten Läufen nicht. Die Werkzeuge dafür stehen in keiner `--allowedTools`-Liste. Entwürfe ja, Versand nein.
+- `--allowedTools` limits what the run may do. No unrestricted `Bash` for scheduled runs. Why: a scheduled run with a free shell can do everything you can, and nobody is watching.
+- `--max-turns` limits the steps. Why: otherwise a run that gets stuck burns through to the limit.
+- Sending, buying and deleting do not exist in scheduled runs. The tools for them are in no `--allowedTools` list. Drafts yes, sending no.
 
-## Cron-Beispiele
+## Cron examples
 
-`crontab -e`, Pfad anpassen. In cron muss `%` als `\%` geschrieben werden.
+`crontab -e`, adjust the path. In cron, `%` must be written as `\%`.
 
 ```cron
-# Pfad zum Repo und zu claude
-REPO=/pfad/zu/agenten-hierarchie
-PATH=/usr/local/bin:/usr/bin:/bin:/pfad/zu/claude-verzeichnis
+# Path to the repo and to claude
+REPO=/path/to/gtm-agent-team
+PATH=/usr/local/bin:/usr/bin:/bin:/path/to/claude-directory
 
-# Health-Check alle 2 Stunden, werktags 7 bis 19 Uhr
+# Health check every 2 hours, weekdays 7:00 to 19:00
 0 7-19/2 * * 1-5  cd $REPO && flock -n /tmp/agenten-health.lock claude -p "/health-check" --agent kontrolle-health --model haiku --max-turns 20 --allowedTools "Read,Grep,Glob,Write,Edit,Bash(ops/scripts/board-status.sh)" >> ops/logs/health-cron.log 2>&1
 
-# Morgen-Briefing 7:30, werktags
-30 7 * * 1-5  cd $REPO && claude -p "/morgen-briefing" --max-turns 30 --allowedTools "Read,Grep,Glob,Bash(ops/scripts/board-status.sh)" > ops/logs/briefing-$(date +\%F).md 2>> ops/logs/briefing-fehler.log
+# Morning briefing 7:30, weekdays
+30 7 * * 1-5  cd $REPO && claude -p "/morning-briefing" --max-turns 30 --allowedTools "Read,Grep,Glob,Bash(ops/scripts/board-status.sh)" > ops/logs/briefing-$(date +\%F).md 2>> ops/logs/briefing-fehler.log
 
-# Deal-Alarm 7:00, werktags (braucht CRM-Anbindung, sonst nur Board und Notizen)
-0 7 * * 1-5  cd $REPO && claude -p "/deal-alarm" --agent sales-deal-alarm --max-turns 30 >> ops/logs/deal-alarm.log 2>&1
+# Deal alert 7:00, weekdays (needs a CRM connection, otherwise only board and notes)
+0 7 * * 1-5  cd $REPO && claude -p "/deal-alert" --agent sales-deal-alarm --max-turns 30 >> ops/logs/deal-alarm.log 2>&1
 
-# Freitag 16 Uhr: Wochenrückblick, wiederholte Korrekturen werden Regeln
-0 16 * * 5  cd $REPO && claude -p "/ergebnis-bewerten Woche" --max-turns 40 >> ops/logs/rueckblick.log 2>&1
+# Friday 16:00: weekly review, repeated corrections become rules
+0 16 * * 5  cd $REPO && claude -p "/score-result week" --max-turns 40 >> ops/logs/rueckblick.log 2>&1
 ```
 
-- `flock -n` verhindert, dass ein Lauf startet, solange der vorige noch arbeitet.
-- `--model haiku` für Prüfläufe, Standardmodell für Briefing und Entwürfe. Warum: Prüfläufe brauchen keine Schreibqualität, und sie laufen am häufigsten.
-- Das Briefing landet als Datei. Willst du es aufs Handy, hängst du einen Versand an (Mail an dich selbst, Chat-Webhook). Das ist der einzige Versand, der automatisch sein darf, weil er nur an dich geht.
+- `flock -n` prevents a run from starting while the previous one is still working.
+- `--model haiku` for check runs, the default model for briefing and drafts. Why: check runs need no writing quality, and they run most often.
+- The briefing lands as a file. If you want it on your phone, add a delivery step (email to yourself, chat webhook). That is the only sending that may be automatic, because it only goes to you.
 
-## Board ohne Agent
+## Board without an agent
 
-Zwei Skripte für schnelle Handgriffe, ohne Claude zu starten:
+Two scripts for quick actions, without starting Claude:
 
 ```bash
-# Neue Aufgabe anlegen: Datei aus der Vorlage plus Zeile auf dem Board
-ops/scripts/neue-aufgabe.sh placement-b outbound-zustellung kontrolle-review 2026-11-15 2026-11-22 "Placement-Test Variante B"
+# Create a new task: file from the template plus a row on the board
+ops/scripts/neue-aufgabe.sh placement-b outbound-zustellung kontrolle-review 2026-11-15 2026-11-22 "Placement test variant B"
 
-# Stand des Boards: je Status, wartet auf Mensch, überfällig, Hänger über 48 h
+# Board status: per status, waiting for human, overdue, stalled over 48 h
 ops/scripts/board-status.sh
 ```
 
-Das Skript lehnt eine Aufgabe ab, wenn Owner und Prüfer gleich sind oder der Agent nicht existiert.
+The script rejects a task if owner and reviewer are the same or the agent does not exist.
 
-## Kosten und Limits
+## Costs and limits
 
-Jeder Lauf verbraucht Tokens. Das ist kein Detail, sondern die häufigste Überraschung.
+Every run uses tokens. This is not a detail, it is the most common surprise.
 
-- **Mit Abo:** Läufe zählen gegen dein Nutzungslimit, genau wie Arbeit in der Oberfläche. Zwölf Health-Checks am Tag plus Briefing plus Deal-Alarm können einen spürbaren Teil davon verbrauchen. Ist das Limit erreicht, stehen alle Läufe still, auch deine eigene Sitzung.
-- **Mit API-Schlüssel:** Abrechnung je Token. Setze `--max-budget-usd` je Lauf und ein Monatslimit in der Konsole deines Anbieters.
-- **Schätzen, dann messen.** Lass jeden Lauf eine Woche laufen und schau dir den Verbrauch an, bevor du weitere planst. Steht der Verbrauch nicht im Log, ist die erste Aufgabe: Messung herstellen.
-- **Sparen:** günstiges Modell für Prüfungen, `--max-turns` knapp, Health-Check still bei gesund, nur Werktage, höchstens drei bis vier Läufe gleichzeitig. Warum: Zu viele parallele Läufe sind in Nutzungsgrenzen gelaufen und haben alles gleichzeitig angehalten.
-- Ein Lauf, der nichts findet, ist billig. Ein Lauf, der jedes Mal alle Dateien liest, ist teuer. Darum lesen die Skills gezielt (Board, Logs, Inbox), nicht das ganze Repo.
+- **With a subscription:** runs count against your usage limit, exactly like work in the UI. Twelve health checks a day plus briefing plus deal alert can use a noticeable share of it. Once the limit is reached, all runs stop, including your own session.
+- **With an API key:** billing per token. Set `--max-budget-usd` per run and a monthly limit in your provider's console.
+- **Estimate, then measure.** Let each run go for a week and look at the usage before you schedule more. If the usage is not in the log, the first task is: set up measurement.
+- **Saving:** a cheaper model for checks, tight `--max-turns`, health check silent when healthy, weekdays only, at most three to four runs in parallel. Why: too many parallel runs hit usage limits and stopped everything at once.
+- A run that finds nothing is cheap. A run that reads every file each time is expensive. That is why the skills read selectively (board, logs, inbox), not the whole repo.
 
-## Wenn etwas nicht läuft
-1. `ops/logs/*-cron.log` und `ops/logs/*fehler.log` lesen.
-2. Den Befehl aus der crontab von Hand im Repo ausführen.
-3. Häufige Ursachen: `claude` nicht im `PATH` von cron, Anmeldung abgelaufen, Werkzeug fehlt in `--allowedTools`, Limit erreicht.
+## When something does not run
+1. Read `ops/logs/*-cron.log` and `ops/logs/*fehler.log`.
+2. Run the command from the crontab by hand in the repo.
+3. Common causes: `claude` not in cron's `PATH`, sign-in expired, tool missing in `--allowedTools`, limit reached.

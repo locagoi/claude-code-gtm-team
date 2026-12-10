@@ -1,30 +1,30 @@
 # Lead Magnets
 
-Gemeinsamer Ordner für Content und Sales. Ein Lead Magnet ist etwas, das der Empfänger sofort nützlich findet und für das er nichts bezahlen muss, zum Beispiel eine Vorlage, eine Checkliste, ein Beispiel-Repo oder eine kleine Auswertung.
+Shared folder for content and sales. A lead magnet is something the recipient finds useful right away and does not have to pay for, for example a template, a checklist, an example repo or a small analysis.
 
-## Regeln
+## Rules
 
-- Jeder Magnet hat eine eigene Datei oder einen Unterordner: `lead-magnets/<name>/`.
-- Jeder Magnet braucht eine Alternative für den A/B-Vergleich.
-- Erst Interesse messen, dann die Auslieferung aufwendig bauen.
-- Keine Kundendaten, keine internen Zahlen in Magneten.
-- In Erstnachrichten wird der Magnet angeboten, nicht verlinkt. Lieferung nach Antwort.
+- Each magnet has its own file or subfolder: `lead-magnets/<name>/`.
+- Each magnet needs an alternative for the A/B comparison.
+- Measure interest first, then build the delivery properly.
+- No customer data, no internal numbers in magnets.
+- In first messages the magnet is offered, not linked. Delivery after a reply.
 
-## Vorlage je Magnet (`<name>/MAGNET.md`)
+## Template per magnet (`<name>/MAGNET.md`)
 
 ```
 Name:
-Versprechen (ein Satz, was der Empfänger bekommt):
-Zielgruppe:
-Ablageort der Datei:
-Genutzt in: Posts / Outreach
-Messgröße: (z. B. Antworten pro 100 Nachrichten, Anfragen pro Post)
+Promise (one sentence on what the recipient gets):
+Target audience:
+File location:
+Used in: posts / outreach
+Metric: (e.g. replies per 100 messages, requests per post)
 Alternative (B):
-Ergebnis nach Prüfdatum:
+Result after review date:
 ```
 
-## Wer pflegt was
+## Who maintains what
 
-- `outbound-kaltakquise` schlägt Magnete vor und entscheidet mit dem Master über Änderungen.
-- `linkedin-autor` nutzt sie in Posts, `outbound-kaltakquise` und `outbound-antworten` in Nachrichten.
-- Der Mensch gibt jeden neuen Magnet frei.
+- `outbound-kaltakquise` proposes magnets and decides on changes together with the master agent.
+- `linkedin-autor` uses them in posts, `outbound-kaltakquise` and `outbound-antworten` in messages.
+- The human approves every new magnet.

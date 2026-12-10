@@ -1,4 +1,4 @@
-# Erkenntnisse (nur mit Beleg)
+# Learnings (only with evidence)
 
-| Erkenntnis | Evidenz (Daten, Zeitraum) | n | Konfidenz | Status | Prüfdatum |
+| Learning | Evidence (data, period) | n | Confidence | Status | Check date |
 |---|---|---|---|---|---|

@@ -1,10 +1,31 @@
-# agent-org-loop
+# GTM Agent Team: an AI sales and marketing team for Claude Code, Codex and Cursor
 
 **A starter agent organisation for sales and marketing: one master agent, 21 specialist agents, a shared board and a feedback loop for every role. Answer six questions and get your target audience, an A/B outreach sequence and a weekly plan.**
 
-It runs in Claude Code. You need nothing else: no CRM, no accounts, no other tools.
+It runs in Claude Code. The agents work without any other tool and write drafts; connect GTM GOAT and Research Agent to let them find companies, send and read replies.
 
-> Language note: the agent definitions, skills and docs in this repository are written in German (the working language of the stack it comes from). This README is the English entry point; [README.de.md](README.de.md) is the full German original. Claude Code can adapt the files to your language.
+## Start here
+
+1. **Sign up for GTM GOAT** on the Free plan (2,000 credits): [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)
+2. **Connect your agent.** Sign-in runs through OAuth in the browser on first use. Clients without OAuth use the workspace key from **Extensions** in the web app ([docs](https://www.cegtec.net/en/gtm-goat/docs/interfaces/connecting-agents/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)).
+
+   **Claude Code**
+   ```bash
+   claude mcp add --transport http gtm-goat https://app.cegtec.net/api/mcp
+   ```
+   **Codex** (`~/.codex/config.toml`)
+   ```toml
+   [mcp_servers.gtm-goat]
+   url = "https://app.cegtec.net/api/mcp"
+   ```
+   **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
+   ```json
+   { "mcpServers": { "gtm-goat": { "url": "https://app.cegtec.net/api/mcp" } } }
+   ```
+3. **Optional: Research Agent** for company lists, contacts and enrichment: sign up at [research-agent.net](https://research-agent.net/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team) (400 credits on sign-up) and connect it as described in [lead-research-skills](https://github.com/cegtec/lead-research-skills).
+4. **First command:** clone this repo, open it in your agent and run `/setup` (details below).
+
+> The agent definitions, skills and docs are in English. [README.de.md](README.de.md) is the German version of this README.
 >
 > This describes a way of working, not a promise of results.
 
@@ -13,7 +34,7 @@ It runs in Claude Code. You need nothing else: no CRM, no accounts, no other too
 - **22 roles in 5 teams** as Claude Code agents in `.claude/agents/`: Outbound (6), Sales (5), LinkedIn (4), SEO and GEO (3), Control (3), plus the master agent.
 - **A board the agents manage themselves.** The master agent writes orders to a shared board, each agent picks up its own, and a different agent reviews the work before anything goes live. Nobody reviews their own output.
 - **A feedback loop per role.** Every agent has one metric, one target and one review rhythm. It measures, tests variants and keeps what works.
-- **20 skills**, among them `/einrichten` (setup), `/ziel-setzen` (set a goal), `/delegieren`, `/morgen-briefing` and `/wochenplan`.
+- **20 skills**, among them `/setup` (setup), `/set-goal` (set a goal), `/delegate`, `/morning-briefing` and `/weekly-plan`.
 - **After setup, three things in your hands** (folder `ergebnisse/`): a target audience with a search recipe, a sequence with variants A and B, and a weekly plan.
 
 ## The loop
@@ -37,15 +58,15 @@ A finding only becomes a rule when numbers support it. Too little data means "un
 ## Start in 3 steps
 
 ```bash
-git clone https://github.com/locagoi/agent-org-loop.git
-cd agent-org-loop
+git clone https://github.com/locagoi/gtm-agent-team.git
+cd gtm-agent-team
 git config core.hooksPath .githooks   # commit guard against keys, see "Protect your data"
 claude
 ```
 
-1. Run **`/einrichten`**. Answer six questions in one message: what you sell, to whom, which problem, how you spot demand, what you can prove, your goal. Keywords are enough, pasting website text works too.
+1. Run **`/setup`**. Answer six questions in one message: what you sell, to whom, which problem, how you spot demand, what you can prove, your goal. Keywords are enough, pasting website text works too.
 2. Read what lands in `ergebnisse/`: target audience, sequence A/B, weekly plan.
-3. Next morning run **`/morgen-briefing`**, every Monday **`/wochenplan`**. For further goals: `/ziel-setzen`, then `/delegieren`.
+3. Next morning run **`/morning-briefing`**, every Monday **`/weekly-plan`**. For further goals: `/set-goal`, then `/delegate`.
 
 Without connected tools everything stays a draft: the agents write files, you carry them over by hand. Examples of finished results: [`docs/beispiele/`](docs/beispiele/) (fictional company).
 
@@ -61,7 +82,17 @@ You (set goals, decide on money, law, first send, deleting, scaling)
     └── Control (3)    health · security · review
 ```
 
-Each role is one file in `.claude/agents/` with task, inputs, result, rules (with the reason) and its feedback loop. Role names are German; [README.de.md](README.de.md) explains each one.
+Each role is one file in `.claude/agents/` with task, inputs, result, rules (with the reason) and its feedback loop. The role names are the file names (German words); [README.de.md](README.de.md) explains each one.
+
+**Powered by**, per team (recommended tools; every team also works with drafts and manual hand-over):
+
+| Team | Powered by |
+|---|---|
+| Outbound | GTM GOAT (sequences, sending, reply triage, analytics) and Research Agent (company lists, contacts, enrichment, ICP checks) |
+| Sales | GTM GOAT (replies, deal signals) and Research Agent (company and meeting research) |
+| LinkedIn | GTM GOAT (LinkedIn analytics) |
+| SEO and GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) (AI visibility measurement) and GTM GOAT |
+| Control | GTM GOAT (health of the connected workspace) |
 
 ## Guardrails
 
@@ -75,11 +106,11 @@ Each role is one file in `.claude/agents/` with task, inputs, result, rules (wit
 
 ## Protect your data
 
-After `/einrichten` your clone holds real company data (offer, target audience, goals). That is intended, and it must not become public by accident.
+After `/setup` your clone holds real company data (offer, target audience, goals). That is intended, and it must not become public by accident.
 
 - Keep your working copy in a **private** repository. Check `firma/`, `ergebnisse/`, `ops/` and `docs/lernen/` before any public fork or push.
 - Never put credentials into files in the repo. Keys belong in `.mcp.json` or `.env`, both already in `.gitignore`.
-- Before any public fork or push, run `node scripts/check-generic.mjs` (add `--history` for every commit). It looks for real email addresses, key-shaped strings, home paths, UUIDs and live domains. Details: [`docs/waechter.md`](docs/waechter.md) (German).
+- Before any public fork or push, run `node scripts/check-generic.mjs` (add `--history` for every commit). It looks for real email addresses, key-shaped strings, home paths, UUIDs and live domains. Details: [`docs/waechter.md`](docs/waechter.md).
 - Switch on the commit guard once per clone: `git config core.hooksPath .githooks`. It stops commits that contain typical key formats or files like `.env`.
 - If a key was committed: rotate it at the provider right away. Deleting it in the next commit is not enough, it stays in the history.
 
@@ -89,17 +120,17 @@ After `/einrichten` your clone holds real company data (offer, target audience, 
 
 | Team | Toolkit | Install | Used for |
 |---|---|---|---|
-| Outbound | [gtm-agent-plugins](https://github.com/locagoi/gtm-agent-plugins) | `/plugin marketplace add locagoi/gtm-agent-plugins`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Needs a GTM Goat workspace key. |
-| Research | [research-agent-plugin](https://github.com/cegtec/research-agent-plugin) | `/plugin marketplace add cegtec/research-agent-plugin`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
-| SEO and GEO | [ai-search-loop](https://github.com/locagoi/ai-search-loop) | `git clone https://github.com/locagoi/ai-search-loop.git`<br>`cd ai-search-loop && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-loop`, see its README. |
-| Website | [agent-friendly-website-starter](https://github.com/locagoi/agent-friendly-website-starter) | `git clone https://github.com/locagoi/agent-friendly-website-starter.git` | Astro starter for your site, with `/migrate-page`, `/audit-agent-friendly` and the `frontend-design` skill. Work in that clone. |
+| Outbound | [gtm-outbound-skills](https://github.com/locagoi/gtm-outbound-skills) | `/plugin marketplace add locagoi/gtm-outbound-skills`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Needs a GTM GOAT workspace (see Start here). |
+| Research | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
+| SEO and GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-skills`, see its README. |
+| Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro starter for your site, with `/migrate-page`, `/audit-agent-friendly` and the `frontend-design` skill. Work in that clone. |
 | LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in this repo) | nothing to install | Post drafts from your raw material. |
 
 Sales and Control use the skills in this repo; `sales-meeting-vorbereitung` also uses `deep-research` when the research toolkit is installed.
 
-## Connect to GTM Goat (optional)
+## Connect to GTM GOAT (optional)
 
-*Everything above works without this section.* If you want the agents to read replies, find companies and enroll leads in a live sequence instead of writing drafts, you can connect them to GTM Goat, the GTM platform by cegtec, over MCP. Setup: [GTM Goat documentation](https://www.cegtec.net/gtm-goat/docs/) and the example file [`vorlagen/mcp.cegtec.example.json`](vorlagen/mcp.cegtec.example.json).
+*Everything above works without this section.* If you want the agents to read replies, find companies and enroll leads in a live sequence instead of writing drafts, connect them to GTM GOAT, the GTM platform by cegtec, over MCP (see Start here). Setup: [GTM GOAT documentation](https://www.cegtec.net/gtm-goat/docs/) and the example file [`vorlagen/mcp.cegtec.example.json`](vorlagen/mcp.cegtec.example.json).
 
 ## Layout
 

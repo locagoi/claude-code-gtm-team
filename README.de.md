@@ -1,8 +1,29 @@
-> English: see [README.md](README.md). This is the original German README.
+> English: see [README.md](README.md). Dies ist die deutsche Fassung der README.
 
-# Agenten-Hierarchie: 22 KI-Mitarbeiter für Vertrieb und Marketing
+# GTM Agent Team: 22 KI-Mitarbeiter für Vertrieb und Marketing
 
-Das ist die Agenten-Hierarchie, mit der wir unseren Vertrieb und unser Marketing betreiben. Ein Master-Agent und 21 Fach-Agenten in fünf Teams, für Claude Code, komplett auf Deutsch.
+## Startweg
+
+1. **Bei GTM GOAT registrieren**, Free-Plan mit 2.000 Credits: [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)
+2. **Agent verbinden.** Die Anmeldung läuft beim ersten Aufruf per OAuth im Browser. Clients ohne OAuth nutzen den Workspace-Schlüssel aus **Erweiterungen** in der Web-App ([Doku](https://www.cegtec.net/gtm-goat/docs/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team)).
+
+   **Claude Code**
+   ```bash
+   claude mcp add --transport http gtm-goat https://app.cegtec.net/api/mcp
+   ```
+   **Codex** (`~/.codex/config.toml`)
+   ```toml
+   [mcp_servers.gtm-goat]
+   url = "https://app.cegtec.net/api/mcp"
+   ```
+   **Cursor** (`~/.cursor/mcp.json` oder `.cursor/mcp.json`)
+   ```json
+   { "mcpServers": { "gtm-goat": { "url": "https://app.cegtec.net/api/mcp" } } }
+   ```
+3. **Optional: Research Agent** für Firmenlisten, Kontakte und Anreicherung: Registrierung auf [research-agent.net](https://research-agent.net/?utm_source=github&utm_medium=repo&utm_campaign=gtm-agent-team) (400 Credits bei der Registrierung), Anbindung wie in [lead-research-skills](https://github.com/cegtec/lead-research-skills) beschrieben.
+4. **Erster Befehl:** dieses Repo klonen, im Agenten öffnen und `/setup` ausführen (siehe unten).
+
+Das ist die Agenten-Hierarchie, mit der wir unseren Vertrieb und unser Marketing betreiben. Ein Master-Agent und 21 Fach-Agenten in fünf Teams, für Claude Code. Agenten, Skills und Doku sind englisch, diese README ist die deutsche Fassung.
 
 Kein Prompt-Paket: Fast jede Regel darin steht mit ihrem Warum da, weil vorher etwas schiefgegangen ist. Das Warum steht jeweils dabei (`docs/regeln.md`).
 
@@ -11,8 +32,8 @@ Kein Prompt-Paket: Fast jede Regel darin steht mit ihrem Warum da, weil vorher e
 Du brauchst nur Claude Code. Kein CRM, kein Werkzeug, kein Konto.
 
 ```bash
-git clone https://github.com/locagoi/agenten-hierarchie.git
-cd agenten-hierarchie
+git clone https://github.com/locagoi/gtm-agent-team.git
+cd gtm-agent-team
 git config core.hooksPath .githooks   # Commit-Sperre für Schlüssel, siehe unten
 claude
 ```
@@ -20,7 +41,7 @@ claude
 Dann tipp:
 
 ```
-/einrichten
+/setup
 ```
 
 Du beantwortest **sechs Fragen in einer Nachricht**: was du verkaufst, an wen, welches Problem, woran du Bedarf erkennst, was du belegen kannst, dein Ziel. Stichworte reichen. Website-Text einfügen geht auch.
@@ -33,7 +54,7 @@ Du beantwortest **sechs Fragen in einer Nachricht**: was du verkaufst, an wen, w
 | Sequenz mit Variante A und B | Mails und LinkedIn-Nachrichten zum Kopieren, ohne Links, ohne erfundene Zahlen |
 | Wochenplan | Was du je Tag tust, wie viele Kontakte, woran du Freitag siehst, ob es wirkt |
 
-Ab dem nächsten Morgen: `/morgen-briefing`. Jeden Montag: `/wochenplan`.
+Ab dem nächsten Morgen: `/morning-briefing`. Jeden Montag: `/weekly-plan`.
 
 Ohne angebundene Werkzeuge verschickst du von Hand. Die Agenten schreiben, prüfen und rechnen. Wie ein fertiges Ergebnis aussieht: [`docs/beispiele/`](docs/beispiele/).
 
@@ -114,7 +135,7 @@ Du bekommst Zeit für das, was kein Agent kann: Gespräche mit Menschen.
 
 Nach dem Start gibst du dem Master weitere Ziele, auch vom Handy:
 ```
-/ziel-setzen 20 Erstgespräche mit Geschäftsführern aus dem Maschinenbau im nächsten Monat
+/set-goal 20 Erstgespräche mit Geschäftsführern aus dem Maschinenbau im nächsten Monat
 ```
 Der Master-Agent macht daraus Kennzahl, Ausgangswert, Ziel und Prüfdatum, verteilt die Aufträge aufs Board und fragt dich einmal gebündelt, was Geld oder Erstversand berührt.
 
@@ -130,10 +151,10 @@ Ohne eigene Tools? Optional mit dem CegTec MCP verbinden ([Doku](https://www.ceg
 
 | Team | Werkzeugkasten | Installation | Wofür |
 |---|---|---|---|
-| Outbound | [gtm-agent-plugins](https://github.com/locagoi/gtm-agent-plugins) | `/plugin marketplace add locagoi/gtm-agent-plugins`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Braucht einen GTM-Goat-Workspace-Schlüssel. |
-| Recherche | [research-agent-plugin](https://github.com/cegtec/research-agent-plugin) | `/plugin marketplace add cegtec/research-agent-plugin`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
-| SEO und GEO | [ai-search-loop](https://github.com/locagoi/ai-search-loop) | `git clone https://github.com/locagoi/ai-search-loop.git`<br>`cd ai-search-loop && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-loop` klonen, siehe dessen README. |
-| Website | [agent-friendly-website-starter](https://github.com/locagoi/agent-friendly-website-starter) | `git clone https://github.com/locagoi/agent-friendly-website-starter.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
+| Outbound | [gtm-outbound-skills](https://github.com/locagoi/gtm-outbound-skills) | `/plugin marketplace add locagoi/gtm-outbound-skills`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Braucht einen GTM-GOAT-Workspace-Schlüssel. |
+| Recherche | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
+| SEO und GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-skills` klonen, siehe dessen README. |
+| Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
 | LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in diesem Repo) | nichts zu installieren | Post-Entwürfe aus deinem Rohmaterial. |
 
 Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitung` nutzt zusätzlich `deep-research`, wenn der Recherche-Werkzeugkasten installiert ist.
@@ -142,7 +163,7 @@ Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitun
 
 | Tag | Was passiert | Was bei dir landet |
 |---|---|---|
-| 1 | `/einrichten`, sechs Fragen | Zielgruppe mit Suchrezept, Sequenz A/B, Wochenplan in `ergebnisse/` |
+| 1 | `/setup`, sechs Fragen | Zielgruppe mit Suchrezept, Sequenz A/B, Wochenplan in `ergebnisse/` |
 | 1 bis 2 | Zielgruppe abgeleitet, erste Firmenliste, Kontakte geprüft | Liste mit Quelle je Kontakt, Ausschlüsse, Dubletten markiert |
 | 2 | Sequenz mit Variante A und B, Hypothese je Arm | Entwurf zur Freigabe des Erstversands ([Beispiel](docs/beispiele/kaltakquise-sequenz.md)) |
 | 2 bis 3 | Zustellung geprüft: SPF, DKIM, DMARC, Placement mit echter Copy | Prüfliste, was fehlt ([Playbook](docs/playbooks/zustellbarkeit.md)) |
@@ -158,12 +179,12 @@ Dazu Vorlagen, die du sonst einkaufen würdest: Antworten je Kategorie, LinkedIn
 
 ## Dein erster Tag im Detail
 
-1. **`/einrichten`** füllt `firma/` und liefert Zielgruppe, Sequenz A/B und Wochenplan.
-2. **`/ziel-setzen`** für jedes weitere Ziel.
-3. **Delegieren.** Mit `/delegieren` entstehen Aufgaben in `ops/tasks/` und Zeilen auf `ops/board.md`: Zielgruppe ableiten, Firmen finden, Kontakte prüfen, Sequenz schreiben, Placement testen, ein Post zum Thema. Von Hand geht das auch: `ops/scripts/neue-aufgabe.sh`.
+1. **`/setup`** füllt `firma/` und liefert Zielgruppe, Sequenz A/B und Wochenplan.
+2. **`/set-goal`** für jedes weitere Ziel.
+3. **Delegieren.** Mit `/delegate` entstehen Aufgaben in `ops/tasks/` und Zeilen auf `ops/board.md`: Zielgruppe ableiten, Firmen finden, Kontakte prüfen, Sequenz schreiben, Placement testen, ein Post zum Thema. Von Hand geht das auch: `ops/scripts/neue-aufgabe.sh`.
 4. **Zuschauen, wie sie sich abstimmen.** Die Agenten holen sich ihre Aufgaben, liefern, prüfen sich gegenseitig. Stand: `ops/scripts/board-status.sh`.
 5. **Freigeben.** Die erste Sequenz und der erste Post kommen als Entwurf zu dir. Ja, Nein oder Korrektur. Jede Antwort landet in `docs/lernen/signale.md`.
-6. **Am nächsten Morgen:** `/morgen-briefing`.
+6. **Am nächsten Morgen:** `/morning-briefing`.
 7. **Rhythmus einrichten.** [`docs/automatisierung.md`](docs/automatisierung.md) zeigt die Cron-Zeilen für `claude -p`: Health-Check alle zwei Stunden, Briefing um 7:30. Mit Hinweisen zu Kosten und Limits.
 
 ## Leitplanken
@@ -179,7 +200,7 @@ Dazu Vorlagen, die du sonst einkaufen würdest: Antworten je Kategorie, LinkedIn
 
 ## Deine Daten und Schlüssel schützen
 
-Nach `/einrichten` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name, Ziele. Das ist gewollt, die Agenten brauchen sie. Es darf nur nicht versehentlich öffentlich werden.
+Nach `/setup` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe, Name, Ziele. Das ist gewollt, die Agenten brauchen sie. Es darf nur nicht versehentlich öffentlich werden.
 
 - **Vor einem öffentlichen Fork oder Push: `firma/` und `ergebnisse/` prüfen.** Auch `ops/board.md`, `ops/prioritaeten.md`, `ops/tasks/`, `lead-magnets/` und `docs/lernen/` füllen sich mit deinen Daten. Am sichersten: Dein Arbeitsstand liegt in einem **privaten** Repo.
 - **Nie Zugangsdaten in Dateien im Repo.** Schlüssel gehören in `.mcp.json` oder `.env`. Beide stehen in `.gitignore`.
@@ -196,7 +217,7 @@ Nach `/einrichten` stehen echte Firmendaten in deinem Klon: Angebot, Zielgruppe,
 ```
 CLAUDE.md                     Master-Agent: Ablauf, Briefing, harte Regeln
 .claude/agents/               22 Rollen (master + 21 Fach-Agenten)
-.claude/skills/               20 Skills, darunter einrichten (Schnellstart) und wochenplan
+.claude/skills/               20 Skills, darunter setup (Schnellstart) und weekly-plan
 .claude/hooks/                Rückfrage vor fremdem Code
 docs/
 ├── autonomie.md              wie sich das Team selbst führt
@@ -235,7 +256,7 @@ lead-magnets/                 gemeinsamer Ordner für Outbound und LinkedIn
 
 ## Skills
 
-`einrichten` · `wochenplan` · `ziel-setzen` · `delegieren` · `morgen-briefing` · `ergebnis-bewerten` · `feedback-loop` · `selbst-pruefen` · `meeting-vorbereiten` · `meeting-nachbereiten` · `angebot-entwurf` · `deal-alarm` · `kaltakquise-entwurf` · `antworten-sortieren` · `linkedin-post` · `seo-geo-artikel` · `ki-sichtbarkeit-messen` · `security-gate` · `health-check` · `review-vor-merge`
+`setup` · `weekly-plan` · `set-goal` · `delegate` · `morning-briefing` · `score-result` · `feedback-loop` · `self-check` · `meeting-prep` · `meeting-follow-up` · `offer-draft` · `deal-alert` · `cold-outreach-draft` · `reply-triage` · `linkedin-post` · `seo-geo-article` · `ai-visibility-check` · `security-gate` · `health-check` · `review-before-merge`
 
 ## Lizenz
 

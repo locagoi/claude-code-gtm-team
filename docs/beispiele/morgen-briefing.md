@@ -1,32 +1,32 @@
-# Beispiel: Morgen-Briefing
+# Example: morning briefing
 
-> Fiktives Beispiel (Werkplan GmbH). Zahlen sind erfunden.
+> Fictional example (Werkplan GmbH). Numbers are made up.
 
-## Eingabe
+## Input
 
-Cron um 7:30 startet `claude -p "/morgen-briefing"`. Der Master-Agent liest Board, Inboxen und `firma/kennzahlen.md` und zählt selbst nach.
+A cron job at 7:30 starts `claude -p "/morning-briefing"`. The master agent reads the board, the inboxes and `firma/kennzahlen.md` and recounts the numbers itself.
 
-Was er dabei findet (nicht Teil des Briefings):
-- Ziel: 20 Erstgespräche im November. Stand 14.11.: 6 gebucht.
-- Arm A: 820 Mails, 2 echte Positive (410 Mails je Positiv). Arm B: 790 Mails, 1 Positiv.
-- Zwei Postfächer zweimal unter 50 % Posteingang.
-- Ein Angebot über der Rabattgrenze wartet auf Freigabe.
-- 14 Aufgaben fertig, 3 in Arbeit, 1 hängt seit 50 Stunden (bereits neu angestoßen).
+What it finds (not part of the briefing):
+- Goal: 20 first calls in November. Status 14.11.: 6 booked.
+- Arm A: 820 emails, 2 real positives (410 emails per positive). Arm B: 790 emails, 1 positive.
+- Two mailboxes below 50 % inbox placement twice.
+- An offer above the discount limit is waiting for approval.
+- 14 tasks done, 3 in progress, 1 stuck for 50 hours (already restarted).
 
-## Ergebnis
+## Result
 
 ```
-Fortschritt: Erstgespräche November: 0 → 6 → 20, Prüfdatum 30.11. Hinter Plan: nötig wären 9.
-Engpass: Zu wenig Positive je Mail (410 und 790 Mails je Positiv), zwei Postfächer verbrannt.
-Entscheidungen (max. 3):
-1. Zwei verbrannte Postfächer ersetzen, zusammen 12 € im Monat? · Empfehlung: ja · Folge bei Nein: Tagesvolumen sinkt um 20 %.
-2. Arm B stoppen und durch Lookalike der 3 Positiven ersetzen? · Empfehlung: ja · Folge bei Nein: Arm B läuft bis 400 Mails mehr, Entscheidung in 5 Tagen.
-3. Angebot Muster Maschinenbau mit 15 % Rabatt freigeben (Grenze 10 %)? · Empfehlung: nein, 10 % plus früherer Start · Folge bei Nein: Entwurf mit 10 % liegt bereit.
+Progress: first calls November: 0 → 6 → 20, check date 30.11. Behind plan: 9 needed by now.
+Bottleneck: too few positives per email (410 and 790 emails per positive), two mailboxes burned.
+Decisions (max. 3):
+1. Replace two burned mailboxes, 12 € per month in total? · Recommendation: yes · If no: daily volume drops by 20 %.
+2. Stop arm B and replace it with a lookalike of the 3 positives? · Recommendation: yes · If no: arm B runs for 400 more emails, decision in 5 days.
+3. Approve the Muster Maschinenbau offer with 15 % discount (limit 10 %)? · Recommendation: no, 10 % plus an earlier start · If no: a draft with 10 % is ready.
 ```
 
-## Warum es so aussieht
-- Schlechte Zahl zuerst und klar ("hinter Plan").
-- Kein "erledigt"-Katalog. Die 14 fertigen Aufgaben stehen im Board.
-- Der Hänger taucht nicht auf: er gefährdet kein Ziel und wurde bereits neu angestoßen.
-- Jede Entscheidung ist ein harter Stopp (Geld, Skalieren/Stoppen, Rabatt) und mit Ja oder Nein beantwortbar.
-- Der Preis der Postfächer steht in `firma/kennzahlen.md` als freigegebenes Budget. Ohne diesen Eintrag stünde dort "Preis unbekannt" statt einer Zahl.
+## Why it looks like this
+- The bad number comes first and is stated plainly ("behind plan").
+- No "done" catalogue. The 14 finished tasks are on the board.
+- The stuck task does not appear: it does not put a goal at risk and was already restarted.
+- Every decision is a hard stop (money, scale/stop, discount) and can be answered with yes or no.
+- The mailbox price is in `firma/kennzahlen.md` as an approved budget. Without that entry the briefing would say "price unknown" instead of a number.

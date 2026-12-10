@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Legt eine neue Aufgabe an: Datei in ops/tasks/ aus der Vorlage plus Zeile auf ops/board.md.
+# Creates a new task: a file in ops/tasks/ from the template plus a row on ops/board.md.
 #
-# Nutzung:
-#   ops/scripts/neue-aufgabe.sh <kurzname> <owner> <pruefer> [frist JJJJ-MM-TT] [pruefdatum JJJJ-MM-TT] ["Beschreibung"]
-# Beispiel:
-#   ops/scripts/neue-aufgabe.sh placement-b outbound-zustellung kontrolle-review 2026-11-15 2026-11-22 "Placement-Test Variante B"
+# Usage:
+#   ops/scripts/neue-aufgabe.sh <short-name> <owner> <reviewer> [deadline YYYY-MM-DD] [review-date YYYY-MM-DD] ["Description"]
+# Example:
+#   ops/scripts/neue-aufgabe.sh placement-b outbound-zustellung kontrolle-review 2026-11-15 2026-11-22 "Placement test variant B"
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -21,41 +21,41 @@ name="$1"; owner="$2"; pruefer="$3"
 frist="${4:-}"; pruefdatum="${5:-}"; beschreibung="${6:-$name}"
 
 if ! printf '%s' "$name" | grep -Eq '^[a-z0-9-]+$'; then
-  echo "Fehler: Kurzname nur aus Kleinbuchstaben, Ziffern und Bindestrich." >&2; exit 1
+  echo "Error: the short name may contain only lowercase letters, digits and hyphens." >&2; exit 1
 fi
 for a in "$owner" "$pruefer"; do
   if [ ! -f "$AGENTS/$a.md" ]; then
-    echo "Fehler: Agent '$a' gibt es nicht in .claude/agents/." >&2; exit 1
+    echo "Error: agent '$a' does not exist in .claude/agents/." >&2; exit 1
   fi
 done
 if [ "$owner" = "$pruefer" ]; then
-  echo "Fehler: Owner und Prüfer müssen verschieden sein. Niemand prüft sich selbst." >&2; exit 1
+  echo "Error: owner and reviewer must be different. Nobody reviews their own work." >&2; exit 1
 fi
 if [ "$beschreibung" != "${beschreibung//|/}" ]; then
-  echo "Fehler: Die Beschreibung darf kein '|' enthalten (Tabellentrenner)." >&2; exit 1
+  echo "Error: the description must not contain '|' (table separator)." >&2; exit 1
 fi
 
 datum="$(date +%F)"
 datei="ops/tasks/$datum-$name.md"
 if [ -e "$ROOT/$datei" ]; then
-  echo "Fehler: $datei gibt es schon." >&2; exit 1
+  echo "Error: $datei already exists." >&2; exit 1
 fi
 
-# Nächste ID: höchste dreistellige ID in der ersten Spalte plus eins.
+# Next ID: highest three-digit ID in the first column plus one.
 letzte="$(awk -F'|' '/^\| *[0-9]+ *\|/ { gsub(/ /, "", $2); if ($2 + 0 > max) max = $2 + 0 } END { print max + 0 }' "$BOARD")"
 id="$(printf '%03d' $((10#$letzte + 1)))"
 
-# Sonderzeichen wie / & \ in der Beschreibung für sed entschärfen.
+# Escape special characters like / & \ in the description for sed.
 besch_sed="$(printf '%s' "$beschreibung" | sed -e 's/[\/&]/\\&/g')"
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
-sed -e "s/^# Aufgabe: <Kurzname>/# Aufgabe: $name ($id)/" \
-    -e "s/^Status: neu · Owner: <agent> · Prüfer: <anderer agent> · Frist: <Datum> · Prüfdatum: <Datum>/Status: neu · Owner: $owner · Prüfer: $pruefer · Frist: ${frist:-offen} · Prüfdatum: ${pruefdatum:-offen}/" \
-    -e "s/^<was genau, Ergebnisformat>/$besch_sed/" \
+sed -e "s/^# Task: <short-name>/# Task: $name ($id)/" \
+    -e "s/^Status: neu · Owner: <agent> · Reviewer: <other agent> · Deadline: <date> · Review date: <date>/Status: neu · Owner: $owner · Reviewer: $pruefer · Deadline: ${frist:-open} · Review date: ${pruefdatum:-open}/" \
+    -e "s/^<what exactly, result format>/$besch_sed/" \
     "$VORLAGE" > "$tmp"
 cat "$tmp" > "$ROOT/$datei"
 
 printf '| %s | %s | %s | %s | neu | %s | %s | %s |\n' \
   "$id" "$beschreibung" "$owner" "$pruefer" "$frist" "$pruefdatum" "$datei" >> "$BOARD"
 
-echo "Angelegt: $id · $datei · Owner $owner · Prüfer $pruefer"
+echo "Created: $id · $datei · owner $owner · reviewer $pruefer"

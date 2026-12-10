@@ -1,27 +1,27 @@
 ---
 name: linkedin-post
-description: 'Aus einer freigegebenen Idee einen LinkedIn-Post mit Grafik oder Video machen. Geschichte statt Belehrung.'
+description: 'Turn an approved idea into a LinkedIn post with a graphic or video. A story instead of a lecture.'
 ---
 
-# LinkedIn-Post
+# LinkedIn post
 
-## Vorher lesen
-`firma/stil.md`, `firma/belege.md`, `firma/zielgruppe.md`, die drei besten eigenen Posts.
+## Read first
+`firma/stil.md`, `firma/belege.md`, `firma/zielgruppe.md`, your three best posts.
 
-## Aufbau
-1. Erste Zeile: der Moment (Szene, Zahl mit Beleg oder Satz, den jemand gesagt hat).
-2. Was passiert ist, konkret.
-3. Die Wendung.
-4. Was wir daraus gelernt haben, aus eigener Erfahrung.
-5. Schluss: Einladung zum Gespräch oder ein Magnet ohne Kommentar-Köder.
+## Structure
+1. First line: the moment (a scene, a number with evidence, or a sentence someone said).
+2. What happened, concretely.
+3. The twist.
+4. What we learned from it, from our own experience.
+5. Close: an invitation to a conversation or a magnet without comment bait.
 
-## Abbruch statt Korrektur
-Zahl ohne Beleg · erfundenes Detail · Kundenname ohne Freigabe · Belehrung ("die meisten machen X falsch") · Kommentar-Köder.
+## Abort instead of fixing
+Number without evidence · invented detail · customer name without approval · lecturing ("most people get X wrong") · comment bait.
 
-## Grafik oder Video
-Ein Bild, das den Kern zeigt (z. B. eine echte Struktur, ein Ablauf), keine Stockfotos.
+## Graphic or video
+An image that shows the core (e.g. a real structure, a process), no stock photos.
 
-## Ende
-Entwurf plus Grafik als Freigabe-Karte. Nie selbst veröffentlichen.
+## End
+Draft plus graphic as an approval card. Never publish yourself.
 
-Beispiel für ein fertiges Ergebnis: `docs/beispiele/linkedin-post.md`.
+Example of a finished result: `docs/beispiele/linkedin-post.md`.

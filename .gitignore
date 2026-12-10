@@ -1,7 +1,7 @@
-# Schutz vor versehentlichem Leak. Gilt für jeden Fork.
-# Ein Muster hier wirkt nur auf Dateien, die noch nicht committet sind.
+# Protection against accidental leaks. Applies to every fork.
+# A pattern here only affects files that are not committed yet.
 
-# Zugangsdaten: nie committen
+# Credentials: never commit
 .mcp.json
 .env
 .env.*
@@ -11,7 +11,7 @@
 *.pfx
 .claude/settings.local.json
 
-# Ausgaben der Agenten und headless-Läufe (claude -p, Cron)
+# Output of the agents and headless runs (claude -p, cron)
 ops/logs/*
 !ops/logs/.gitkeep
 ops/inbox/**
@@ -21,8 +21,8 @@ ops/inbox/**
 *.jsonl
 nohup.out
 
-# Deine Ergebnisse: Zielgruppe, Sequenzen, Wochenpläne.
-# In einem privaten Repo darfst du diese Zeilen löschen.
+# Your results: target audience, sequences, weekly plans.
+# In a private repo you may delete these lines.
 ergebnisse/*
 !ergebnisse/README.md
 !ergebnisse/.gitkeep

@@ -1,17 +1,17 @@
-# Stil
+# Style
 
-## Ton
-<z. B. direkt, ruhig, aus eigener Erfahrung>
+## Tone
+<e.g. direct, calm, from your own experience>
 
-## Anrede
-<du oder Sie je Kanal; in Antworten immer spiegeln>
+## Form of address
+<informal or formal (du or Sie) per channel; in replies always mirror the other person>
 
-## Beispiele, die gut waren
-<drei eigene Nachrichten oder Posts>
+## Examples that worked well
+<three of your own messages or posts>
 
-## Nie
-- Belehren ("die meisten machen X falsch")
-- Kommentar-Köder
-- Gedankenstriche als Universaltrenner
-- Erfundene Details, Zahlen ohne Beleg
-- Interner Fachjargon
+## Never
+- Lecturing ("most people get X wrong")
+- Comment bait
+- Dashes as an all-purpose separator
+- Invented details, numbers without evidence
+- Internal jargon

@@ -1,7 +1,7 @@
 # Board
 
-Gepflegt vom Master-Agenten, Status pflegen die Agenten selbst. Status: neu · in-arbeit · zur-pruefung · zurueck · wartet-auf-mensch · fertig · gemessen.
+Maintained by the master agent; the agents maintain their own status. Status values (German identifiers, used by the scripts): neu (new) · in-arbeit (in progress) · zur-pruefung (in review) · zurueck (sent back) · wartet-auf-mensch (waiting for the human) · fertig (done) · gemessen (measured).
 
-| ID | Aufgabe | Owner | Prüfer | Status | Frist | Prüfdatum | Datei |
+| ID | Task | Owner | Reviewer | Status | Deadline | Review date | File |
 |---|---|---|---|---|---|---|---|
-| 001 | Beispiel: Zielkriterien aus den letzten echten Positiven ableiten | outbound-zielgruppe | master | neu | | | ops/tasks/VORLAGE.md |
+| 001 | Example: derive target criteria from the latest real positive replies | outbound-zielgruppe | master | neu | | | ops/tasks/VORLAGE.md |
