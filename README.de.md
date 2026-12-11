@@ -165,7 +165,7 @@ Ohne eigene Tools? Optional mit dem CegTec MCP verbinden ([Doku](https://www.ceg
 | Recherche | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Braucht einen Research-Agent-API-Schlüssel. |
 | SEO und GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Nach `$PROJECTS_DIR/ai-search-skills` klonen, siehe dessen README. |
 | Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro-Vorlage für deine Website, mit `/migrate-page`, `/audit-agent-friendly` und dem Skill `frontend-design`. Gearbeitet wird in diesem Klon. |
-| LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in diesem Repo) | nichts zu installieren | Post-Entwürfe aus deinem Rohmaterial. |
+| LinkedIn | [linkedin-content-skills](https://github.com/locagoi/linkedin-content-skills) | `/plugin marketplace add locagoi/linkedin-content-skills`<br>`/plugin install linkedin-content@linkedin-content-skills` | `voice-profile`, `ideate`, `hooks`, `write-post`, `repurpose`, `comments`, `analyze`, `schedule-post`, dazu ein Grafik-Renderer in `design/`. Ohne Installation: `linkedin-post` in diesem Repo. |
 
 Sales und Kontrolle nutzen die Skills in diesem Repo. `sales-meeting-vorbereitung` nutzt zusätzlich `deep-research`, wenn der Recherche-Werkzeugkasten installiert ist.
 

@@ -147,7 +147,7 @@ After `/setup` your clone holds real company data (offer, target audience, goals
 | Research | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
 | SEO and GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-skills`, see its README. |
 | Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro starter for your site, with `/migrate-page`, `/audit-agent-friendly` and the `frontend-design` skill. Work in that clone. |
-| LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in this repo) | nothing to install | Post drafts from your raw material. |
+| LinkedIn | [linkedin-content-skills](https://github.com/locagoi/linkedin-content-skills) | `/plugin marketplace add locagoi/linkedin-content-skills`<br>`/plugin install linkedin-content@linkedin-content-skills` | `voice-profile`, `ideate`, `hooks`, `write-post`, `repurpose`, `comments`, `analyze`, `schedule-post`, plus a graphic renderer in `design/`. Falls back to `linkedin-post` in this repo. |
 
 Control uses the skills in this repo. Sales uses b2b-sales-skills when installed and falls back to the skills here; `sales-meeting-vorbereitung` also uses `deep-research` when the research toolkit is installed.
 
