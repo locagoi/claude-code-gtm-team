@@ -141,6 +141,7 @@ After `/setup` your clone holds real company data (offer, target audience, goals
 
 | Team | Toolkit | Install | Used for |
 |---|---|---|---|
+| Strategy | [gtm-strategy-skills](https://github.com/locagoi/gtm-strategy-skills) | `/plugin marketplace add locagoi/gtm-strategy-skills`<br>`/plugin install gtm-strategy@gtm-strategy-skills` | `positioning`, `offer`, `icp-from-won-deals`, `persona`, `buying-signals`, `messaging-angles`, `roi-break-even`, `hypothesis-testing`, `lead-magnets`, plus a `plays/` library. Writes into `brain/company/`. |
 | Outbound | [gtm-outbound-skills](https://github.com/locagoi/gtm-outbound-skills) | `/plugin marketplace add locagoi/gtm-outbound-skills`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Needs a GTM GOAT workspace (see Start here). |
 | Research | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
 | SEO and GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-skills`, see its README. |
