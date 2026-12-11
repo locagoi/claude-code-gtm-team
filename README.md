@@ -142,13 +142,14 @@ After `/setup` your clone holds real company data (offer, target audience, goals
 | Team | Toolkit | Install | Used for |
 |---|---|---|---|
 | Strategy | [gtm-strategy-skills](https://github.com/locagoi/gtm-strategy-skills) | `/plugin marketplace add locagoi/gtm-strategy-skills`<br>`/plugin install gtm-strategy@gtm-strategy-skills` | `positioning`, `offer`, `icp-from-won-deals`, `persona`, `buying-signals`, `messaging-angles`, `roi-break-even`, `hypothesis-testing`, `lead-magnets`, plus a `plays/` library. Writes into `brain/company/`. |
+| Sales | [b2b-sales-skills](https://github.com/locagoi/b2b-sales-skills) | `/plugin marketplace add locagoi/b2b-sales-skills`<br>`/plugin install b2b-sales@b2b-sales-skills` | `positive-reply`, `discovery-prep`, `discovery-follow-up`, `demo-follow-up`, `proposal-deck`, `closing-prep`, `closing-follow-up`, `deal-follow-up`, `pipeline-review`, plus an objections guide. Writes into `brain/meetings/` and `brain/learnings/`. |
 | Outbound | [gtm-outbound-skills](https://github.com/locagoi/gtm-outbound-skills) | `/plugin marketplace add locagoi/gtm-outbound-skills`<br>`/plugin install gtm@gtm-plugins` | `gtm-quickstart`, `outbound-playbook`, `plays`, `sourcing-topup`, `sequences`, `enroll-outreach`, `deliverability`, `reply-triage`. Needs a GTM GOAT workspace (see Start here). |
 | Research | [lead-research-skills](https://github.com/cegtec/lead-research-skills) | `/plugin marketplace add cegtec/lead-research-skills`<br>`/plugin install research-agent@research-agent-net` | `build-list`, `find-contacts`, `enrich-leads`, `qualify-leads`, `deep-research`. Needs a Research Agent API key. |
 | SEO and GEO | [ai-search-skills](https://github.com/locagoi/ai-search-skills) | `git clone https://github.com/locagoi/ai-search-skills.git`<br>`cd ai-search-skills && ./setup.sh` | `/scan`, `/ai-visibility`, `/demand`, `/geo`, `/longtail`, `/pipeline`. Clone into `$PROJECTS_DIR/ai-search-skills`, see its README. |
 | Website | [agent-friendly-website](https://github.com/locagoi/agent-friendly-website) | `git clone https://github.com/locagoi/agent-friendly-website.git` | Astro starter for your site, with `/migrate-page`, `/audit-agent-friendly` and the `frontend-design` skill. Work in that clone. |
 | LinkedIn | [linkedin-post](.claude/skills/linkedin-post/SKILL.md) (in this repo) | nothing to install | Post drafts from your raw material. |
 
-Sales and Control use the skills in this repo; `sales-meeting-vorbereitung` also uses `deep-research` when the research toolkit is installed.
+Control uses the skills in this repo. Sales uses b2b-sales-skills when installed and falls back to the skills here; `sales-meeting-vorbereitung` also uses `deep-research` when the research toolkit is installed.
 
 ## Connect to GTM GOAT (optional)
 
